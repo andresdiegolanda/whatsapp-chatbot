@@ -8,3 +8,4 @@ Every significant decision of the project is a record in this folder (the rule "
 |---|---|---|---|
 | [0001](0001-whatsapp-through-cloud-api.md) | Talk to WhatsApp through Meta's Cloud API | Accepted | 2026-11-28 |
 | [0002](0002-java-spring-boot-spring-ai.md) | Build the system in Java, with Spring Boot and Spring AI | Accepted | 2026-11-28 |
+| [0003](0003-aws-ireland-ecs-express-rds.md) | Run the system on AWS in Ireland, with ECS Express Mode and RDS for PostgreSQL | Proposed | 2026-11-28 |
