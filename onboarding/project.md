@@ -37,7 +37,7 @@ The first version:
 
 - answers the questions of a person on WhatsApp from the documents of its knowledge base;
 - takes questions as text, as voice notes and as images;
-- answers in Spanish, in the form of the country of the client: vos in Uruguay, tu in Spain;
+- answers in Spanish, in the form of the country of the client: vos in Uruguay, tú in Spain;
 - says which document or which data each answer comes from;
 - says so when the answer is not in the knowledge base, and does not make one up;
 - remembers each person, both the history of their conversations and the facts they shared, and uses them when they write again;
