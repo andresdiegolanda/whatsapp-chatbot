@@ -1,5 +1,11 @@
 # WhatsApp Chatbot
 
+[![license: not chosen](https://img.shields.io/badge/license-not%20chosen-lightgrey)](BACKLOG.md)
+[![AI: builder and reviewer](https://img.shields.io/badge/AI-builder%20and%20reviewer-c0392b)](onboarding/how-we-work.md)
+[![channel: WhatsApp Cloud API](https://img.shields.io/badge/channel-WhatsApp%20Cloud%20API-1f4fae)](docs/adr/0001-whatsapp-through-cloud-api.md)
+[![status: under construction](https://img.shields.io/badge/status-under%20construction-yellow)](BACKLOG.md)
+[![language: English](https://img.shields.io/badge/language-English-lightgrey)](onboarding/how-we-work.md)
+
 WhatsApp Chatbot is an assistant that answers people's messages on WhatsApp.
 
 ## Where to start

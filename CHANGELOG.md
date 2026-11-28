@@ -4,6 +4,7 @@ Each entry says what changed, where, and links to the document that holds the re
 
 ## 2026-11-28
 
+- [`README.md`](README.md) shows five badges: license, AI, channel, status and language. The license is not chosen yet (T06).
 - Record 0003, proposed: the system runs on AWS in Ireland, on ECS Express Mode, with RDS for PostgreSQL and pgvector ([docs/adr/0003-aws-ireland-ecs-express-rds.md](docs/adr/0003-aws-ireland-ecs-express-rds.md), T02). T03 gets the check of the first bill.
 - `.vscode/`, the settings of the Markdown and Mermaid preview, entered the repository with the acceptance of records 0001 and 0002. Two long dashes in the comments of its stylesheet become commas, so the checker passes again.
 - Records 0001 and 0002 accepted ([docs/adr/README.md](docs/adr/README.md), T02). The first version gives a person a way to reach the client when asked, as record 0001 says ([`onboarding/project.md`](onboarding/project.md)).

@@ -120,6 +120,22 @@ The official page of the WhatsApp Business Solution Terms does not let a program
 Log:
 - 2026-11-28: Created with record 0001.
 
+### T06 · Choose the license of the repository
+- Type: Decision
+- Owner: development
+- Detail: [docs/adr/README.md](docs/adr/README.md)
+
+The repository is public and has no license, so nobody may reuse its code. The owner chooses one, and a record keeps the reasons. The system is meant to be offered to companies, and an open license such as MIT lets anyone reuse the code, a competitor included. Until the choice, the badge of the license in `README.md` says "not chosen".
+
+Stages:
+- [ ] Context and alternatives
+- [ ] Sources checked
+- [ ] Written
+- [ ] Accepted
+
+Log:
+- 2026-11-28: Created when the badges went into `README.md`.
+
 ## Waiting
 
 ## Blocked
