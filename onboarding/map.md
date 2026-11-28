@@ -5,6 +5,7 @@ What is in each folder of the repository.
 | Where | What |
 |---|---|
 | `README.md` | What the project is, and its rules |
+| `LICENSE` | The MIT License of the repository ([record 0004](../docs/adr/0004-mit-license.md)) |
 | `AGENTS.md` | The instructions for an AI assistant, and which page each role reads next. The same text is pasted where an assistant reads its instructions at the start of every session |
 | `onboarding/` | What a new session reads, in the order of its `README.md` |
 | `BACKLOG.md` | Everything pending, in cards with their owner. Its note is the state of the project |
