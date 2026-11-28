@@ -71,4 +71,4 @@ flowchart TD
 
 ### The stack it proposed
 
-Python with FastAPI, PostgreSQL with vector search on Supabase, and a model through an API. It is weighed in T02.
+Python with FastAPI, PostgreSQL with vector search on Supabase, and a model through an API. It is weighed in [record 0002](adr/0002-java-spring-boot-spring-ai.md).
