@@ -1,0 +1,9 @@
+# Secrets and local settings: never versioned (the rule "Nothing sensitive")
+.env
+.env.*
+
+# What is temporary in each session (the rule "Temporary goes in tmp/")
+tmp/
+
+# Python cache
+__pycache__/

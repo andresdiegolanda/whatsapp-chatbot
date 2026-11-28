@@ -1,0 +1,22 @@
+# The one command, run by GitHub after every push to main (the rule "One command").
+# It is the same command that whoever works runs before the push, on a clean machine. It writes nothing
+# to the repository: the result is the mark beside the commit, and when it fails GitHub tells the owner.
+# When the project has a system and another program becomes the one command, the last line names it.
+name: check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the one command
+        run: python3 tools/check.py
