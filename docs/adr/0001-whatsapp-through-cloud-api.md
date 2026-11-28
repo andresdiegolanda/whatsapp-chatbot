@@ -1,6 +1,6 @@
 # 0001. Talk to WhatsApp through Meta's Cloud API
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-11-28
 
 ## Context

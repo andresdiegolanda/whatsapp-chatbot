@@ -6,5 +6,5 @@ Every significant decision of the project is a record in this folder (the rule "
 
 | Number | Decision | Status | Date |
 |---|---|---|---|
-| [0001](0001-whatsapp-through-cloud-api.md) | Talk to WhatsApp through Meta's Cloud API | Proposed | 2026-11-28 |
-| [0002](0002-java-spring-boot-spring-ai.md) | Build the system in Java, with Spring Boot and Spring AI | Proposed | 2026-11-28 |
+| [0001](0001-whatsapp-through-cloud-api.md) | Talk to WhatsApp through Meta's Cloud API | Accepted | 2026-11-28 |
+| [0002](0002-java-spring-boot-spring-ai.md) | Build the system in Java, with Spring Boot and Spring AI | Accepted | 2026-11-28 |

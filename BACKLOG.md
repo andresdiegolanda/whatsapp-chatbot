@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-11-28
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T02 is in progress: records 0001, how the system talks to WhatsApp, and 0002, the language and the framework, wait for the owner, and T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T02 is in progress: records 0001, the WhatsApp channel, and 0002, Java with Spring Boot and Spring AI, are accepted, and the next record is where the system runs and its database. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -105,6 +105,7 @@ Log:
 - 2026-11-28: Record 0001 proposed: the system talks to WhatsApp through Cloud API. It waits for the owner, and rests on T05.
 - 2026-11-28: The proof of concept goes to `docs/proof-of-concept.md`. Record 0001 takes what it found: the demo line, the free tier of 1,000 service messages and the app that has to be published.
 - 2026-11-28: Record 0002 proposed: Java 21, Spring Boot 4 and Spring AI 2.0, built with Maven. It waits for the owner. Next: where the system runs and its database.
+- 2026-11-28: Records 0001 and 0002 accepted by the owner. Record 0001 rests on T05, still open.
 
 ## Ready
 

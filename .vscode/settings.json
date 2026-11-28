@@ -1,0 +1,10 @@
+{
+	// Custom stylesheet that forces a white Markdown preview background.
+	"markdown.styles": [
+		".vscode/markdown-preview.css"
+	],
+	// Render Mermaid with a light theme even when the editor uses a dark theme.
+	"markdown-mermaid.lightModeTheme": "default",
+	"markdown-mermaid.darkModeTheme": "default",
+	"markdown-mermaid.backgroundColor": "#ffffff"
+}

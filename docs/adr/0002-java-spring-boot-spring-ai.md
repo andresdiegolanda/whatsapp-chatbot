@@ -1,6 +1,6 @@
 # 0002. Build the system in Java, with Spring Boot and Spring AI
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-11-28
 
 ## Context

@@ -40,6 +40,7 @@ The first version:
 - answers in Spanish, in the form of the country of the client: vos in Uruguay, tú in Spain;
 - says which document or which data each answer comes from;
 - says so when the answer is not in the knowledge base, and does not make one up;
+- gives a person a way to reach the client, such as a phone number, an email or a web page, when the person asks for one ([record 0001](../docs/adr/0001-whatsapp-through-cloud-api.md));
 - remembers each person, both the history of their conversations and the facts they shared, and uses them when they write again;
 - keeps the memory of each person apart from that of every other person;
 - takes the documents of a client from a shared storage, such as Google Drive, S3 or similar, and not from a page of its own.

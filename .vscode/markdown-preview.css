@@ -1,0 +1,90 @@
+/* Force a white background + dark text for the Markdown preview,
+   regardless of the active VS Code editor theme. */
+body.vscode-dark,
+body.vscode-light,
+body.vscode-high-contrast {
+	background-color: #ffffff !important;
+	color: #1f1f1f !important;
+}
+
+.markdown-body,
+.markdown-body p,
+.markdown-body li,
+.markdown-body td,
+.markdown-body th {
+	color: #1f1f1f !important;
+}
+
+.markdown-body a {
+	color: #0969da !important;
+}
+
+/* Headings */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+	color: #111827 !important;
+	border-color: #e5e7eb !important;
+}
+
+/* Inline code + code blocks */
+.markdown-body code {
+	background-color: #f3f4f6 !important;
+	color: #b91c1c !important;
+}
+
+.markdown-body pre,
+.markdown-body pre code {
+	background-color: #f6f8fa !important;
+	color: #1f1f1f !important;
+}
+
+/* Code-block syntax tokens.
+   The preview highlights code with highlight.js using the active (dark)
+   editor theme palette. On the forced white background, highlight.js's gray
+   tokens — function names / titles / params / subst (#DCDCDC) and
+   meta / tag (#9B9B9B) — render washed-out and hard to read. Darken them.
+   (highlight.css's light palette only applies under body.vscode-light, which
+   never happens while a dark editor theme is active.) */
+.markdown-body .hljs-subst,
+.markdown-body .hljs-function,
+.markdown-body .hljs-title,
+.markdown-body .hljs-params,
+.markdown-body .hljs-formula,
+.markdown-body .hljs-meta,
+.markdown-body .hljs-meta-keyword,
+.markdown-body .hljs-tag {
+	color: #1f1f1f !important;
+}
+
+/* Tables */
+.markdown-body table tr {
+	background-color: #ffffff !important;
+	border-color: #e5e7eb !important;
+}
+
+.markdown-body table tr:nth-child(2n) {
+	background-color: #f9fafb !important;
+}
+
+.markdown-body blockquote {
+	background-color: #f9fafb !important;
+	color: #374151 !important;
+	border-left-color: #d1d5db !important;
+}
+
+.markdown-body blockquote p,
+.markdown-body blockquote li,
+.markdown-body blockquote * {
+	background-color: transparent !important;
+	color: #374151 !important;
+}
+
+/* Give Mermaid diagrams a clean white canvas */
+.mermaid,
+.mermaid svg {
+	background-color: #ffffff !important;
+}
