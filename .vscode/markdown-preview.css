@@ -45,8 +45,8 @@ body.vscode-high-contrast {
 /* Code-block syntax tokens.
    The preview highlights code with highlight.js using the active (dark)
    editor theme palette. On the forced white background, highlight.js's gray
-   tokens — function names / titles / params / subst (#DCDCDC) and
-   meta / tag (#9B9B9B) — render washed-out and hard to read. Darken them.
+   tokens, function names / titles / params / subst (#DCDCDC) and
+   meta / tag (#9B9B9B), render washed-out and hard to read. Darken them.
    (highlight.css's light palette only applies under body.vscode-light, which
    never happens while a dark editor theme is active.) */
 .markdown-body .hljs-subst,

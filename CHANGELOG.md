@@ -4,6 +4,7 @@ Each entry says what changed, where, and links to the document that holds the re
 
 ## 2026-11-28
 
+- `.vscode/`, the settings of the Markdown and Mermaid preview, entered the repository with the acceptance of records 0001 and 0002. Two long dashes in the comments of its stylesheet become commas, so the checker passes again.
 - Records 0001 and 0002 accepted ([docs/adr/README.md](docs/adr/README.md), T02). The first version gives a person a way to reach the client when asked, as record 0001 says ([`onboarding/project.md`](onboarding/project.md)).
 - In [`onboarding/project.md`](onboarding/project.md), the Spanish form of Spain is written tú, with its accent.
 - Record 0002, proposed: the system is built in Java 21 with Spring Boot 4 and Spring AI 2.0, with Maven ([docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), T02).
