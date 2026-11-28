@@ -2,16 +2,64 @@
 
 WhatsApp Chatbot is an assistant that answers people's messages on WhatsApp.
 
-This page is written by the first card of the backlog (T01), with the owner. Until then it holds its headings and nothing else.
-
 ## What it is
+
+A service that answers, on WhatsApp, the questions that people send to a company. Each company that uses it is a client, and each client has its own instance: a copy of the system with its own knowledge base and its own memory, kept apart from those of every other client. These terms are in the [glossary](glossary.md).
+
+- The knowledge base is the set of documents that the client provides. The assistant answers from what is in them.
+- The memory keeps, for each person who writes, the history of their conversations and the facts they shared. When a person writes again, the assistant knows them and goes on from there.
+
+```mermaid
+flowchart LR
+    P1[Person] -- WhatsApp --> A1
+    P2[Person] -- WhatsApp --> A1
+    P3[Person] -- WhatsApp --> A2
+    subgraph C1[Instance of client A]
+        A1[Assistant] --> K1[Knowledge base:<br/>the documents of client A]
+        A1 --> M1[Memory of each person]
+    end
+    subgraph C2[Instance of client B]
+        A2[Assistant] --> K2[Knowledge base:<br/>the documents of client B]
+        A2 --> M2[Memory of each person]
+    end
+```
 
 ## Who it is for
 
+- **Clients:** companies that want the messages they get on WhatsApp answered automatically. The system is offered to them as a product.
+- **Persons:** people who want to ask a company something and cannot or will not use a web app. They ask where they already write.
+
 ## What goes into the first version
+
+What the first version holds depends on the first client. Until there is one, it is built and shown with one instance and a demo knowledge base on a subject that anyone understands: the results of the Spanish football league, La Liga, or a similar public subject.
+
+The first version:
+
+- answers the questions of a person on WhatsApp from the documents of its knowledge base;
+- takes questions as text, as voice notes and as images;
+- says so when the answer is not in the documents, and does not make one up;
+- remembers each person, both the history of their conversations and the facts they shared, and uses them when they write again;
+- keeps the memory of each person apart from that of every other person;
+- takes the documents of a client from a shared storage, such as Google Drive, S3 or similar, and not from a page of its own.
+
+T02 decides which source the demo documents come from and whether its terms allow that use, which storage the documents of a client come from, and what is kept about a person and for how long.
 
 ## What stays out
 
+- A web app. The channel is WhatsApp, for the persons who cannot or will not use one.
+- A page where a client manages its documents. They come from a shared storage, as the previous section says.
+- Payments.
+- Handing a conversation over to a human.
+
 ## How we know it works
 
-What is measured, against what, and what result is enough. This part matters most: the checks of the one command come from it.
+It works when it behaves like a person who knows the documents of the knowledge base and remembers each person who writes to it. That is measured on the demo instance with four checks:
+
+| Check | What is measured | Against what | Enough |
+|---|---|---|---|
+| Answers | 50 questions written from the demo documents | The answer that each one expects | 48 right |
+| Nothing made up | Questions whose answer is not in the documents | The assistant saying that it does not know | All of them |
+| Memory | A person tells it something, and writes again in a later conversation | The assistant using what it was told | All of them |
+| Apart | A second person writes to the same instance | Nothing of the first person reaching the second | All of them |
+
+T02 decides how an answer is judged right and how a conversation on WhatsApp is simulated in a test.

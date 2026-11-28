@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-11-28
-- Note: The repository was started on 2026-11-28 and holds its structure and its checker. The next card is the first under "Ready": what the project is (T01). No code of the system is written before T01, T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is, who it is for, what goes into its first version and how we know it works. The next card is T02, the first decisions. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -81,22 +81,6 @@ Log:
 
 ## Ready
 
-### T01 · Write what the project is
-- Type: Document
-- Owner: development
-- Detail: [onboarding/project.md](onboarding/project.md)
-
-With the owner: what it is, who it is for, what goes into the first version, what stays out and how we know it works. The last part matters most: it says what is measured, against what, and what result is enough.
-
-Stages:
-- [ ] Draft
-- [ ] Grades and sources
-- [ ] Diagrams
-- [ ] Reread and checked
-
-Log:
-- 2026-11-28: Created with the repository.
-
 ### T02 · Write the first decisions
 - Type: Decision
 - Owner: development
@@ -109,6 +93,12 @@ Stages:
 - [ ] Sources checked
 - [ ] Written
 - [ ] Accepted
+
+List:
+- [ ] The source of the demo knowledge base, and whether its terms allow that use
+- [ ] The shared storage the documents of a client come from
+- [ ] What is kept about a person, for how long, and how a person asks to be forgotten
+- [ ] How an answer is judged right, and how a conversation on WhatsApp is simulated in a test
 
 Log:
 - 2026-11-28: Created with the repository.
@@ -134,6 +124,25 @@ Log:
 - 2026-11-28: Created with the repository.
 
 ## Done
+
+### T01 · Write what the project is
+- Type: Document
+- Owner: development
+- Detail: [onboarding/project.md](onboarding/project.md)
+
+With the owner: what it is, who it is for, what goes into the first version, what stays out and how we know it works. The last part matters most: it says what is measured, against what, and what result is enough.
+
+Stages:
+- [x] Draft
+- [x] Grades and sources: no technical claim. The sources it needs are decided in T02
+- [x] Diagrams: the instances of the clients, in `onboarding/project.md`
+- [x] Reread and checked
+
+Log:
+- 2026-11-28: Created with the repository.
+- 2026-11-28: Started. Size: medium. Commit and push authorized for this task.
+- 2026-11-28: Draft written from the answers of the owner. It waits for the owner to read it. Nothing is committed yet.
+- 2026-11-28: Read and approved by the owner. Done.
 
 ### T04 · Bootstrap the repository
 - Type: Management
