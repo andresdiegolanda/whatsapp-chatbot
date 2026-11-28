@@ -9,6 +9,9 @@ The technical terms of the project. One is added the first time it comes up in a
 | Card | One pending thing in the backlog, with its type, its owner, its stages and its log |
 | Checker | `tools/check.py`: the program that checks what a program can check, and fails when something does not hold |
 | Client | A company that uses WhatsApp Chatbot to answer the messages it gets on WhatsApp. It provides the documents of its knowledge base |
+| Cloud API | The API of the WhatsApp Business Platform that Meta hosts. Through it a business gets the messages of its WhatsApp number by webhook and sends its replies |
+| Customer service window | The 24 hours after the last message of a person to a business. Inside it the business can answer with any message, not only a template |
+| Embedded Signup | The flow of Meta through which a client connects its WhatsApp number to the app of a Tech Provider. The client keeps its WABA and its number |
 | Grade of evidence | PROVEN, INFERRED or ASSUMED: how far a technical claim was verified |
 | Handoff | What one session leaves for the next. Here it is the repository, and nothing else |
 | Instance | One copy of the system for one client, with its own knowledge base and its own memory, kept apart from those of every other client |
@@ -19,3 +22,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Person | Someone who writes to a client on WhatsApp. Not the client, which is the company |
 | Session | One stretch of work by a person or an AI assistant, with no memory of the ones before |
 | Slice | A part of a version that works from end to end and can be shown |
+| Tech Provider | A company registered with Meta to run the WhatsApp Business Platform for other businesses, through its own app |
+| Template message | A message that Meta approves beforehand. It is the only kind that a business can send outside the customer service window |
+| WABA | WhatsApp Business Account: the account of a business on the WhatsApp Business Platform, which holds its numbers |
+| Webhook | An HTTP call that a service makes to another system when something happens. Here, one for each message that arrives |

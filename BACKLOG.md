@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-11-28
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is, who it is for, what goes into its first version and how we know it works. The next card is T02, the first decisions. No code of the system is written before T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T02 is in progress: record 0001, how the system talks to WhatsApp, waits for the owner, and T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -79,8 +79,6 @@ Log:
 
 ## In progress
 
-## Ready
-
 ### T02 · Write the first decisions
 - Type: Decision
 - Owner: development
@@ -102,6 +100,20 @@ List:
 
 Log:
 - 2026-11-28: Created with the repository.
+- 2026-11-28: Started. Size: large. Commit and push authorized for this task. The owner sets Java with Spring AI as the starting point of the stack, and leaves where it runs and the provider of the model to the evaluation. The first record is how the system talks to WhatsApp.
+- 2026-11-28: Record 0001 proposed: the system talks to WhatsApp through Cloud API. It waits for the owner, and rests on T05.
+
+## Ready
+
+### T05 · Read the clause on AI Providers in the WhatsApp terms
+- Type: Check
+- Owner: Andrés Landa
+- Detail: [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md)
+
+The official page of the WhatsApp Business Solution Terms does not let a program read it. The owner reads the clause on "AI Providers" at https://www.whatsapp.com/legal/business-solution-terms, notes its date, and says whether a service that a company runs for its own customers, with answers drawn from its own documents, stays outside it. Record 0001 rests on that.
+
+Log:
+- 2026-11-28: Created with record 0001.
 
 ## Waiting
 

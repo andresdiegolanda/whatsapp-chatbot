@@ -6,3 +6,4 @@ Every significant decision of the project is a record in this folder (the rule "
 
 | Number | Decision | Status | Date |
 |---|---|---|---|
+| [0001](0001-whatsapp-through-cloud-api.md) | Talk to WhatsApp through Meta's Cloud API | Proposed | 2026-11-28 |
