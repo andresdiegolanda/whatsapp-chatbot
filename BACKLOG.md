@@ -97,11 +97,13 @@ List:
 - [ ] The shared storage the documents of a client come from
 - [ ] What is kept about a person, for how long, and how a person asks to be forgotten
 - [ ] How an answer is judged right, and how a conversation on WhatsApp is simulated in a test
+- [ ] How the fixtures and the documents are each searched
 
 Log:
 - 2026-11-28: Created with the repository.
 - 2026-11-28: Started. Size: large. Commit and push authorized for this task. The owner sets Java with Spring AI as the starting point of the stack, and leaves where it runs and the provider of the model to the evaluation. The first record is how the system talks to WhatsApp.
 - 2026-11-28: Record 0001 proposed: the system talks to WhatsApp through Cloud API. It waits for the owner, and rests on T05.
+- 2026-11-28: The proof of concept goes to `docs/proof-of-concept.md`. Record 0001 takes what it found: the demo line, the free tier of 1,000 service messages and the app that has to be published.
 
 ## Ready
 
@@ -155,6 +157,7 @@ Log:
 - 2026-11-28: Started. Size: medium. Commit and push authorized for this task.
 - 2026-11-28: Draft written from the answers of the owner. It waits for the owner to read it. Nothing is committed yet.
 - 2026-11-28: Read and approved by the owner. Done.
+- 2026-11-28: Updated with the proof of concept: the demo is the championships of Uruguay and Spain plus one document, and the answers are in Spanish and say where they come from.
 
 ### T04 · Bootstrap the repository
 - Type: Management

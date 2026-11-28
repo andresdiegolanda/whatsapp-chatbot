@@ -31,18 +31,20 @@ flowchart LR
 
 ## What goes into the first version
 
-What the first version holds depends on the first client. Until there is one, it is built and shown with one instance and a demo knowledge base on a subject that anyone understands: the results of the Spanish football league, La Liga, or a similar public subject.
+What the first version holds depends on the first client. The first prospects are in Uruguay and Spain. Until one of them is a client, the first version is built and shown with one instance and a demo knowledge base on a subject that anyone can check: the fixtures and results of the football championships of Uruguay and Spain, as data, and one document on the same subject, such as the rules of a competition, so that the demo also shows answers drawn from a document. Where that comes from is in [`docs/proof-of-concept.md`](../docs/proof-of-concept.md).
 
 The first version:
 
 - answers the questions of a person on WhatsApp from the documents of its knowledge base;
 - takes questions as text, as voice notes and as images;
-- says so when the answer is not in the documents, and does not make one up;
+- answers in Spanish, in the form of the country of the client: vos in Uruguay, tu in Spain;
+- says which document or which data each answer comes from;
+- says so when the answer is not in the knowledge base, and does not make one up;
 - remembers each person, both the history of their conversations and the facts they shared, and uses them when they write again;
 - keeps the memory of each person apart from that of every other person;
 - takes the documents of a client from a shared storage, such as Google Drive, S3 or similar, and not from a page of its own.
 
-T02 decides which source the demo documents come from and whether its terms allow that use, which storage the documents of a client come from, and what is kept about a person and for how long.
+T02 decides which sources the demo data and document come from and whether their terms allow that use, how the fixtures and the documents are each searched, which storage the documents of a client come from, and what is kept about a person and for how long.
 
 ## What stays out
 
@@ -57,8 +59,8 @@ It works when it behaves like a person who knows the documents of the knowledge 
 
 | Check | What is measured | Against what | Enough |
 |---|---|---|---|
-| Answers | 50 questions written from the demo documents | The answer that each one expects | 48 right |
-| Nothing made up | Questions whose answer is not in the documents | The assistant saying that it does not know | All of them |
+| Answers | 50 questions written from the demo knowledge base | The answer that each one expects | 48 right |
+| Nothing made up | Questions whose answer is not in the knowledge base | The assistant saying that it does not know | All of them |
 | Memory | A person tells it something, and writes again in a later conversation | The assistant using what it was told | All of them |
 | Apart | A second person writes to the same instance | Nothing of the first person reaching the second | All of them |
 

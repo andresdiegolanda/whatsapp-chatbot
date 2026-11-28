@@ -12,6 +12,8 @@ The technical terms of the project. One is added the first time it comes up in a
 | Cloud API | The API of the WhatsApp Business Platform that Meta hosts. Through it a business gets the messages of its WhatsApp number by webhook and sends its replies |
 | Customer service window | The 24 hours after the last message of a person to a business. Inside it the business can answer with any message, not only a template |
 | Embedded Signup | The flow of Meta through which a client connects its WhatsApp number to the app of a Tech Provider. The client keeps its WABA and its number |
+| Embedding | A list of numbers that stands for the meaning of a text. Texts with close meanings have close embeddings, and the search of a knowledge base compares them |
+| Fixture | The calendar of the matches of a championship, with their results |
 | Grade of evidence | PROVEN, INFERRED or ASSUMED: how far a technical claim was verified |
 | Handoff | What one session leaves for the next. Here it is the repository, and nothing else |
 | Instance | One copy of the system for one client, with its own knowledge base and its own memory, kept apart from those of every other client |
@@ -20,6 +22,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | One command | The one program that proves everything a program can prove here. It is run before every push |
 | Owner | Who decides in the project, and whose the keys and the accesses are |
 | Person | Someone who writes to a client on WhatsApp. Not the client, which is the company |
+| Phone Number ID | The identifier that Meta gives to each business number. The system finds the client by the one that received the message |
 | Session | One stretch of work by a person or an AI assistant, with no memory of the ones before |
 | Slice | A part of a version that works from end to end and can be shown |
 | Tech Provider | A company registered with Meta to run the WhatsApp Business Platform for other businesses, through its own app |
