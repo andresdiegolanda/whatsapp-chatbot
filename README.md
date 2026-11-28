@@ -1,3 +1,5 @@
+<img src="docs/brand/symbol-main.svg" alt="The symbol of WhatsApp Chatbot" width="96">
+
 # WhatsApp Chatbot
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)

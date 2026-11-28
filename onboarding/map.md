@@ -10,6 +10,7 @@ What is in each folder of the repository.
 | `onboarding/` | What a new session reads, in the order of its `README.md` |
 | `BACKLOG.md` | Everything pending, in cards with their owner. Its note is the state of the project |
 | `CHANGELOG.md` | What changed, with the link to the reason |
+| `docs/brand/` | The official symbols of the project, their colours and where each version goes |
 | `docs/adr/` | The decision records and their index |
 | `docs/` | Design, contracts, measurements and "how it was made" pages, as they are written |
 | `tools/` | `check.py`, the checker that is run before every push, and `README.md`, which says what it checks |
