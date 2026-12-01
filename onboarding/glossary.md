@@ -12,6 +12,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Client | A company that uses WhatsApp Chatbot to answer the messages it gets on WhatsApp. It provides the documents of its knowledge base |
 | Cloud API | The API of the WhatsApp Business Platform that Meta hosts. Through it a business gets the messages of its WhatsApp number by webhook and sends its replies |
 | Customer service window | The 24 hours after the last message of a person to a business. Inside it the business can answer with any message, not only a template |
+| Demo period | The time until a first client pays. In it the whole system runs on one server ([record 0003](../docs/adr/0003-aws-ireland-one-server-for-the-demo.md)) |
 | Embedded Signup | The flow of Meta through which a client connects its WhatsApp number to the app of a Tech Provider. The client keeps its WABA and its number |
 | Embedding | A list of numbers that stands for the meaning of a text. Texts with close meanings have close embeddings, and the search of a knowledge base compares them |
 | ETL | Extract, transform and load: the steps that read documents, cut them into passages and store them with their embeddings for the search |
@@ -22,6 +23,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Instance | One copy of the system for one client, with its own knowledge base and its own memory, kept apart from those of every other client |
 | Kanban | The page that shows the cards of the backlog in columns. It is generated from `BACKLOG.md` and is read only |
 | Knowledge base | The documents that a client provides. The assistant answers from what is in them |
+| Managed setup | The system on services that AWS looks after: the service on ECS Express Mode and the database on RDS. It starts with the first paying client ([record 0003](../docs/adr/0003-aws-ireland-one-server-for-the-demo.md)) |
 | Memory | What the system keeps of each person: the history of their conversations and the facts they shared |
 | One command | The one program that proves everything a program can prove here. It is run before every push |
 | Owner | Who decides in the project, and whose the keys and the accesses are |

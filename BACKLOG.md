@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 waits for the owner: records 0001 and 0002 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md` and `docs/adr/0002-java-spring-boot-spring-ai.md`), and record 0003, `docs/adr/0003-aws-ireland-ecs-express-rds.md`, where the system runs and its database, waits to be accepted or rejected. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 waits for the owner: records 0001 and 0002 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md` and `docs/adr/0002-java-spring-boot-spring-ai.md`), and record 0003, `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`, where the system runs and its database, waits to be accepted or rejected. It was written again on 2026-12-01: one server on AWS in Ireland for the demo period, and the managed services of AWS with the first paying client. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -98,9 +98,10 @@ Log:
 ### T02 · Write the first decisions
 - Type: Decision
 - Owner: development
-- Waiting for: the owner, who accepts or rejects [record 0003](docs/adr/0003-aws-ireland-ecs-express-rds.md)
+- Waiting for: the owner, who accepts or rejects [record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md)
 - Since: 2026-11-28
-- Detail: [docs/adr/README.md](docs/adr/README.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-ecs-express-rds.md](docs/adr/0003-aws-ireland-ecs-express-rds.md)
+- Last contact: 2026-12-01
+- Detail: [docs/adr/README.md](docs/adr/README.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-one-server-for-the-demo.md](docs/adr/0003-aws-ireland-one-server-for-the-demo.md)
 
 Each one a record with the status "proposed", shown to the owner one at a time: the stack, the pieces the project takes, how it is verified, and what stays out of the repository. Nothing about a product or a version is written from memory.
 
@@ -116,6 +117,7 @@ List:
 - [ ] What is kept about a person, for how long, and how a person asks to be forgotten
 - [ ] How an answer is judged right, and how a conversation on WhatsApp is simulated in a test
 - [ ] How the fixtures and the documents are each searched
+- [ ] The domain name that points to the server of the demo and is the address of the webhook (point 3 of record 0003)
 
 Log:
 - 2026-11-28: Created with the repository.
@@ -126,6 +128,7 @@ Log:
 - 2026-11-28: Records 0001 and 0002 accepted by the owner. Record 0001 rests on T05, still open.
 - 2026-11-28: Record 0003 proposed: AWS in Ireland, ECS Express Mode and RDS for PostgreSQL with pgvector. It waits for the owner. Next: the provider of the model.
 - 2026-12-01: Moved to Waiting while T07 is built. It goes on when the owner accepts or rejects record 0003. Next: the provider of the model.
+- 2026-12-01: Record 0003 written again, and still proposed. In the demo period the system runs on one server on AWS in Ireland, and it moves to ECS Express Mode and RDS with the first paying client. Its first proposal came to about 55 to 60 dollars a month with no client, once the charge for public addresses was added. Its file is now `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`. It waits for the owner.
 
 ## Blocked
 
@@ -143,7 +146,8 @@ Stages:
 - [ ] Reread and checked
 
 List:
-- [ ] The real monthly cost, read on the first bill of AWS and set against [record 0003](docs/adr/0003-aws-ireland-ecs-express-rds.md)
+- [ ] The real monthly cost, read on the first bill of AWS and set against [record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md)
+- [ ] The server of the demo on its first deployment: the memory that the service and PostgreSQL take, set against the plan of 2 GB, and the kind of its processor, for which the container image is built ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
 - [ ] The check that compares the architecture board with the code, in the first slice that has code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
 
 Log:

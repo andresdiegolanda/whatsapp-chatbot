@@ -37,7 +37,7 @@ CODE = re.compile(r"`([^`]+)`")
 
 
 def record_files(folder=RECORDS):
-    """The decision records, by their number: {'0003': 'docs/adr/0003-aws-ireland-ecs-express-rds.md'}."""
+    """The decision records, by their number: {'0003': 'docs/adr/0003-aws-ireland-one-server-for-the-demo.md'}."""
     return {f.name[:4]: f.relative_to(ROOT).as_posix() for f in sorted(folder.glob("[0-9][0-9][0-9][0-9]-*.md"))}
 
 

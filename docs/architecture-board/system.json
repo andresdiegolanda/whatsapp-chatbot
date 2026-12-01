@@ -6,7 +6,7 @@
   {"id": "conversation", "title": "A conversation", "sub": "from left to right: the question comes in, and the answer goes back", "rows": [0, 2], "columns": true},
   {"id": "kept", "title": "What is kept", "sub": "tables of one PostgreSQL database, like the two queues above", "rows": [4, 4]},
   {"id": "knowledge", "title": "The knowledge base of a client", "sub": "how its documents come in", "rows": [6, 6]},
-  {"id": "runs", "title": "Where it runs", "sub": "AWS in Ireland, as record 0003 proposes", "rows": [8, 8]}
+  {"id": "runs", "title": "Where it runs", "sub": "one server on AWS in Ireland for the demo period, as record 0003 proposes", "rows": [8, 8]}
  ],
  "columns": [
   {"col": 0, "title": "People"},
@@ -105,7 +105,7 @@
    "title": "Documents", "sub": "passages and their embeddings",
    "what": "The current documents of each client, cut into passages, each with its embedding and the version of its original, in PostgreSQL with pgvector.",
    "why": "A question on a document is a search among these passages. When a file is replaced or retired, its old version leaves the answers.",
-   "docs": ["docs/proof-of-concept.md", "docs/adr/0003-aws-ireland-ecs-express-rds.md"], "cards": ["T02", "T03"]},
+   "docs": ["docs/proof-of-concept.md", "docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02", "T03"]},
   {"id": "storage", "type": "external", "state": "designed", "col": 4, "row": 6,
    "title": "Storage of the client", "sub": "a shared folder, not chosen yet",
    "what": "A shared storage, such as Google Drive, S3 or similar, where a client leaves the documents of its knowledge base.",
@@ -121,21 +121,26 @@
    "what": "A parser that runs as a separate service and turns a hard document, such as a scanned file or one with tables, into clean text. Docling is the first candidate.",
    "why": "It is only added if the documents of the clients need better parsing than the readers of Spring AI give (record 0002).",
    "docs": ["docs/adr/0002-java-spring-boot-spring-ai.md"], "cards": ["T03"]},
-  {"id": "aws/ecs", "type": "infra", "state": "designed", "col": 2, "row": 8, "common": true,
-   "title": "ECS Express Mode", "sub": "one container, always on",
-   "what": "The service of AWS that runs the system as one container on Fargate, in Ireland, and gives it its public HTTPS address.",
-   "why": "The webhook needs an address that Meta can call, and one copy always running means no answer waits for the service to start. Record 0003 proposes it, and waits for the owner.",
-   "docs": ["docs/adr/0003-aws-ireland-ecs-express-rds.md"], "cards": ["T02"]},
-  {"id": "aws/rds", "type": "infra", "state": "designed", "col": 3, "row": 8, "common": true,
-   "title": "RDS for PostgreSQL", "sub": "one database, with pgvector",
-   "what": "One small instance of PostgreSQL in AWS, in Ireland, with pgvector. Every table of this board lives in it.",
-   "why": "One database holds the conversations, the queues, the fixtures and the documents, and the personal data stays in the European Union. Record 0003 proposes it, and waits for the owner.",
-   "docs": ["docs/adr/0003-aws-ireland-ecs-express-rds.md"], "cards": ["T02"]},
-  {"id": "aws/secrets", "type": "infra", "state": "designed", "col": 4, "row": 8, "common": true,
-   "title": "Secrets", "sub": "kept in AWS, never in the repo",
-   "what": "The token of Meta, its App Secret and the key of the model, kept in AWS and given to the service when it starts.",
-   "why": "No key is in the repository, and no session opens one (the rule \"Nothing sensitive\").",
-   "docs": ["docs/adr/0003-aws-ireland-ecs-express-rds.md"], "cards": ["T02"]}
+  {"id": "aws/server", "type": "infra", "state": "designed", "col": 2, "row": 8, "common": true,
+   "title": "Server of the demo", "sub": "one Lightsail server, in Ireland",
+   "what": "One server of Amazon Lightsail, with Linux, in Ireland. In the demo period it runs everything as containers: the service, PostgreSQL and the web server.",
+   "why": "A demo with no client does not pay for the managed services of AWS, which cost about 55 to 60 dollars a month with no traffic. With the first paying client the same container moves to ECS Express Mode, and the database to RDS. Record 0003 proposes it, and waits for the owner.",
+   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02", "T03"]},
+  {"id": "aws/https", "type": "infra", "state": "designed", "col": 3, "row": 8, "common": true,
+   "title": "Web server", "sub": "Caddy, for HTTPS",
+   "what": "Caddy, a web server, in a container on the server of the demo. It receives the calls of Meta over HTTPS, under a domain name that points to the server, and passes them to the webhook. It gets the certificate of that name and renews it.",
+   "why": "Meta only calls a webhook whose server has a valid certificate. The domain name is not decided yet. Record 0003 proposes it, and waits for the owner.",
+   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02"]},
+  {"id": "aws/postgres", "type": "infra", "state": "designed", "col": 4, "row": 8, "common": true,
+   "title": "PostgreSQL", "sub": "with pgvector, on the server",
+   "what": "PostgreSQL with pgvector, in a container on the server of the demo, with its data on the disk of the server. Every table of this board lives in it.",
+   "why": "One database holds the conversations, the queues, the fixtures and the documents, and the personal data stays in the European Union. In the demo period it has no backups: the fixtures and the documents are imported again, and the memory of the persons can be lost. Record 0003 proposes it, and waits for the owner.",
+   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02"]},
+  {"id": "aws/secrets", "type": "infra", "state": "designed", "col": 5, "row": 8, "common": true,
+   "title": "Secrets", "sub": "a file on the server",
+   "what": "The token of Meta, its App Secret and the key of the model, in a file on the server of the demo that only the service reads.",
+   "why": "No key is in the repository or in the container image, and no session opens one (the rule \"Nothing sensitive\").",
+   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02"]}
  ],
  "arrows": [
   {"id": "person>cloud-api", "from": "person", "to": "cloud-api", "type": "message", "state": "designed", "role": "path",
@@ -279,6 +284,9 @@
  "history": [
   {"date": "2026-12-01",
    "text": "The first version of the board: the design of records 0001 to 0003 and of the proof of concept. Nothing of the service is built yet. What is solid already exists outside it: the person, the Cloud API and the Meta app with its test number.",
-   "objects": ["person", "cloud-api", "meta-app", "demo-line", "webhook", "db/incoming", "handler", "media", "search", "model", "sender", "db/outgoing", "db/statuses", "db/persons", "db/conversations", "db/fixtures", "db/documents", "storage", "importer", "parser", "aws/ecs", "aws/rds", "aws/secrets"]}
+   "objects": ["person", "cloud-api", "meta-app", "demo-line", "webhook", "db/incoming", "handler", "media", "search", "model", "sender", "db/outgoing", "db/statuses", "db/persons", "db/conversations", "db/fixtures", "db/documents", "storage", "importer", "parser", "aws/secrets"]},
+  {"date": "2026-12-01",
+   "text": "Where it runs changes with the new proposal of record 0003. In the demo period, one server on AWS in Ireland runs the service, PostgreSQL and the web server that gives the webhook its HTTPS address, and the secrets are in a file on it. The objects aws/ecs and aws/rds leave the board: the managed services of AWS come back with the first paying client.",
+   "objects": ["aws/server", "aws/https", "aws/postgres", "aws/secrets"]}
  ]
 }

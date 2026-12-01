@@ -131,7 +131,7 @@ A card links to every document it refers to ([`onboarding/how-we-work.md`](../on
 
 | Check | A line it prints |
 |---|---|
-| A card that names a decision record by its number has a link to the file of that record, in its `Detail` field or in its text | `BACKLOG.md: T02 names record 0003 and has no link to docs/adr/0003-aws-ireland-ecs-express-rds.md` |
+| A card that names a decision record by its number has a link to the file of that record, in its `Detail` field or in its text | `BACKLOG.md: T02 names record 0003 and has no link to docs/adr/0003-aws-ireland-one-server-for-the-demo.md` |
 | A record that a card names exists | `BACKLOG.md: T02 names record 0009, which is not in docs/adr/` |
 
 It reads "record 0003", "records 0001 and 0002" and "records 0001 to 0003". It does not notice a document that is named in another way and not linked. For those, the page helps: a path in backticks that is in the repository is shown as a link.
