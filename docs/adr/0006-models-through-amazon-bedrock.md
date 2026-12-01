@@ -1,6 +1,6 @@
 # 0006. Reach the models through Amazon Bedrock, with the data inside the European Union
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-01
 
 ## Context

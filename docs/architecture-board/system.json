@@ -69,7 +69,7 @@
   {"id": "model", "type": "external", "state": "designed", "col": 6, "row": 0,
    "title": "Models on AWS", "sub": "Amazon Bedrock, in Europe",
    "what": "The models the system calls, from the AWS account of the project and inside the European Union. On Amazon Bedrock: one model to understand a question, word its answer and read an image, which starts as Amazon Nova 2 Lite, and Amazon Titan Text Embeddings V2 for the embeddings of the documents.",
-   "why": "The questions and the images of the persons stay in the European Union and train no model, in one account with one bill. The system reaches the models through the portable API of Spring AI (record 0002), so the model that answers is a setting: the 50 questions of the check decide which one stays. Record 0006 proposes it, and waits for the owner.",
+   "why": "The questions and the images of the persons stay in the European Union and train no model, in one account with one bill. The system reaches the models through the portable API of Spring AI (record 0002), so the model that answers is a setting: the 50 questions of the check decide which one stays. Record 0006 decides it.",
    "docs": ["docs/adr/0006-models-through-amazon-bedrock.md", "docs/adr/0002-java-spring-boot-spring-ai.md"], "cards": ["T02", "T03"]},
   {"id": "sender", "type": "service", "state": "designed", "col": 2, "row": 2,
    "title": "Sender", "sub": "takes the answers out",
@@ -302,6 +302,9 @@
    "objects": ["model"]},
   {"date": "2026-12-01",
    "text": "Voice notes leave the first version. The media reader takes images only, the scenario of the voice note becomes the one of an image, and the models are on Amazon Bedrock alone: record 0006 no longer proposes Amazon Transcribe.",
-   "objects": ["media", "model", "person"]}
+   "objects": ["media", "model", "person"]},
+  {"date": "2026-12-01",
+   "text": "Record 0006 is accepted: the models are reached through Amazon Bedrock, inside the European Union. Nothing of it is built yet.",
+   "objects": ["model"]}
  ]
 }
