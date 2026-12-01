@@ -119,6 +119,7 @@ The same ritual for everything makes small things expensive: that is why the siz
 - A rule is cited by its name, in quotes: the rule "One place per fact".
 - A technical term is explained the first time it appears in a document, or it is in the [glossary](glossary.md).
 - A file is named with its path from the root of the repository, in backticks: `onboarding/how-we-work.md`, not "the page about how we work".
+- A decision record is a file too. A page that names one links to it or gives its path, at least the first time, and does not name it by its number alone: [record 0003](../docs/adr/0003-aws-ireland-ecs-express-rds.md), or "record 0003, `docs/adr/0003-aws-ireland-ecs-express-rds.md`".
 - Versioned documents describe decisions and goals of the project, not conversations among those who work on it.
 
 ### Reading again and the one command
@@ -167,6 +168,11 @@ What a change carries depends on its size. What applies from this list:
 ## How the owner is told
 
 - **Short.** The conversation carries what the owner has to decide or to do. The detail goes to the repository and is named by its path.
+- **With the place of each thing.** A number or a name alone is not enough: whatever is named from the repository comes with exactly where it is, every time a reply names it.
+  - A decision record, with its path: "record 0003, `docs/adr/0003-aws-ireland-ecs-express-rds.md`".
+  - A card, with its file and its heading: "card `T05`, in `BACKLOG.md` under `### T05`".
+  - An object or an arrow of the architecture board, with its reference: "`architecture: webhook`, in `docs/architecture-board/system.json`".
+  - Anything else, such as a rule, a section or a check, with the file that holds it.
 - **With paths to choose.** When there is a decision ahead, two or three paths to accept or to reject, the recommended one first, each with what it costs. With no decision ahead, no paths.
 - **With three lines for a medium or a large change:** what is approved, what a revert would not undo and which check covers it.
 - **With what was not done.** What was not verified is said, and so is what was done beyond what was asked. If something that was stated turned out to be false, the document is corrected and the owner is told.
