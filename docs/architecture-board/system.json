@@ -128,8 +128,8 @@
    "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02", "T03"]},
   {"id": "aws/https", "type": "infra", "state": "designed", "col": 3, "row": 8, "common": true,
    "title": "Web server", "sub": "Caddy, for HTTPS",
-   "what": "Caddy, a web server, in a container on the server of the demo. It receives the calls of Meta over HTTPS, under a domain name that points to the server, and passes them to the webhook. It gets the certificate of that name and renews it.",
-   "why": "Meta only calls a webhook whose server has a valid certificate. The domain name is not decided yet. Record 0003 proposes it, and waits for the owner.",
+   "what": "Caddy, a web server, in a container on the server of the demo. It receives the calls of Meta over HTTPS, under the name chatbot.adlanda.com, which points to the server, and passes them to the webhook. It gets the certificate of that name and renews it.",
+   "why": "Meta only calls a webhook whose server has a valid certificate, and a certificate needs a domain name. The name is a subdomain of a domain that the owner already has. Record 0003 proposes it, and waits for the owner.",
    "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02"]},
   {"id": "aws/postgres", "type": "infra", "state": "designed", "col": 4, "row": 8, "common": true,
    "title": "PostgreSQL", "sub": "with pgvector, on the server",
@@ -290,6 +290,9 @@
    "objects": ["aws/server", "aws/https", "aws/postgres", "aws/secrets"]},
   {"date": "2026-12-01",
    "text": "The server of the demo starts on the plan of 4 GB of memory, as point 4 of record 0003 now says.",
-   "objects": ["aws/server"]}
+   "objects": ["aws/server"]},
+  {"date": "2026-12-01",
+   "text": "The address of the webhook in the demo period is chatbot.adlanda.com, as point 3 of record 0003 now says.",
+   "objects": ["aws/https"]}
  ]
 }

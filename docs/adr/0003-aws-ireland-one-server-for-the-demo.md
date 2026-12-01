@@ -23,7 +23,7 @@ So this record separates two periods:
    - the service;
    - PostgreSQL with pgvector, with its data on the disk of the server. One database holds conversations, queues, fixtures and documents;
    - Caddy, a web server. It receives the calls of Meta over HTTPS and passes them to the service, and it gets the certificate of the address and renews it.
-3. The server has a static address, which is a public address that does not change, and a domain name points to it. That name is the address of the webhook. Which name is not decided yet (T02).
+3. The server has a static address, which is a public address that does not change, and a domain name points to it: `chatbot.adlanda.com`, a subdomain of a domain that the owner already has. That name is the address of the webhook.
 4. The server starts on the plan of 4 GB of memory. It leaves room for the document parser of [record 0002](0002-java-spring-boot-spring-ai.md) on the same server, if the demo needs it.
 5. The secrets, such as the token of Meta, its App Secret and the key of the model, are in a file on the server that only the service reads. None of them is in the repository or in the container image.
 6. The server installs its security updates by itself. From the internet it takes only the calls on ports 80 and 443, and the connection that the owner uses to manage it.
@@ -38,6 +38,7 @@ For the demo period:
 - A plan of Lightsail has one fixed price, which includes a public IPv4 address, the disk and an amount of traffic. The plan of 2 GB costs 12 dollars a month, with 2 vCPUs, 60 GB of disk and 3 TB of transfer. The plan of 4 GB costs 24 dollars a month, with 80 GB of disk and 4 TB of transfer [PROVEN: https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-bundles.html, read 2026-12-01].
 - A static address costs nothing while it is attached to a server [PROVEN: https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-static-ip-addresses-in-amazon-lightsail.html, read 2026-12-01]. Without it, the public address of the server changes each time the server stops and starts, and the domain name would have to follow it [PROVEN: https://docs.aws.amazon.com/lightsail/latest/userguide/lightsail-create-static-ip.html, read 2026-12-01].
 - Meta only calls a webhook whose server has a valid TLS or SSL certificate, and it does not take a self-signed one [PROVEN: https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint, read 2026-12-01]. The managed setup gives that address by itself. On a server it takes a domain name and a web server.
+- The name is a subdomain of `adlanda.com`, a domain of the owner, so it costs nothing more and no domain is bought. It leaves out the word WhatsApp: the brand guidelines of WhatsApp ask not to use domain names that could be confused with it [PROVEN: https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/, read 2026-12-01].
 - Caddy gets the certificate of a public domain name from a public certificate authority, and keeps it renewed, when the name points to the server and ports 80 and 443 are open [PROVEN: https://caddyserver.com/docs/automatic-https, read 2026-12-01]. No certificate is renewed by hand.
 - The code is the same in both periods: one container, and one PostgreSQL database with pgvector. The move to the managed setup is a deployment, and no part of the service is written again [INFERRED: from the design, where the service takes the address of its database and its secrets from outside; the move is not done yet].
 - The server starts on the plan of 4 GB and not on the one of 2 GB, for 12 dollars more a month. On 2 GB the service, PostgreSQL and Caddy are tight, and the parser does not fit next to them. On 4 GB there is room for the four [ASSUMED: T03]. What they take is measured on the first deployment.
@@ -67,7 +68,7 @@ For the managed setup, as read for the first proposal:
 In the demo period:
 
 - 24 dollars a month for the server, on the plan of 4 GB [PROVEN: the page of the plans, cited above]. It is billed from the first day: the offer of three free months stops at the plan of 12 dollars [PROVEN: https://aws.amazon.com/lightsail/pricing/, read 2026-12-01]. The first bill gives the real figure [ASSUMED: T03].
-- A domain name, paid apart and by the year, unless a subdomain of a name that the owner already has is used. Its price is looked up when the name is decided (T02).
+- The domain name costs nothing more: it is a subdomain of a domain that the owner already pays for. One address record is added to the DNS of that domain when the server exists, and the owner adds it (T03).
 - The server is the owner's to look after: its updates, its containers and its disk. In the managed setup AWS does that work.
 - No backups: if the server or its disk is lost, the demo forgets the persons who wrote to it. The fixtures and the documents are imported again.
 - No standby: if the server stops, the system stops until someone starts it again. Meta retries a failed delivery over the next 7 days ([`docs/proof-of-concept.md`](../proof-of-concept.md)), so a question sent in that time arrives late instead of being lost.
