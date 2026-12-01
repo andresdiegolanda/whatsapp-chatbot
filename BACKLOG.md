@@ -129,6 +129,7 @@ Log:
 - 2026-11-28: Record 0003 proposed: AWS in Ireland, ECS Express Mode and RDS for PostgreSQL with pgvector. It waits for the owner. Next: the provider of the model.
 - 2026-12-01: Moved to Waiting while T07 is built. It goes on when the owner accepts or rejects record 0003. Next: the provider of the model.
 - 2026-12-01: Record 0003 written again, and still proposed. In the demo period the system runs on one server on AWS in Ireland, and it moves to ECS Express Mode and RDS with the first paying client. Its first proposal came to about 55 to 60 dollars a month with no client, once the charge for public addresses was added. Its file is now `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`. It waits for the owner.
+- 2026-12-01: The owner sets the plan of 4 GB for the server of the demo, at 24 dollars a month. Point 4 of record 0003 says so. The record is still proposed.
 
 ## Blocked
 
@@ -147,7 +148,7 @@ Stages:
 
 List:
 - [ ] The real monthly cost, read on the first bill of AWS and set against [record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md)
-- [ ] The server of the demo on its first deployment: the memory that the service and PostgreSQL take, set against the plan of 2 GB, and the kind of its processor, for which the container image is built ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
+- [ ] The server of the demo on its first deployment: the memory that the service and PostgreSQL take, set against the plan of 4 GB and against the one of 2 GB, and the kind of its processor, for which the container image is built ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
 - [ ] The check that compares the architecture board with the code, in the first slice that has code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
 
 Log:

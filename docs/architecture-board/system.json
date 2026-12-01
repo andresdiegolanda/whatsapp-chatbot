@@ -123,7 +123,7 @@
    "docs": ["docs/adr/0002-java-spring-boot-spring-ai.md"], "cards": ["T03"]},
   {"id": "aws/server", "type": "infra", "state": "designed", "col": 2, "row": 8, "common": true,
    "title": "Server of the demo", "sub": "one Lightsail server, in Ireland",
-   "what": "One server of Amazon Lightsail, with Linux, in Ireland. In the demo period it runs everything as containers: the service, PostgreSQL and the web server.",
+   "what": "One server of Amazon Lightsail, with Linux, in Ireland, on the plan of 4 GB of memory. In the demo period it runs everything as containers: the service, PostgreSQL and the web server.",
    "why": "A demo with no client does not pay for the managed services of AWS, which cost about 55 to 60 dollars a month with no traffic. With the first paying client the same container moves to ECS Express Mode, and the database to RDS. Record 0003 proposes it, and waits for the owner.",
    "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02", "T03"]},
   {"id": "aws/https", "type": "infra", "state": "designed", "col": 3, "row": 8, "common": true,
@@ -287,6 +287,9 @@
    "objects": ["person", "cloud-api", "meta-app", "demo-line", "webhook", "db/incoming", "handler", "media", "search", "model", "sender", "db/outgoing", "db/statuses", "db/persons", "db/conversations", "db/fixtures", "db/documents", "storage", "importer", "parser", "aws/secrets"]},
   {"date": "2026-12-01",
    "text": "Where it runs changes with the new proposal of record 0003. In the demo period, one server on AWS in Ireland runs the service, PostgreSQL and the web server that gives the webhook its HTTPS address, and the secrets are in a file on it. The objects aws/ecs and aws/rds leave the board: the managed services of AWS come back with the first paying client.",
-   "objects": ["aws/server", "aws/https", "aws/postgres", "aws/secrets"]}
+   "objects": ["aws/server", "aws/https", "aws/postgres", "aws/secrets"]},
+  {"date": "2026-12-01",
+   "text": "The server of the demo starts on the plan of 4 GB of memory, as point 4 of record 0003 now says.",
+   "objects": ["aws/server"]}
  ]
 }
