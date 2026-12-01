@@ -66,6 +66,11 @@ def dependencies(text):
     return list(dict.fromkeys(found))
 
 
+def links(text):
+    """The Markdown links of a text, as {text, path}."""
+    return [{"text": label, "path": target} for label, target in LINK.findall(text or "")]
+
+
 def read(path=BACKLOG):
     """Reads the backlog. Returns (data, errors): errors are lines the pages cannot be built from."""
     path = Path(path)
@@ -167,7 +172,12 @@ def read(path=BACKLOG):
         c["since"] = f.get("Since", "")
         c["lastContact"] = f.get("Last contact", "")
         c["goesOnWithoutIt"] = f.get("Goes on without it", "")
-        c["detail"] = [{"text": text, "path": target} for text, target in LINK.findall(f.get("Detail", ""))]
+        c["detail"] = links(f.get("Detail", ""))
+        # Every document the card links to, once each: its detail first, then what its fields, its notes,
+        # its stages and its list link. The kanban shows them on the card.
+        linked = c["detail"] + links(" ".join([c["waitingFor"], c["goesOnWithoutIt"]] + c["notes"]
+                                              + [item["text"] for item in c["stages"] + c["list"]]))
+        c["documents"] = list({d["path"]: d for d in reversed(linked)}.values())[::-1]
         order[c["column"]] = order.get(c["column"], 0) + 1
         c["order"] = order[c["column"]]
         if c["type"] not in types:

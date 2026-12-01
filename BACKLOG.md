@@ -77,6 +77,8 @@ Log:
 - YYYY-MM-DD: What happened.
 ```
 
+A card links to every document it refers to: in its `Detail` field, or where its text names the document. The [kanban](kanban/README.md) shows those links on the card, and `tools/kanban.py` fails when a card names a decision record and has no link to it.
+
 ## In progress
 
 ## Ready
@@ -96,9 +98,9 @@ Log:
 ### T02 · Write the first decisions
 - Type: Decision
 - Owner: development
-- Waiting for: the owner, who accepts or rejects record 0003
+- Waiting for: the owner, who accepts or rejects [record 0003](docs/adr/0003-aws-ireland-ecs-express-rds.md)
 - Since: 2026-11-28
-- Detail: [docs/adr/README.md](docs/adr/README.md)
+- Detail: [docs/adr/README.md](docs/adr/README.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-ecs-express-rds.md](docs/adr/0003-aws-ireland-ecs-express-rds.md)
 
 Each one a record with the status "proposed", shown to the owner one at a time: the stack, the pieces the project takes, how it is verified, and what stays out of the repository. Nothing about a product or a version is written from memory.
 
@@ -141,13 +143,34 @@ Stages:
 - [ ] Reread and checked
 
 List:
-- [ ] The real monthly cost, read on the first bill of AWS and set against record 0003
-- [ ] The check that compares the architecture board with the code, in the first slice that has code (record 0005)
+- [ ] The real monthly cost, read on the first bill of AWS and set against [record 0003](docs/adr/0003-aws-ireland-ecs-express-rds.md)
+- [ ] The check that compares the architecture board with the code, in the first slice that has code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
 
 Log:
 - 2026-11-28: Created with the repository.
 
 ## Done
+
+### T08 · Link each card of the kanban to the documents it refers to
+- Type: Tool
+- Owner: development
+- Detail: [kanban/README.md](kanban/README.md), [tools/README.md](tools/README.md)
+
+A card that refers to a document shows the link to it, on the card and in its detail. The rule is written under "How a card is written", above, and in `onboarding/how-we-work.md`.
+
+Stages:
+- [x] Written
+- [x] Tried
+- [x] Documented
+
+List:
+- [x] The kanban shows on each card the documents it links, by their path
+- [x] A path in backticks that is in the repository is shown as a link
+- [x] `tools/kanban.py` fails when a card names a decision record and has no link to it
+- [x] The cards that named a record with no link now link it
+
+Log:
+- 2026-12-01: Created and done. Size: medium. Commit and push authorized by the request that set the rule.
 
 ### T07 · Build the kanban and the architecture board
 - Type: Tool

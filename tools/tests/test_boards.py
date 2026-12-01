@@ -78,8 +78,11 @@ Log:
 - Type: Check
 - Owner: development
 - Depends on: T01 to T02
-- Waiting for: the owner
+- Waiting for: the owner, who reads [record 0001](docs/adr/0001-one.md)
 - Since: 2026-01-02
+- Detail: [docs/page.md](docs/page.md), [docs/adr/0001-one.md](docs/adr/0001-one.md)
+
+It follows record 0001 and [another page](docs/other.md).
 
 ## Done
 
@@ -122,9 +125,28 @@ class Backlog(unittest.TestCase):
 
     def test_reads_what_a_card_waits_for_and_a_range(self):
         card = self.read()[0]["cards"][1]
-        self.assertEqual((card["waitingFor"], card["since"]), ("the owner", "2026-01-02"))
+        self.assertEqual((card["waitingFor"], card["since"]), ("the owner, who reads [record 0001](docs/adr/0001-one.md)", "2026-01-02"))
         self.assertEqual(card["dependencies"], ["T01", "T02"])
         self.assertEqual(backlog_md.dependencies("T05-T07, T09"), ["T05", "T06", "T07", "T09"])
+
+    def test_reads_the_documents_a_card_links_once_each(self):
+        cards = self.read()[0]["cards"]
+        self.assertEqual([d["path"] for d in cards[1]["documents"]], ["docs/page.md", "docs/adr/0001-one.md", "docs/other.md"])
+        self.assertEqual([d["path"] for d in cards[0]["documents"]], ["docs/page.md"])
+        self.assertEqual(cards[2]["documents"], [])
+
+    def test_a_card_links_to_every_record_it_names(self):
+        records = {"0001": "docs/adr/0001-one.md", "0002": "docs/adr/0002-two.md", "0003": "docs/adr/0003-three.md"}
+        self.assertEqual(kanban.unlinked_records(self.read()[0], records), [])
+        named = self.read(SAMPLE.replace("- 2026-01-02: Started.", "- 2026-01-02: Records 0001 to 0003 proposed."))[0]
+        self.assertEqual(kanban.unlinked_records(named, records),
+                         [f"BACKLOG.md: T02 names record {n} and has no link to {records[n]}" for n in ("0001", "0002", "0003")])
+        linked = self.read(SAMPLE.replace("- [ ] One thing", "- [ ] One thing of [record 0002](docs/adr/0002-two.md#costs)")
+                           .replace("on two lines.", "on two lines, after record 0002."))[0]
+        self.assertEqual(kanban.unlinked_records(linked, records), [])
+        self.assertTrue(any("record 0001, which is not in docs/adr/" in p for p in kanban.unlinked_records(self.read()[0], {})))
+        self.assertEqual(kanban.named_records("Records 0001 and 0002; records 0004 to 0006, record 0009."),
+                         ["0001", "0002", "0004", "0005", "0006", "0009"])
 
     def test_says_what_it_cannot_read(self):
         self.assertTrue(any("### T07" in e for e in self.read(SAMPLE.replace("### T01 · Start", "### Start"))[1]))
@@ -204,6 +226,9 @@ class Pages(unittest.TestCase):
         self.assertNotIn(kanban.DATA_MARK, html)
         for card in backlog_md.read()[0]["cards"]:
             self.assertIn(f'"id": "{card["id"]}"', html)
+        self.assertIn("BACKLOG.md", kanban.linked_paths(backlog_md.read()[0]))
+        self.assertIn('"paths": [', html)
+        self.assertEqual(kanban.unlinked_records(backlog_md.read()[0], kanban.record_files()), [])
 
     def test_the_board_holds_every_object_and_the_cards(self):
         pages, errors = architecture_board.generate()

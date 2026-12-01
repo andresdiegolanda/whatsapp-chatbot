@@ -102,6 +102,9 @@
   .bar i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
   .bar i.on { background: var(--ok); }
   .needs { font-size: 12px; color: var(--muted); }
+  .docs { display: flex; flex-direction: column; gap: 2px; font-family: var(--mono); font-size: 11.5px; line-height: 1.4; border-top: 1px dashed var(--line); padding-top: 5px; }
+  .docs a { overflow-wrap: anywhere; text-decoration: none; }
+  .docs a:hover { text-decoration: underline; }
   .needs .missing { color: var(--wait); font-weight: 500; }
 
   .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 5px 11px; text-decoration: none; color: inherit; }
@@ -172,7 +175,7 @@
   <main class="board" id="board"></main>
 
   <footer id="foot">
-    <div><b>How it is read.</b> Each column says at the top what it means. Open a card to see its stages, its list, its notes and its log. The link to a card ends in its number, for example <code>#T02</code>.</div>
+    <div><b>How it is read.</b> Each column says at the top what it means. A card shows the documents it refers to, as links to where they are. Open a card to see its stages, its list, its notes and its log. The link to a card ends in its number, for example <code>#T02</code>.</div>
     <div><b>How it is changed.</b> This page is read only. The cards are changed in <code>BACKLOG.md</code>, in the repository, and the page is generated and published again after every push to <code>main</code>.</div>
     <div><b>In a session.</b> <code>python tools/kanban.py</code> generates it in <code>kanban/index.html</code>, which is not versioned: it opens in any browser.</div>
   </footer>
@@ -197,6 +200,8 @@
   var meta = DATA.meta;
   var cards = {};
   DATA.cards.forEach(function (c) { cards[c.id] = c; });
+  var PATHS = {};
+  (meta.paths || []).forEach(function (p) { PATHS[p] = true; });
   var filter = "all", open = null, lastOpen = null;
   try { var f0 = localStorage.getItem(FILTER_KEY); if (f0) { filter = f0; } } catch (e) { /* no storage */ }
   if (filter !== "all" && !meta.owners.some(function (o) { return o.name === filter; })) { filter = "all"; }
@@ -229,12 +234,23 @@
     var re = /`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g, last = 0, m;
     while ((m = re.exec(text)) !== null) {
       if (m.index > last) { frag.appendChild(document.createTextNode(text.slice(last, m.index))); }
-      if (m[1] !== undefined) { frag.appendChild(el("code", { text: m[1] })); }
+      if (m[1] !== undefined) {
+        var code = el("code", { text: m[1] });
+        frag.appendChild(PATHS[m[1]] ? el("a", { href: urlOf(m[1]), target: "_blank", rel: "noopener noreferrer" }, [code]) : code);
+      }
       else { frag.appendChild(el("a", { href: urlOf(m[3]), target: "_blank", rel: "noopener noreferrer", text: m[2] })); }
       last = re.lastIndex;
     }
     if (last < text.length) { frag.appendChild(document.createTextNode(text.slice(last))); }
     return frag;
+  }
+  // the same text with no marks: for a chip, where a link cannot go
+  function plain(text) { return (text || "").replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1").replace(/`/g, ""); }
+  // a document of a card, as a link that shows where it is. A click on it does not open the card.
+  function docLink(d) {
+    var outside = /^https?:\/\//.test(d.path);
+    return el("a", { href: urlOf(d.path), target: "_blank", rel: "noopener noreferrer", text: outside ? d.text : d.path, title: outside ? d.path : d.text,
+      onclick: function (e) { e.stopPropagation(); }, onkeydown: function (e) { e.stopPropagation(); } });
   }
   function capital(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function typeOf(c) { return meta.types[c.type] || { name: c.type, stages: [] }; }
@@ -269,7 +285,7 @@
     var next = progress[0] || ready[0];
     if (next) { s.appendChild(stat("next", progress[0] ? "In progress" : "Next", next.id + " · " + next.title)); }
     var by = {};
-    waiting.forEach(function (c) { var w = c.waitingFor || "someone"; by[w] = (by[w] || 0) + 1; });
+    waiting.forEach(function (c) { var w = plain(c.waitingFor) || "someone"; by[w] = (by[w] || 0) + 1; });
     s.appendChild(stat("", "Waiting for", Object.keys(by).map(function (k) { return k + (by[k] > 1 ? " (" + by[k] + ")" : ""); }).join(" · ") || "nothing"));
     s.appendChild(stat("", "Blocked", blocked.length ? blocked.map(function (c) { return c.id; }).join(" · ") : "none"));
     s.appendChild(stat("", "Done", done.length + " of " + vis.length + " cards"));
@@ -301,7 +317,7 @@
       el("div", { cls: "row" }, [
         el("span", { cls: "chip id", text: c.id }),
         el("span", { cls: "chip k-" + c.type, text: type.name }),
-        c.column === "waiting" && c.waitingFor ? el("span", { cls: "chip " + (overdue(c) ? "late" : "wait"), text: "waits for: " + c.waitingFor + (c.since ? ", since " + date(c.since) : "") }) : null
+        c.column === "waiting" && c.waitingFor ? el("span", { cls: "chip " + (overdue(c) ? "late" : "wait"), text: "waits for: " + plain(c.waitingFor) + (c.since ? ", since " + date(c.since) : "") }) : null
       ]),
       el("div", { cls: "title", text: c.title })
     ];
@@ -316,6 +332,7 @@
     if ((c.list || []).length) { kids.push(el("div", { cls: "who", text: "List " + c.list.filter(function (x) { return x.done; }).length + "/" + c.list.length })); }
     var m = missing(c);
     kids.push(el("div", { cls: "needs" }, ["Owner: " + c.owner, m.length ? " · " : null, m.length ? el("span", { cls: "missing", text: "needs " + m.join(", ") }) : null]));
+    if ((c.documents || []).length) { kids.push(el("div", { cls: "docs", "aria-label": "Documents it refers to" }, c.documents.map(docLink))); }
     return el("article", { cls: "card", tabindex: "0", role: "button", "data-id": c.id,
       "aria-label": c.id + ", " + c.title + ", " + columnName(c.column),
       onclick: function () { openCard(c.id); },
@@ -372,10 +389,10 @@
       el("h2", { id: "p-title", tabindex: "-1", text: c.title })]),
       el("button", { cls: "btn", type: "button", text: "Close", "aria-label": "Close the card", onclick: function () { closeCard(); } })]));
     var fields = [fieldOf("Column", columnName(c.column)), fieldOf("Owner", c.owner)];
-    if (c.waitingFor) { fields.push(fieldOf("Waiting for", c.waitingFor)); }
+    if (c.waitingFor) { fields.push(fieldOf("Waiting for", inline(c.waitingFor))); }
     if (c.since) { fields.push(fieldOf("Since", date(c.since))); }
     if (c.lastContact) { fields.push(fieldOf("Last contact", date(c.lastContact))); }
-    if (c.goesOnWithoutIt) { fields.push(fieldOf("Goes on without it", c.goesOnWithoutIt)); }
+    if (c.goesOnWithoutIt) { fields.push(fieldOf("Goes on without it", inline(c.goesOnWithoutIt))); }
     p.appendChild(el("dl", { cls: "fields" }, fields));
     var deps = c.dependencies || [];
     if (deps.length) {
@@ -391,10 +408,10 @@
       c.notes.forEach(function (n) { var par = el("p"); par.appendChild(inline(n)); notes.appendChild(par); });
       p.appendChild(section("Notes", notes));
     }
-    if ((c.detail || []).length) {
+    if ((c.documents || []).length) {
       var refs = el("ul", { cls: "refs" });
-      c.detail.forEach(function (d) { refs.appendChild(el("li", {}, [el("a", { href: urlOf(d.path), target: "_blank", rel: "noopener noreferrer", text: d.text })])); });
-      p.appendChild(section("Where the detail is", refs));
+      c.documents.forEach(function (d) { refs.appendChild(el("li", {}, [docLink(d)])); });
+      p.appendChild(section("Documents it refers to", refs));
     }
     var log = el("ul", { cls: "log" });
     (c.log || []).slice().reverse().forEach(function (r) { var tx = el("span"); tx.appendChild(inline(r.text)); log.appendChild(el("li", {}, [el("span", { cls: "d", text: date(r.date) }), tx])); });

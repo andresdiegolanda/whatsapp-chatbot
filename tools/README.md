@@ -102,7 +102,7 @@ Four programs generate the two pages of the project, the kanban and the architec
 | Program | What it does | It reads | It writes |
 |---|---|---|---|
 | `backlog_md.py` | Reads the backlog for the others: the note at the top, the tables of columns, types and owners, and every card | `BACKLOG.md`, and the name of the project in `README.md` | Nothing |
-| `kanban.py` | Generates the kanban | `BACKLOG.md` and `kanban/template.html` | `kanban/index.html` |
+| `kanban.py` | Checks that each card links to the records it names, and generates the kanban | `BACKLOG.md`, `kanban/template.html` and the names of the files in `docs/adr/` | `kanban/index.html` |
 | `architecture_board.py` | Checks the model of the system and generates the architecture board | `docs/architecture-board/system.json`, its `template.html` and `BACKLOG.md` | `docs/architecture-board/index.html` |
 | `build_site.py` | Builds the whole site: a home page, the two pages and the symbols of the project | The same sources, and `docs/brand/` | `tmp/site/`, or the folder it is given |
 
@@ -124,6 +124,17 @@ flowchart LR
     A --> S
     S --> P[The site:<br/>home, kanban and board]
 ```
+
+### What `kanban.py` checks
+
+A card links to every document it refers to ([`onboarding/how-we-work.md`](../onboarding/how-we-work.md), under "The architecture board and the kanban"). `kanban.py` checks the part of that rule a program can check: the decision records.
+
+| Check | A line it prints |
+|---|---|
+| A card that names a decision record by its number has a link to the file of that record, in its `Detail` field or in its text | `BACKLOG.md: T02 names record 0003 and has no link to docs/adr/0003-aws-ireland-ecs-express-rds.md` |
+| A record that a card names exists | `BACKLOG.md: T02 names record 0009, which is not in docs/adr/` |
+
+It reads "record 0003", "records 0001 and 0002" and "records 0001 to 0003". It does not notice a document that is named in another way and not linked. For those, the page helps: a path in backticks that is in the repository is shown as a link.
 
 ### What `architecture_board.py` checks
 
@@ -150,7 +161,7 @@ python tools/tests/test_boards.py
 
 `tools/tests/test_boards.py` tries the four programs: it reads a sample backlog and the backlog of this repository, changes the model one thing at a time and expects the problem of each check, and generates the three pages. A check that is switched off is noticed. It ends with `OK`.
 
-[PROVEN: run on 2026-12-01 with Python 3.13 on Linux and Python 3.14 on Windows 11, 14 cases, all passing. Both pages were opened as local files in Chrome for Testing 153, with no error in the console]
+[PROVEN: run on 2026-12-01 with Python 3.13 on Linux and Python 3.14 on Windows 11, 16 cases, all passing. Both pages were opened as local files in Chrome for Testing 153, with no error in the console]
 
 ## When it is run
 

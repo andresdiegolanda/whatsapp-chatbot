@@ -90,6 +90,7 @@ The system is drawn in the [architecture board](../docs/architecture-board/READM
 - **Every change of the system is made on the board in the same change.** A change of the code or of the design that touches an object or an arrow changes [`docs/architecture-board/system.json`](../docs/architecture-board/system.json) in the same commit, and adds an entry to its history. What is built passes from designed to implemented in the commit that builds it.
 - **A request cites the board.** An object is cited as `architecture: webhook`, and an arrow as `architecture: cloud-api>webhook`.
 - **The kanban is read only.** A card is changed in `BACKLOG.md`.
+- **A card links to every document it refers to.** A decision record, or any other document that a card names, is written in the card as a link: in its `Detail` field, or where its text names it, as in "it waits for [record 0003](../docs/adr/0003-aws-ireland-ecs-express-rds.md)". The kanban shows those links on the card, by their path. `tools/kanban.py` fails when a card names a record and has no link to it.
 - **After a change of the model or of the backlog, the pages are generated:** `python tools/build_site.py` checks the model and leaves the whole site under `tmp/site/`. With a problem it says which, and writes nothing.
 
 ### The size of a change
