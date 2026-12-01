@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is in progress: the kanban and the architecture board, which shows what is designed and what is implemented (record 0005). T02 waits for the owner: records 0001 and 0002 are accepted, and record 0003, where the system runs and its database, waits to be accepted or rejected. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005). T02 waits for the owner: records 0001 and 0002 are accepted, and record 0003, where the system runs and its database, waits to be accepted or rejected. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -79,28 +79,6 @@ Log:
 
 ## In progress
 
-### T07 · Build the kanban and the architecture board
-- Type: Tool
-- Owner: development
-- Detail: [docs/adr/0005-architecture-board-and-kanban.md](docs/adr/0005-architecture-board-and-kanban.md)
-
-Two pages generated from the repository and published on GitHub Pages. The kanban shows the cards of `BACKLOG.md`. The architecture board shows the system object by object, from `docs/architecture-board/system.json`: what is implemented and what is designed are told apart at a glance.
-
-Stages:
-- [x] Written
-- [x] Tried
-- [x] Documented
-
-List:
-- [x] The kanban: `tools/backlog_md.py`, `tools/kanban.py` and `kanban/template.html`
-- [x] The architecture board: `tools/architecture_board.py`, its template and the first model of the system
-- [x] The site and its workflow: `tools/build_site.py` and `.github/workflows/publish.yml`
-- [ ] GitHub Pages turned on in the repository, and the first publication seen
-
-Log:
-- 2026-12-01: Created. Size: large, because it changes the way of working: record 0005, accepted. Commit and push authorized for this task.
-- 2026-12-01: Written, tried and documented. The tests pass, and both pages open as local files with no error. Pages is still to be turned on.
-
 ## Ready
 
 ### T05 · Read the clause on AI Providers in the WhatsApp terms
@@ -170,6 +148,29 @@ Log:
 - 2026-11-28: Created with the repository.
 
 ## Done
+
+### T07 · Build the kanban and the architecture board
+- Type: Tool
+- Owner: development
+- Detail: [docs/adr/0005-architecture-board-and-kanban.md](docs/adr/0005-architecture-board-and-kanban.md)
+
+Two pages generated from the repository and published on GitHub Pages. The kanban shows the cards of `BACKLOG.md`. The architecture board shows the system object by object, from `docs/architecture-board/system.json`: what is implemented and what is designed are told apart at a glance.
+
+Stages:
+- [x] Written
+- [x] Tried
+- [x] Documented
+
+List:
+- [x] The kanban: `tools/backlog_md.py`, `tools/kanban.py` and `kanban/template.html`
+- [x] The architecture board: `tools/architecture_board.py`, its template and the first model of the system
+- [x] The site and its workflow: `tools/build_site.py` and `.github/workflows/publish.yml`
+- [x] GitHub Pages turned on in the repository, and the first publication seen
+
+Log:
+- 2026-12-01: Created. Size: large, because it changes the way of working: record 0005, accepted. Commit and push authorized for this task.
+- 2026-12-01: Written, tried and documented. The tests pass, and both pages open as local files with no error. Pages is still to be turned on.
+- 2026-12-01: GitHub Pages turned on, with GitHub Actions as its source. The first run of the workflow published the site, and the three pages it serves are byte for byte the ones built in a clone. Done.
 
 ### T06 · Choose the license of the repository
 - Type: Decision
