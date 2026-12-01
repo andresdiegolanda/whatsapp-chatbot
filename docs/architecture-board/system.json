@@ -67,10 +67,10 @@
    "why": "The client is fixed before the search, so nothing of one client reaches another. How the fixtures and the documents are each searched is one of the first decisions.",
    "docs": ["docs/proof-of-concept.md"], "cards": ["T02", "T03"]},
   {"id": "model", "type": "external", "state": "designed", "col": 6, "row": 0,
-   "title": "Model, through an API", "sub": "the provider is not chosen",
-   "what": "The models the system calls: one to understand a question and word its answer, one to transcribe a voice note, one to read an image and one for the embeddings of the documents.",
-   "why": "The system reaches them through the portable API of Spring AI, so the provider can change without rewriting it (record 0002). Which provider is one of the first decisions.",
-   "docs": ["docs/adr/0002-java-spring-boot-spring-ai.md"], "cards": ["T02"]},
+   "title": "Models on AWS", "sub": "Bedrock and Transcribe, in Europe",
+   "what": "The models the system calls, from the AWS account of the project and inside the European Union. On Amazon Bedrock: one model to understand a question, word its answer and read an image, which starts as Amazon Nova 2 Lite, and Amazon Titan Text Embeddings V2 for the embeddings of the documents. Amazon Transcribe, in Ireland, to transcribe a voice note.",
+   "why": "The questions, the voice notes and the images of the persons stay in the European Union and train no model, in one account with one bill. The system reaches the models through the portable API of Spring AI (record 0002), so the model that answers is a setting: the 50 questions of the check decide which one stays. Record 0006 proposes it, and waits for the owner.",
+   "docs": ["docs/adr/0006-models-through-amazon-bedrock.md", "docs/adr/0002-java-spring-boot-spring-ai.md"], "cards": ["T02", "T03"]},
   {"id": "sender", "type": "service", "state": "designed", "col": 2, "row": 2,
    "title": "Sender", "sub": "takes the answers out",
    "what": "The part that takes each answer from the outgoing queue, sends it through the Cloud API and records its id and its statuses.",
@@ -296,6 +296,9 @@
    "objects": ["aws/https"]},
   {"date": "2026-12-01",
    "text": "Record 0003 is accepted: where the system runs in the demo period is decided, and no longer a proposal. Nothing of it is built yet.",
-   "objects": ["aws/server", "aws/https", "aws/postgres"]}
+   "objects": ["aws/server", "aws/https", "aws/postgres"]},
+  {"date": "2026-12-01",
+   "text": "Record 0006 proposes where the models are: Amazon Bedrock with European routing for the answers, the images and the embeddings, and Amazon Transcribe in Ireland for the voice notes. It waits for the owner.",
+   "objects": ["model"]}
  ]
 }

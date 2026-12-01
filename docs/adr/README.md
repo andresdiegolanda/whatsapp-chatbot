@@ -11,3 +11,4 @@ Every significant decision of the project is a record in this folder (the rule "
 | [0003](0003-aws-ireland-one-server-for-the-demo.md) | Run the demo on one server on AWS in Ireland, and move to the managed setup with the first client | Accepted | 2026-12-01 |
 | [0004](0004-mit-license.md) | License the repository under MIT | Accepted | 2026-11-28 |
 | [0005](0005-architecture-board-and-kanban.md) | The architecture board reflects the system, and the kanban shows the backlog | Accepted | 2026-12-01 |
+| [0006](0006-models-through-amazon-bedrock.md) | Reach the models through Amazon Bedrock, with the data inside the European Union | Proposed | 2026-12-01 |
