@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture board</title>
+<link rel="icon" href="../brand/symbol-simplified.svg" type="image/svg+xml">
+<!--NOTICE-->
+<!--
+  The architecture board (record 0005): the system object by object, with what is implemented in a solid line
+  and what is designed in dashed violet. One static page, with nothing from outside. The data is system.json,
+  which the generator puts in here together with the cards of BACKLOG.md.
+
+  Click on an object or an arrow: its sheet. Right button: its menu. Wheel: zoom. Drag: move.
+  Keyboard: arrows to go on and back in a scenario, space to play, Esc to close, F to see everything,
+  R to start over. ?object=<id> opens the page centred on that object, and ?route=<id>&step=<n> on that
+  stop of a scenario.
+-->
+<style>
+  :root {
+    --bg: #0b1020; --bg2: #111a33; --bg3: #182446; --line: #27334f; --line2: #3b4a6b;
+    --text: #e8ecf5; --text2: #a3aec9; --text3: #6f7d9f;
+    --external: #fb923c; --service: #60a5fa; --table: #34d399; --infra: #94a3b8;
+    --designed: #a78bfa; --implemented: #34d399; --token: #fde68a; --active: #fbbf24; --change: #38bdf8;
+    --message: #38bdf8; --calls: #fb923c; --uses: #8ea3c7; --reads: #5fae95; --writes: #34d399;
+    --mono: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 14px/1.5 var(--sans); display: grid;
+         grid-template-rows: auto 1fr auto; overflow: hidden; }
+  a { color: #93c5fd; }
+  code, .mono { font-family: var(--mono); font-size: .92em; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px;
+           border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #0f1730, var(--bg)); }
+  header img { flex: none; border-radius: 6px; }
+  header h1 { margin: 0 8px 0 0; font-size: 18px; font-weight: 650; }
+  header h1 small { display: block; font-size: 12px; font-weight: 400; color: var(--text2); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--line2);
+          border-radius: 999px; color: var(--text2); font-size: 12px; white-space: nowrap; }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--implemented); display: inline-block; }
+  .chip i.designed { background: var(--designed); }
+  .sep { flex: 1; }
+  .button { background: var(--bg2); color: var(--text); border: 1px solid var(--line2); border-radius: 7px;
+            padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .button:hover { border-color: #5b6c93; background: var(--bg3); }
+  .button.on { background: #1d3a6e; border-color: #3b6fc4; }
+  .button.primary { background: #1e4fbf; border-color: #3b6fe4; }
+  select.button { padding-right: 6px; }
+  main { display: grid; grid-template-columns: 236px 1fr 400px; min-height: 0; }
+  nav { border-right: 1px solid var(--line); overflow-y: auto; padding: 12px 12px 20px; background: #0d1428; }
+  nav h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text3); margin: 6px 0 6px; }
+  nav .sub { color: var(--text3); font-size: 12px; margin-bottom: 8px; }
+  .route { display: grid; grid-template-columns: 28px 1fr; gap: 10px; width: 100%; text-align: left; background: none;
+           border: 0; border-left: 3px solid transparent; color: var(--text); border-radius: 0 8px 8px 0; padding: 8px 8px 8px 6px;
+           cursor: pointer; font: inherit; margin-bottom: 2px; }
+  .route:hover { background: rgba(255, 255, 255, .04); }
+  .route.on { background: rgba(253, 230, 138, .09); border-left-color: var(--token); }
+  .route .letter { width: 26px; height: 26px; border-radius: 50%; background: var(--token); color: #1f2937; font-weight: 700;
+                   font-size: 13px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .route b { font-weight: 600; display: block; line-height: 1.3; }
+  .route span.stops { color: var(--text3); font-size: 12px; }
+  .route.on span.stops { color: var(--token); }
+  #search { width: 100%; background: var(--bg2); color: var(--text); border: 1px solid var(--line2); border-radius: 7px;
+            padding: 6px 8px; font: inherit; font-size: 13px; }
+  #results { margin-top: 6px; }
+  #results button { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--text2);
+                    padding: 3px 4px; cursor: pointer; font: inherit; font-size: 12.5px; border-radius: 5px; }
+  #results button:hover { background: var(--bg2); color: var(--text); }
+  #canvas { position: relative; overflow: hidden; background:
+            radial-gradient(circle at 30% 20%, rgba(59, 130, 246, .06), transparent 50%), var(--bg); }
+  #scene { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+  #scene.dragging { cursor: grabbing; }
+  .band rect { fill: rgba(148, 163, 184, .035); stroke: var(--line); stroke-width: 1; rx: 14; }
+  .band .title { fill: var(--text2); font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+  .band .sub { fill: var(--text3); font-size: 11.5px; }
+  .column-title { fill: var(--text3); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; text-anchor: middle; }
+  .group rect { fill: none; stroke: var(--line2); stroke-dasharray: 3 4; rx: 10; }
+  .group text { fill: var(--text3); font-size: 11px; font-family: var(--mono); }
+  .node { cursor: pointer; }
+  .node .box { fill: #121c38; stroke: var(--line2); stroke-width: 1.4; rx: 9; }
+  .node.implemented .box { fill: #13233f; stroke: #56688f; }
+  .node .accent { rx: 2; }
+  .node .title { fill: var(--text); font-size: 13px; font-weight: 600; }
+  .node .sub { fill: var(--text2); font-size: 10.5px; }
+  .node .icon { font-size: 13px; text-anchor: middle; }
+  .node.designed .box { fill: rgba(167, 139, 250, .05); stroke: var(--designed); stroke-dasharray: 5 4; }
+  .node.designed .title { fill: #d4c8fb; }
+  .node .tag { font-size: 8.5px; font-weight: 700; letter-spacing: .08em; }
+  .node .tag-back { rx: 3; }
+  .node:hover .box, .node.focus .box { stroke: #9fb3df; stroke-width: 1.8; }
+  .node.sel .box { stroke: var(--active); stroke-width: 2.2; }
+  .node.changed .box { stroke: var(--change); stroke-width: 2.4; filter: url(#glow); }
+  .node .cards { display: none; }
+  body.show-cards .node .cards { display: inline; }
+  .arrow path.stroke { fill: none; stroke-width: 1.3; opacity: .6; }
+  .arrow.path path.stroke { stroke-width: 2.6; opacity: .9; }
+  .arrow.message path.stroke { stroke: var(--message); }
+  .arrow.calls path.stroke { stroke: var(--calls); }
+  .arrow.uses path.stroke { stroke: var(--uses); }
+  .arrow.reads path.stroke { stroke: var(--reads); }
+  .arrow.writes path.stroke { stroke: var(--writes); }
+  .arrow.designed path.stroke { stroke: var(--designed); stroke-dasharray: 6 5; opacity: .62; }
+  .arrow path.touch { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
+  .arrow .label { display: none; pointer-events: none; }
+  .arrow.path .label { display: inline; }
+  .arrow.path.short .label { display: none; }
+  .arrow .label rect { fill: #0d1530; stroke: var(--line); rx: 4; }
+  .arrow.designed .label rect { stroke: rgba(167, 139, 250, .5); }
+  .arrow .label text { fill: var(--text2); font-size: 10.5px; }
+  .arrow.designed .label text { fill: #cdc1fc; }
+  body.no-designed #world .designed { display: none; }
+  #scene.focused .node:not(.focus):not(.sel), #scene.focused .arrow:not(.focus) { opacity: .14; }
+  #scene.focused .arrow.focus .label { display: inline; }
+  #scene.focused .arrow.short.focus:not(:hover):not(.on) .label { display: none; }
+  .arrow.focus path.stroke, .arrow:hover path.stroke { opacity: 1; stroke-width: 2.6; }
+  .arrow:hover .label, .arrow.path.short:hover .label { display: inline; }
+  .arrow.on path.stroke { stroke: var(--active); opacity: 1; stroke-width: 3.2; stroke-dasharray: none; }
+  .arrow.on .label, .arrow.path.short.on .label { display: inline; }
+  .arrow.visited path.stroke { stroke: #c9a227; opacity: .8; }
+  .node.on .box { stroke: var(--active); stroke-width: 2.6; }
+  #token { pointer-events: none; }
+  #token .halo { fill: rgba(253, 230, 138, .22); }
+  #token .body { fill: var(--token); stroke: #b45309; stroke-width: 1.5; }
+  #token text { fill: #1f2937; font-size: 10.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+  .hidden { display: none !important; }
+  .zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
+  .canvas-help { position: absolute; left: 12px; bottom: 12px; color: var(--text3); font-size: 12px; pointer-events: none;
+                 background: rgba(11, 16, 32, .85); border: 1px solid var(--line); border-radius: 7px; padding: 4px 9px; }
+  #design-banner { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 4; max-width: calc(100% - 40px);
+                   padding: 6px 16px; border: 1px dashed rgba(167, 139, 250, .85); background: rgba(28, 20, 56, .94); color: #d6ccfb;
+                   border-radius: 999px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #design-banner b { color: #c4b5fd; text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; margin-right: 8px; }
+  body.in-design #canvas { box-shadow: inset 0 0 0 3px rgba(167, 139, 250, .5); }
+  #menu { position: fixed; z-index: 20; min-width: 220px; background: #0f1833; border: 1px solid var(--line2); border-radius: 9px;
+          box-shadow: 0 12px 32px rgba(0, 0, 0, .45); padding: 6px; }
+  #menu .head { padding: 4px 8px 6px; color: var(--text2); font-size: 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  #menu button { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--text); font: inherit;
+                 font-size: 13px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+  #menu button:hover { background: var(--bg3); }
+  aside { border-left: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-height: 0; background: #0d142b; }
+  aside .bar { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  aside .bar .title { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  aside .content { overflow-y: auto; padding: 12px 16px 24px; }
+  aside h3 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--text3); margin: 18px 0 6px; }
+  aside p { margin: 6px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .tag-chip { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line2); color: var(--text2); }
+  .tag-chip.implemented { color: #86efac; border-color: #2f6b4b; }
+  .tag-chip.designed { color: #c4b5fd; border-color: #5b4a9a; border-style: dashed; }
+  .reference { display: flex; gap: 8px; align-items: center; background: var(--bg2); border: 1px solid var(--line2);
+               border-radius: 8px; padding: 6px 8px; margin: 8px 0; }
+  .reference code { flex: 1; color: var(--token); overflow-wrap: anywhere; }
+  .link { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--text); font: inherit;
+          font-size: 13px; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+  .link:hover { background: var(--bg2); }
+  .link small { color: var(--text3); }
+  .link.designed { color: #c4b5fd; }
+  ul.list { margin: 4px 0; padding-left: 18px; }
+  ul.list li { margin: 2px 0; overflow-wrap: anywhere; }
+  .legend-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+  .legend-row svg { flex: 0 0 auto; }
+  .rule-box { border: 1px solid #3b4a6b; background: rgba(56, 189, 248, .06); border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+  .meter { height: 8px; border-radius: 4px; background: rgba(167, 139, 250, .35); overflow: hidden; margin: 6px 0 2px; }
+  .meter i { display: block; height: 100%; background: var(--implemented); }
+  footer { display: flex; gap: 12px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--line); background: #0d142b; min-height: 56px; }
+  footer .controls { display: flex; gap: 6px; }
+  footer .story { flex: 1; min-width: 0; }
+  footer .story small { display: block; color: var(--text3); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  body.in-design footer .story small { color: #c4b5fd; }
+  #progress { display: flex; gap: 5px; flex-wrap: wrap; max-width: 220px; }
+  #progress i { width: 9px; height: 9px; border-radius: 50%; background: var(--line2); cursor: pointer; }
+  #progress i.designed { background: transparent; border: 1.5px dashed var(--designed); }
+  #progress i.past { background: #c9a227; border: 0; }
+  #progress i.now { background: var(--token); border: 0; box-shadow: 0 0 0 3px rgba(253, 230, 138, .25); }
+</style>
+</head>
+<body>
+<header>
+  <img src="../brand/symbol-simplified.svg" alt="" width="30" height="30">
+  <h1 id="title">Architecture board<small>the system object by object: what is implemented and what is designed</small></h1>
+  <span class="chip" id="chip-progress" title="How much of the system is implemented, and the date of the model"><i></i><span></span></span>
+  <span class="sep"></span>
+  <button class="button" id="btn-restart" title="Load the page again as just opened (R)">Start over</button>
+  <button class="button on" id="btn-designed" title="Show or hide what is designed and not built yet (D)">Designed</button>
+  <button class="button" id="btn-cards" title="Show on each object the cards of the backlog that touch it (K)">Cards</button>
+  <button class="button" id="btn-changes" title="Highlight what changed in the last change of the board (C)">Changes</button>
+  <button class="button" id="btn-legend" title="What each colour and each line means">Legend</button>
+  <button class="button" id="btn-help" title="How this page is used">How to use</button>
+  <a class="button" id="lnk-kanban" title="Everything pending, in cards">Kanban</a>
+</header>
+<main>
+  <nav>
+    <h2>Scenarios</h2>
+    <div class="sub">A path through the system, stop by stop. Click: it starts from the first one.</div>
+    <div id="route-list"></div>
+    <h2 style="margin-top:18px">Find an object</h2>
+    <input id="search" type="search" placeholder="name or id, for example webhook" autocomplete="off">
+    <div id="results"></div>
+  </nav>
+  <div id="canvas">
+    <svg id="scene" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g id="world">
+        <g id="bands"></g><g id="groups"></g><g id="nodes"></g><g id="arrows"></g>
+        <g id="token" class="hidden"><circle class="halo" r="15"/><circle class="body" r="9"/><text></text></g>
+      </g>
+    </svg>
+    <div id="design-banner" class="hidden"><b>Design, not built</b>This stop is drawn from the decision records and the proof of concept: the piece does not exist yet.</div>
+    <div class="canvas-help">Click: sheet · right button: menu · wheel: zoom · drag: move</div>
+    <div class="zoom">
+      <button class="button" id="btn-out" title="Zoom out">-</button>
+      <button class="button" id="btn-in" title="Zoom in">+</button>
+      <button class="button" id="btn-fit" title="See everything (F)">See all</button>
+      <button class="button" id="btn-follow" title="On, the camera goes with each stop of a scenario; off, the scene stays still">Follow: no</button>
+    </div>
+  </div>
+  <aside>
+    <div class="bar">
+      <button class="button" id="btn-back" title="Back to the previous sheet">←</button>
+      <span class="title" id="panel-title"></span>
+    </div>
+    <div class="content" id="panel-content"></div>
+  </aside>
+</main>
+<footer>
+  <div class="controls">
+    <button class="button" id="btn-first" title="To the first stop of the scenario">⏮</button>
+    <button class="button" id="btn-prev" title="Previous stop (←)">◀</button>
+    <button class="button primary" id="btn-play" title="Play or pause (space)">▶ Play</button>
+    <button class="button" id="btn-next" title="Next stop (→)">▶</button>
+    <select class="button" id="sel-speed" title="Seconds for each stop"><option value="6">slow</option><option value="3.8" selected>normal</option><option value="2.2">fast</option></select>
+  </div>
+  <div class="story" id="story"></div>
+  <div id="progress"></div>
+</footer>
+<div id="menu" class="hidden"></div>
+<script>
+"use strict";
+var S = /*SYSTEM*/;
+
+// ---------------------------------------------------------------- geometry
+var COLW = 210, ROWH = 74, NW = 184, NH = 50, LEFT = 30, TOP = 96;
+var GAPX = (COLW - NW) / 2, GAPY = (ROWH - NH) / 2;
+var NS = "http://www.w3.org/2000/svg";
+var TYPES = { external: "Outside the system", service: "Part of the service", table: "Table", infra: "Where it runs" };
+var ICONS = { external: "⬈", service: "⚙", table: "▦", infra: "▣" };
+var COLORS = { external: "var(--external)", service: "var(--service)", table: "var(--table)", infra: "var(--infra)" };
+var VERBS = { message: "sends a message to", calls: "calls", uses: "uses", reads: "is read by", writes: "writes in" };
+var ARROW_TYPES = { message: "A WhatsApp message", calls: "A call over HTTPS", uses: "Uses another part", reads: "A read of a table", writes: "A write in a table" };
+var STATES = { implemented: "implemented", designed: "designed, not built" };
+var NO_ROUTE = "<small>No scenario</small>Choose a scenario on the left, or click on any object.";
+
+function $(id) { return document.getElementById(id); }
+function el(tag, attrs, parent) {
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs || {}) { e.setAttribute(k, attrs[k]); }
+  if (parent) { parent.appendChild(e); }
+  return e;
+}
+function esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function colX(c) { return LEFT + c * COLW; }
+function rowY(r) { return TOP + r * ROWH; }
+
+var nodes = {}, arrows = {}, byNode = {};
+S.nodes.forEach(function (n) {
+  n.x = colX(n.col) + GAPX; n.y = rowY(n.row) + GAPY; n.w = NW; n.h = NH;
+  n.cx = n.x + NW / 2; n.cy = n.y + NH / 2;
+  nodes[n.id] = n; byNode[n.id] = [];
+});
+S.arrows.forEach(function (a) { arrows[a.id] = a; byNode[a.from].push(a); byNode[a.to].push(a); });
+var taken = {};
+S.nodes.forEach(function (n) { taken[n.col + ":" + n.row] = n.id; });
+var maxCol = Math.max.apply(null, S.nodes.map(function (n) { return n.col; }));
+var maxRow = Math.max.apply(null, S.nodes.map(function (n) { return n.row; }));
+var WIDTH = colX(maxCol + 1) + LEFT, HEIGHT = rowY(maxRow + 1) + 40;
+
+function hash(t) { var h = 0; for (var i = 0; i < t.length; i++) { h = (h * 31 + t.charCodeAt(i)) | 0; } return Math.abs(h); }
+function lane(a) { return ((hash(a.id) % 5) - 2) * 3; }
+function busyRow(row, c1, c2) {  // cells between two columns, without the ends
+  var n = 0, a = Math.min(c1, c2), b = Math.max(c1, c2);
+  for (var c = a + 1; c < b; c++) { if (taken[c + ":" + row]) { n++; } }
+  return n;
+}
+function busyCol(col, r1, r2) {
+  var n = 0, a = Math.min(r1, r2), b = Math.max(r1, r2);
+  for (var r = a + 1; r < b; r++) { if (taken[col + ":" + r]) { n++; } }
+  return n;
+}
+
+// Each arrow runs along the corridors between the boxes: it leaves by one side, follows the corridor and
+// enters by the side of the other object. First the sides are chosen; then the points of each side are shared out.
+function plan(f) {
+  var a = nodes[f.from], b = nodes[f.to], o = lane(f);
+  if (a.col === b.col) {
+    if (busyCol(a.col, a.row, b.row) === 0) {
+      return { out: b.row > a.row ? "bottom" : "top", into: b.row > a.row ? "top" : "bottom", shape: "straight" };
+    }
+    var side = (busyCol(a.col + 1, a.row, b.row) <= busyCol(a.col - 1, a.row, b.row)) ? "right" : "left";
+    return { out: side, into: side, shape: "u", x: side === "right" ? colX(a.col + 1) + o : colX(a.col) + o };
+  }
+  var right = b.col > a.col;
+  var out = right ? "right" : "left", into = right ? "left" : "right";
+  if (a.row === b.row && busyRow(a.row, a.col, b.col) === 0) { return { out: out, into: into, shape: "straight" }; }
+  var xa = right ? colX(a.col + 1) : colX(a.col), xb = right ? colX(b.col) : colX(b.col + 1);
+  var blockedA = busyRow(b.row, a.col, b.col);   // vertical next to the start, horizontal along the row of the end
+  var blockedB = busyRow(a.row, a.col, b.col);   // horizontal along the row of the start, vertical next to the end
+  if (blockedB === 0) { return { out: out, into: into, shape: "z", x: xb + o }; }
+  if (blockedA === 0) { return { out: out, into: into, shape: "z", x: xa + o }; }
+  var yCorridor = (b.row > a.row ? rowY(b.row) : rowY(b.row + 1)) + o;
+  return { out: out, into: into, shape: "corridor", xa: xa + o, xb: xb + o, y: yCorridor };
+}
+function ports() {
+  var sides = {};
+  S.arrows.forEach(function (f) {
+    var p = f.plan = plan(f);
+    [[f.from, p.out, f.to], [f.to, p.into, f.from]].forEach(function (x) {
+      var k = x[0] + "|" + x[1];
+      (sides[k] = sides[k] || []).push({ f: f, other: nodes[x[2]], end: x[0] === f.from ? "from" : "to" });
+    });
+  });
+  Object.keys(sides).forEach(function (k) {
+    var list = sides[k], side = k.split("|")[1], vertical = side === "right" || side === "left";
+    list.sort(function (u, v) { return vertical ? u.other.cy - v.other.cy : u.other.cx - v.other.cx; });
+    var n = list.length, span = vertical ? NH - 14 : NW - 40;
+    list.forEach(function (it, i) { it.f["port_" + it.end] = n === 1 ? 0 : -span / 2 + span * i / (n - 1); });
+  });
+}
+function point(n, side, d) {
+  if (side === "right") { return [n.x + n.w, n.cy + d]; }
+  if (side === "left") { return [n.x, n.cy + d]; }
+  if (side === "top") { return [n.cx + d, n.y]; }
+  return [n.cx + d, n.y + n.h];
+}
+function rounded(pts) {  // a polyline with rounded corners
+  var r = 7, d = "M" + pts[0][0] + "," + pts[0][1];
+  for (var i = 1; i < pts.length - 1; i++) {
+    var p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+    var l1 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), l2 = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+    var rr = Math.min(r, l1 / 2, l2 / 2);
+    if (rr < 0.5) { d += " L" + p1[0] + "," + p1[1]; continue; }
+    var a = [p1[0] - (p1[0] - p0[0]) / l1 * rr, p1[1] - (p1[1] - p0[1]) / l1 * rr];
+    var b = [p1[0] + (p2[0] - p1[0]) / l2 * rr, p1[1] + (p2[1] - p1[1]) / l2 * rr];
+    d += " L" + a[0] + "," + a[1] + " Q" + p1[0] + "," + p1[1] + " " + b[0] + "," + b[1];
+  }
+  var u = pts[pts.length - 1];
+  return d + " L" + u[0] + "," + u[1];
+}
+function trace(f) {
+  var a = nodes[f.from], b = nodes[f.to], p = f.plan;
+  var s = point(a, p.out, f.port_from || 0), e = point(b, p.into, f.port_to || 0), pts;
+  if (p.shape === "straight") {
+    if (p.out === "right" || p.out === "left") { var xm = (s[0] + e[0]) / 2; pts = [s, [xm, s[1]], [xm, e[1]], e]; }
+    else { var ym = (s[1] + e[1]) / 2; pts = [s, [s[0], ym], [e[0], ym], e]; }
+  } else if (p.shape === "u" || p.shape === "z") { pts = [s, [p.x, s[1]], [p.x, e[1]], e]; }
+  else { pts = [s, [p.xa, s[1]], [p.xa, p.y], [p.xb, p.y], [p.xb, e[1]], e]; }
+  var u = pts[pts.length - 1], v = pts[pts.length - 2], ang = Math.atan2(u[1] - v[1], u[0] - v[0]);
+  if (Math.hypot(u[0] - v[0], u[1] - v[1]) < 0.5 && pts.length > 2) { v = pts[pts.length - 3]; ang = Math.atan2(u[1] - v[1], u[0] - v[0]); }
+  var head = [u, [u[0] - 8 * Math.cos(ang - 0.45), u[1] - 8 * Math.sin(ang - 0.45)], [u[0] - 8 * Math.cos(ang + 0.45), u[1] - 8 * Math.sin(ang + 0.45)]];
+  var best = 0, middle = [(s[0] + e[0]) / 2, (s[1] + e[1]) / 2];
+  for (var i = 1; i < pts.length; i++) {
+    var l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (l > best) { best = l; middle = [(pts[i][0] + pts[i - 1][0]) / 2, (pts[i][1] + pts[i - 1][1]) / 2]; }
+  }
+  return { d: rounded(pts), pts: pts, head: head, middle: middle };
+}
+// Where the label of an arrow goes: on its line, in the first place that steps on nothing in "used".
+// It tries each stretch, from the longest to the shortest, in the middle and then nearer each end.
+// With no place, it returns null and the label is only seen with the mouse over the arrow.
+function labelPlace(t, w, used) {
+  var stretches = [];
+  for (var i = 1; i < t.pts.length; i++) {
+    var a = t.pts[i - 1], b = t.pts[i];
+    stretches.push({ a: a, b: b, l: Math.hypot(b[0] - a[0], b[1] - a[1]), horizontal: Math.abs(b[1] - a[1]) < 1 });
+  }
+  stretches.sort(function (u, v) { return v.l - u.l; });
+  var free = function (x, y) {
+    var r = { x: x - w / 2 - 2, y: y - 11, w: w + 4, h: 21 };
+    return !used.some(function (o) { return r.x < o.x + o.w && o.x < r.x + r.w && r.y < o.y + o.h && o.y < r.y + r.h; });
+  };
+  var fractions = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.12, 0.88];
+  for (var k = 0; k < stretches.length; k++) {
+    var st = stretches[k], margin = st.horizontal ? w / 2 + 9 : 20;
+    for (var q = 0; q < fractions.length; q++) {
+      var d = st.l * fractions[q];
+      if (d < margin || st.l - d < margin) { continue; }
+      var x = st.a[0] + (st.b[0] - st.a[0]) * fractions[q], y = st.a[1] + (st.b[1] - st.a[1]) * fractions[q];
+      if (free(x, y)) { return [x, y]; }
+    }
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- drawing
+function clip(t, max) { t = t || ""; return t.length > max ? t.slice(0, max - 1) + "…" : t; }
+// Shortens a text that is already drawn until it fits in "max" pixels, measured with the font of whoever looks.
+function fit(t, max) {
+  t.textContent = t.getAttribute("data-text");
+  if (t.getComputedTextLength() <= max) { return; }
+  var s = t.textContent.replace(/…$/, "");
+  while (s.length > 1) {
+    s = s.slice(0, -1).replace(/[\s·]+$/, "");
+    t.textContent = s + "…";
+    if (t.getComputedTextLength() <= max) { return; }
+  }
+}
+function arrowColor(f) { return f.state === "designed" ? "var(--designed)" : "var(--" + f.type + ")"; }
+function draw() {
+  var gB = $("bands"), gG = $("groups"), gA = $("arrows"), gN = $("nodes");
+  S.bands.forEach(function (band) {
+    var g = el("g", { "class": "band" }, gB);
+    var y0 = rowY(band.rows[0]) - (band.columns ? 62 : 36), y1 = rowY(band.rows[1] + 1) + 8;
+    el("rect", { x: 10, y: y0, width: WIDTH - 20, height: y1 - y0 }, g);
+    var t = el("text", { x: 26, y: y0 + 20, "class": "title" }, g); t.textContent = band.title;
+    var s = el("text", { x: 26 + band.title.length * 8.6 + 16, y: y0 + 20, "class": "sub" }, g); s.textContent = band.sub || "";
+    if (band.columns) {
+      (S.columns || []).forEach(function (c) {
+        var ct = el("text", { x: colX(c.col) + COLW / 2, y: y0 + 46, "class": "column-title" }, g); ct.textContent = c.title;
+      });
+    }
+  });
+  (S.groups || []).forEach(function (gr) {
+    var g = el("g", { "class": "group" }, gG);
+    var x0 = colX(gr.cols[0]) + 4, x1 = colX(gr.cols[1] + 1) - 4, y0 = rowY(gr.rows[0]) - 4, y1 = rowY(gr.rows[1] + 1) + 5;
+    el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, g);
+    var t = el("text", { x: x0 + 8, y: y1 - 4 }, g); t.textContent = gr.title;
+  });
+  ports();
+  // The labels that show without the mouse (those of the main path) step on no box and on no other label.
+  var boxes = S.nodes.map(function (n) { return { x: n.x, y: n.y, w: NW, h: NH }; });
+  var used = boxes.slice();
+  S.arrows.forEach(function (f) {
+    var g = el("g", { "class": "arrow " + f.type + " " + f.state + " " + f.role, "data-id": f.id }, gA);
+    var t = trace(f); f.trace = t;
+    var p = el("path", { d: t.d, "class": "stroke" }, g);
+    el("polygon", { points: t.head.map(function (q) { return q.join(","); }).join(" "), fill: arrowColor(f) }, g);
+    el("path", { d: t.d, "class": "touch" }, g);
+    var r = el("g", { "class": "label" }, g);
+    var txt = clip(f.label, 34), w = txt.length * 5.7 + 12;
+    var place = labelPlace(t, w, f.role === "path" ? used : boxes);
+    if (!place) { g.classList.add("short"); place = [t.middle[0], t.middle[1] - 18]; }
+    else if (f.role === "path") { used.push({ x: place[0] - w / 2, y: place[1] - 9, w: w, h: 17 }); }
+    el("rect", { x: place[0] - w / 2, y: place[1] - 9, width: w, height: 17 }, r);
+    var tt = el("text", { x: place[0], y: place[1] + 3.5, "text-anchor": "middle" }, r); tt.textContent = txt;
+    f.g = g; f.path = p;
+    g.addEventListener("click", function (ev) { ev.stopPropagation(); if (dragged()) { return; } openArrow(f.id); });
+    g.addEventListener("contextmenu", function (ev) { ev.preventDefault(); ev.stopPropagation(); menu(ev, f.id); });
+    g.addEventListener("mouseenter", function () { if (!state.sel) { focusOn(f.id); } });
+    g.addEventListener("mouseleave", function () { if (!state.sel) { focusOn(null); } });
+  });
+  S.nodes.forEach(function (n) {
+    var designed = n.state === "designed", color = designed ? "var(--designed)" : COLORS[n.type];
+    var g = el("g", { "class": "node " + n.type + " " + n.state, "data-id": n.id, transform: "translate(" + n.x + "," + n.y + ")" }, gN);
+    el("rect", { width: NW, height: NH, "class": "box" }, g);
+    el("rect", { x: 0, y: 8, width: 3.5, height: NH - 16, fill: color, "class": "accent" }, g);
+    var ic = el("text", { x: 17, y: 21, "class": "icon", fill: color }, g); ic.textContent = ICONS[n.type];
+    el("text", { x: 30, y: 21, "class": "title", "data-text": clip(n.title, 24) }, g);
+    el("text", { x: 30, y: 38, "class": "sub", "data-text": clip(n.sub, 32) }, g);
+    var tags = [designed ? ["DESIGNED", "var(--designed)"] : ["IMPLEMENTED", "var(--implemented)"]];
+    if (n.common) { tags.push(["COMMON", "var(--text3)"]); }
+    var mx = NW - 6;
+    tags.forEach(function (m) {
+      var w = m[0].length * 6 + 8; mx -= w;
+      el("rect", { x: mx, y: -7, width: w, height: 13, fill: "#0b1020", stroke: m[1], "class": "tag-back" }, g);
+      var mt = el("text", { x: mx + w / 2, y: 3, "text-anchor": "middle", fill: m[1], "class": "tag" }, g); mt.textContent = m[0];
+      mx -= 4;
+    });
+    if (n.cards && n.cards.length) {
+      var pt = el("text", { x: NW - 4, y: NH + 10, "text-anchor": "end", fill: "var(--active)", "class": "tag cards" }, g);
+      pt.textContent = n.cards.join(" · ");
+    }
+    n.g = g;
+    g.addEventListener("click", function (ev) { ev.stopPropagation(); if (dragged()) { return; } openNode(n.id); });
+    g.addEventListener("contextmenu", function (ev) { ev.preventDefault(); ev.stopPropagation(); menu(ev, n.id); });
+    g.addEventListener("mouseenter", function () { if (!state.sel) { focusOn(n.id); } });
+    g.addEventListener("mouseleave", function () { if (!state.sel) { focusOn(null); } });
+  });
+}
+
+// ---------------------------------------------------------------- focus and selection
+var state = { sel: null, route: null, step: -1, playing: null, follow: false };
+function focusOn(id) {
+  var svg = $("scene");
+  document.querySelectorAll(".focus").forEach(function (e) { e.classList.remove("focus"); });
+  if (!id) { svg.classList.remove("focused"); return; }
+  svg.classList.add("focused");
+  if (nodes[id]) {
+    nodes[id].g.classList.add("focus");
+    byNode[id].forEach(function (f) { f.g.classList.add("focus"); nodes[f.from].g.classList.add("focus"); nodes[f.to].g.classList.add("focus"); });
+  } else if (arrows[id]) {
+    var f = arrows[id]; f.g.classList.add("focus"); nodes[f.from].g.classList.add("focus"); nodes[f.to].g.classList.add("focus");
+  }
+}
+function select(id) {
+  document.querySelectorAll(".node.sel").forEach(function (e) { e.classList.remove("sel"); });
+  state.sel = id;
+  if (id && nodes[id]) { nodes[id].g.classList.add("sel"); }
+  focusOn(id);
+  var url = new URL(location.href);
+  if (id) { url.searchParams.set("object", id); } else { url.searchParams.delete("object"); }
+  if (!state.route) { url.searchParams.delete("route"); url.searchParams.delete("step"); }
+  try { history.replaceState(null, "", url); } catch (e) { /* a local file in some browsers */ }
+}
+
+// ---------------------------------------------------------------- camera
+var cam = { x: 0, y: 0, k: 1 };
+function apply() { $("world").setAttribute("transform", "translate(" + cam.x + "," + cam.y + ") scale(" + cam.k + ")"); }
+function fitAll() {
+  var r = $("canvas").getBoundingClientRect();
+  cam.k = Math.min(r.width / WIDTH, r.height / HEIGHT) * 0.98;
+  cam.x = (r.width - WIDTH * cam.k) / 2; cam.y = (r.height - HEIGHT * cam.k) / 2 + 4;
+  apply();
+}
+var flight = null;
+function centerOn(x, y, k, smooth) {
+  var r = $("canvas").getBoundingClientRect();
+  var to = { k: k || cam.k };
+  to.x = r.width / 2 - x * to.k; to.y = r.height / 2 - y * to.k;
+  if (flight) { cancelAnimationFrame(flight); flight = null; }
+  if (!smooth) { cam.x = to.x; cam.y = to.y; cam.k = to.k; apply(); return; }
+  var from = { x: cam.x, y: cam.y, k: cam.k }, t0 = performance.now(), dur = 550;
+  function tick(t) {
+    var u = Math.min(1, (t - t0) / dur), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    cam.x = from.x + (to.x - from.x) * e; cam.y = from.y + (to.y - from.y) * e; cam.k = from.k + (to.k - from.k) * e;
+    apply();
+    if (u < 1) { flight = requestAnimationFrame(tick); } else { flight = null; }
+  }
+  flight = requestAnimationFrame(tick);
+}
+function centerOf(id) { return nodes[id] ? [nodes[id].cx, nodes[id].cy] : arrows[id].trace.middle; }
+function zoom(factor, px, py) {
+  var r = $("canvas").getBoundingClientRect();
+  if (px == null) { px = r.width / 2; py = r.height / 2; }
+  var k = Math.max(0.2, Math.min(3, cam.k * factor));
+  cam.x = px - (px - cam.x) * k / cam.k; cam.y = py - (py - cam.y) * k / cam.k; cam.k = k;
+  apply();
+}
+var drag = null, lastDrag = 0;
+function dragged() { return Date.now() - lastDrag < 200; }
+$("scene").addEventListener("mousedown", function (e) {
+  if (e.button !== 0) { return; }
+  drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false };
+});
+window.addEventListener("mousemove", function (e) {
+  if (!drag) { return; }
+  var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; $("scene").classList.add("dragging"); }
+  if (drag.moved) { cam.x = drag.cx + dx; cam.y = drag.cy + dy; apply(); }
+});
+window.addEventListener("mouseup", function () {
+  if (drag && drag.moved) { lastDrag = Date.now(); }
+  drag = null; $("scene").classList.remove("dragging");
+});
+$("scene").addEventListener("wheel", function (e) {
+  e.preventDefault();
+  var r = $("canvas").getBoundingClientRect();
+  zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+$("scene").addEventListener("click", function () { if (dragged()) { return; } closeMenu(); if (!state.route) { select(null); help(); } });
+
+// ---------------------------------------------------------------- panel
+var stack = [];
+function panel(title, html, keep) {
+  if (keep !== false) { stack.push({ title: title, html: html }); if (stack.length > 40) { stack.shift(); } }
+  $("panel-title").textContent = title;
+  $("panel-content").innerHTML = html;
+  $("panel-content").scrollTop = 0;
+  $("panel-content").querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-go")); });
+  });
+  $("panel-content").querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () { copy(b.getAttribute("data-copy"), b); });
+  });
+}
+$("btn-back").addEventListener("click", function () {
+  if (stack.length > 1) { stack.pop(); var u = stack[stack.length - 1]; panel(u.title, u.html, false); }
+});
+function link(path) {
+  var clean = path.split("#")[0], anchor = path.indexOf("#") >= 0 ? "#" + path.split("#")[1] : "";
+  return '<a href="' + esc(S.repository + clean + anchor) + '" target="_blank" rel="noopener"><code>' + esc(clean) + "</code></a>";
+}
+function cardLine(id) {
+  var c = (S.cards || {})[id];
+  return '<li><a href="' + esc(S.kanban + "#" + id) + '" title="Open the card in the kanban">' + esc(id) + "</a>" +
+         (c ? " · " + esc(c.title) + " <small style='color:var(--text3)'>(" + esc(c.column) + ")</small>" : "") + "</li>";
+}
+function reference(id) {
+  var ref = "architecture: " + id;
+  return '<div class="reference"><code>' + esc(ref) + '</code><button class="button" data-copy="' + esc(ref) + '">Copy</button></div>' +
+         '<p style="color:var(--text3);font-size:12px;margin-top:0">To ask for a change on this object, cite this reference. Every change of the system is made here in the same change (record 0005).</p>';
+}
+function stateTag(s) { return '<span class="tag-chip ' + s + '">' + STATES[s] + "</span>"; }
+function openNode(id, noCenter) {
+  var n = nodes[id]; if (!n) { return; }
+  select(id);
+  var h = '<div class="tags"><span class="tag-chip">' + TYPES[n.type] + "</span>" + stateTag(n.state) +
+          (n.common ? '<span class="tag-chip">common: every part uses it, with no arrow</span>' : "") + "</div>";
+  h += reference(id);
+  h += "<h3>What it is</h3><p>" + esc(n.what) + "</p><h3>What it is for</h3><p>" + esc(n.why) + "</p>";
+  if (n.note) { h += "<p><b>Note:</b> " + esc(n.note) + "</p>"; }
+  var into = byNode[id].filter(function (f) { return f.to === id; }), out = byNode[id].filter(function (f) { return f.from === id; });
+  function list(fs, other) {
+    return fs.map(function (f) {
+      var o = nodes[f[other]];
+      return '<button class="link ' + f.state + '" data-go="' + esc(f.id) + '">' + esc(o.title) + " <small>· " + esc(f.label) +
+             (f.state === "designed" ? " · designed" : "") + "</small></button>";
+    }).join("");
+  }
+  if (into.length) { h += "<h3>It gets from</h3>" + list(into, "from"); }
+  if (out.length) { h += "<h3>It goes to</h3>" + list(out, "to"); }
+  if (n.code && n.code.length) { h += "<h3>Code</h3><ul class='list'>" + n.code.map(function (c) { return "<li>" + link(c) + "</li>"; }).join("") + "</ul>"; }
+  if (n.docs && n.docs.length) { h += "<h3>Documents</h3><ul class='list'>" + n.docs.map(function (c) { return "<li>" + link(c) + "</li>"; }).join("") + "</ul>"; }
+  if (n.cards && n.cards.length) { h += "<h3>Cards of the backlog</h3><ul class='list'>" + n.cards.map(cardLine).join("") + "</ul>"; }
+  panel(n.title, h);
+  if (!noCenter) { ensureVisible(id); }
+}
+function openArrow(id, noCenter) {
+  var f = arrows[id]; if (!f) { return; }
+  select(id);
+  var a = nodes[f.from], b = nodes[f.to];
+  var h = '<div class="tags"><span class="tag-chip">' + ARROW_TYPES[f.type] + "</span>" + stateTag(f.state) +
+          '<span class="tag-chip">' + (f.role === "path" ? "main path" : "auxiliary") + "</span></div>";
+  h += reference(id);
+  h += '<h3>From where to where</h3><button class="link" data-go="' + esc(a.id) + '">' + esc(a.title) + "</button>" +
+       '<p style="margin:2px 8px;color:var(--text3)">' + esc(VERBS[f.type]) + " ↓</p>" +
+       '<button class="link" data-go="' + esc(b.id) + '">' + esc(b.title) + "</button>";
+  h += "<h3>What happens</h3><p><b>" + esc(f.label) + ".</b> " + esc(f.detail) + "</p>";
+  if (f.source) { h += "<h3>Source</h3><p>" + link(f.source) + "</p>"; }
+  if (f.cards && f.cards.length) { h += "<h3>Cards of the backlog</h3><ul class='list'>" + f.cards.map(cardLine).join("") + "</ul>"; }
+  panel(a.title + " → " + b.title, h);
+  if (!noCenter) { ensureVisible(id); }
+}
+function go(id) { if (nodes[id]) { openNode(id); } else if (arrows[id]) { openArrow(id); } }
+function ensureVisible(id) {
+  var c = centerOf(id), r = $("canvas").getBoundingClientRect();
+  var x = c[0] * cam.k + cam.x, y = c[1] * cam.k + cam.y;
+  if (x < 60 || y < 60 || x > r.width - 60 || y > r.height - 60) { centerOn(c[0], c[1], Math.max(cam.k, 0.75)); }
+}
+function copy(text, button) {
+  function done() { if (button) { var t = button.textContent; button.textContent = "Copied"; setTimeout(function () { button.textContent = t; }, 1200); } }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, done); }
+  else { var a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (e) { /* no clipboard */ } a.remove(); done(); }
+}
+
+// ---------------------------------------------------------------- menu of the right button
+function menu(ev, id) {
+  var m = $("menu"), n = nodes[id], f = arrows[id];
+  var title = n ? n.title : nodes[f.from].title + " → " + nodes[f.to].title;
+  var items = [["What it is and what it is for", function () { go(id); }],
+               ["Copy the reference", function () { copy("architecture: " + id); }],
+               ["Centre here", function () { var c = centerOf(id); centerOn(c[0], c[1], Math.max(cam.k, 1)); }]];
+  if (n) {
+    if (n.code && n.code.length) { items.push(["Open its code", function () { window.open(S.repository + n.code[0], "_blank", "noopener"); }]); }
+    if (n.docs && n.docs.length) { items.push(["Open its document", function () { window.open(S.repository + n.docs[0], "_blank", "noopener"); }]); }
+    if (n.cards && n.cards.length) { items.push(["Open its card in the kanban", function () { window.open(S.kanban + "#" + n.cards[0], "_blank", "noopener"); }]); }
+  } else {
+    items.push(["Go to where it starts", function () { openNode(f.from); }], ["Go to where it ends", function () { openNode(f.to); }]);
+  }
+  m.innerHTML = '<div class="head">' + esc(title) + '<br><code style="color:var(--text3)">' + esc(id) + "</code></div>";
+  items.forEach(function (it) {
+    var b = document.createElement("button"); b.textContent = it[0];
+    b.addEventListener("click", function () { closeMenu(); it[1](); });
+    m.appendChild(b);
+  });
+  m.classList.remove("hidden");
+  var w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.min(ev.clientX, innerWidth - w - 8) + "px";
+  m.style.top = Math.min(ev.clientY, innerHeight - h - 8) + "px";
+}
+function closeMenu() { $("menu").classList.add("hidden"); }
+window.addEventListener("click", closeMenu);
+
+// ---------------------------------------------------------------- scenarios
+var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function routeList() {
+  var box = $("route-list");
+  S.routes.forEach(function (r, i) {
+    r.letter = LETTERS.charAt(i % 26);
+    var b = document.createElement("button"); b.className = "route"; b.setAttribute("data-r", r.id);
+    b.innerHTML = '<span class="letter">' + r.letter + "</span><span><b>" + esc(r.title) + '</b><span class="stops">' + esc(r.sub) + " · " + r.steps.length + " stops</span></span>";
+    b.addEventListener("click", function () { start(r.id, 0); });
+    box.appendChild(b);
+  });
+}
+function objectOf(step) { return nodes[step.at] || arrows[step.at]; }
+function start(rid, step) {
+  stopPlaying();
+  state.route = S.routes.filter(function (r) { return r.id === rid; })[0] || null;
+  document.querySelectorAll(".route").forEach(function (b) { b.classList.toggle("on", !!state.route && b.getAttribute("data-r") === rid); });
+  clearRoute();
+  if (!state.route) { return; }
+  $("token").querySelector("text").textContent = state.route.letter;
+  var dots = $("progress"); dots.innerHTML = "";
+  state.route.steps.forEach(function (s, i) {
+    var d = document.createElement("i"); d.title = "Stop " + (i + 1);
+    d.addEventListener("click", function () { goToStep(i, true); });
+    dots.appendChild(d);
+  });
+  state.step = -1;
+  goToStep(Math.max(0, Math.min(step || 0, state.route.steps.length - 1)), true);
+}
+function clearRoute() {
+  document.querySelectorAll(".node.on, .arrow.on, .visited").forEach(function (e) { e.classList.remove("on", "visited"); });
+}
+function goToStep(i, jump) {
+  var r = state.route; if (!r || i < 0 || i >= r.steps.length) { return; }
+  var before = state.step;
+  state.step = i;
+  clearRoute();
+  r.steps.slice(0, i).forEach(function (p) { objectOf(p).g.classList.add("visited"); });
+  var p = r.steps[i], o = objectOf(p), designed = o.state === "designed";
+  o.g.classList.add("on");
+  $("story").innerHTML = "<small>" + esc(r.letter + " · " + r.title) + " · stop " + (i + 1) + " of " + r.steps.length +
+                         (designed ? " · design, not built" : "") + "</small>" + esc(p.text);
+  document.body.classList.toggle("in-design", designed);
+  $("design-banner").classList.toggle("hidden", !designed);
+  Array.prototype.forEach.call($("progress").children, function (d, k) {
+    d.className = (k === i ? "now" : k < i ? "past" : objectOf(r.steps[k]).state === "designed" ? "designed" : "");
+  });
+  if (nodes[p.at]) { openNode(p.at, true); } else { openArrow(p.at, true); }
+  document.querySelectorAll(".node.sel").forEach(function (e) { e.classList.remove("sel"); });
+  $("scene").classList.remove("focused");
+  move(o, !jump && i === before + 1);
+  var url = new URL(location.href);
+  url.searchParams.set("route", r.id); url.searchParams.set("step", i + 1); url.searchParams.delete("object");
+  try { history.replaceState(null, "", url); } catch (e) { /* a local file in some browsers */ }
+}
+var tokenAt = null, animation = null;
+function move(o, animate) {
+  var tk = $("token"); tk.classList.remove("hidden");
+  if (animation) { cancelAnimationFrame(animation); animation = null; }
+  var to = o.trace ? o.trace.middle : [o.cx, o.cy];
+  function put(x, y) { tk.setAttribute("transform", "translate(" + x + "," + y + ")"); tokenAt = [x, y]; }
+  if (state.follow) { var c = centerOf(o.id); centerOn(c[0], c[1], Math.max(cam.k, 0.9), true); } else { ensureVisible(o.id); }
+  if (!animate || !tokenAt) {
+    if (o.path) { var L = o.path.getTotalLength(), q = o.path.getPointAtLength(L); put(q.x, q.y); } else { put(to[0], to[1]); }
+    return;
+  }
+  var t0 = performance.now(), dur = 900, from = tokenAt.slice();
+  function tick(t) {
+    var u = Math.min(1, (t - t0) / dur);
+    if (o.path) { var L = o.path.getTotalLength(), q = o.path.getPointAtLength(L * u); put(q.x, q.y); }
+    else { put(from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u); }
+    if (u < 1) { animation = requestAnimationFrame(tick); }
+  }
+  animation = requestAnimationFrame(tick);
+}
+function next() { if (state.route) { goToStep(state.step + 1); } }
+function prev() { if (state.route) { goToStep(state.step - 1, true); } }
+function play() {
+  if (state.playing) { stopPlaying(); return; }
+  if (!state.route) { start(S.routes[0].id, 0); }
+  $("btn-play").textContent = "⏸ Pause";
+  state.playing = setInterval(function () {
+    if (state.step >= state.route.steps.length - 1) { stopPlaying(); return; }
+    next();
+  }, parseFloat($("sel-speed").value) * 1000);
+}
+function stopPlaying() { if (state.playing) { clearInterval(state.playing); } state.playing = null; $("btn-play").textContent = "▶ Play"; }
+function leaveRoute() {
+  stopPlaying(); state.route = null; state.step = -1; clearRoute();
+  $("token").classList.add("hidden"); tokenAt = null;
+  document.querySelectorAll(".route").forEach(function (b) { b.classList.remove("on"); });
+  document.body.classList.remove("in-design"); $("design-banner").classList.add("hidden");
+  $("progress").innerHTML = ""; $("story").innerHTML = NO_ROUTE;
+}
+$("btn-play").addEventListener("click", play);
+$("btn-next").addEventListener("click", next);
+$("btn-prev").addEventListener("click", prev);
+$("btn-first").addEventListener("click", function () { if (state.route) { goToStep(0, true); } });
+$("sel-speed").addEventListener("change", function () { if (state.playing) { stopPlaying(); play(); } });
+
+// ---------------------------------------------------------------- search
+$("search").addEventListener("input", function () {
+  var q = this.value.trim().toLowerCase(), box = $("results");
+  box.innerHTML = "";
+  if (q.length < 2) { return; }
+  S.nodes.filter(function (n) { return (n.id + " " + n.title + " " + (n.sub || "")).toLowerCase().indexOf(q) >= 0; }).slice(0, 14).forEach(function (n) {
+    var b = document.createElement("button"); b.innerHTML = esc(n.title) + ' <span class="mono" style="color:var(--text3)">' + esc(n.id) + "</span>";
+    b.addEventListener("click", function () { leaveRoute(); openNode(n.id); var c = centerOf(n.id); centerOn(c[0], c[1], Math.max(cam.k, 0.9)); });
+    box.appendChild(b);
+  });
+});
+
+// ---------------------------------------------------------------- buttons of the header
+$("btn-restart").addEventListener("click", function () { location.href = location.pathname; });
+$("btn-designed").addEventListener("click", function () { this.classList.toggle("on", !document.body.classList.toggle("no-designed")); });
+$("btn-cards").addEventListener("click", function () { this.classList.toggle("on", document.body.classList.toggle("show-cards")); });
+$("btn-changes").addEventListener("click", function () {
+  var on = !this.classList.contains("on");
+  this.classList.toggle("on", on);
+  document.querySelectorAll(".node.changed").forEach(function (e) { e.classList.remove("changed"); });
+  if (!on) { return; }
+  var u = S.history[S.history.length - 1];
+  u.objects.forEach(function (id) { if (nodes[id]) { nodes[id].g.classList.add("changed"); } });
+  panel("Changes of the board", S.history.slice().reverse().map(function (h, i) {
+    return "<h3>" + esc(h.date) + (i === 0 ? " · the last one, highlighted" : "") + "</h3><p>" + esc(h.text) + "</p><p>" +
+           h.objects.map(function (id) { var o = nodes[id] || arrows[id]; return '<button class="link" data-go="' + esc(id) + '" style="display:inline;width:auto">' + esc(o && o.title ? o.title : id) + "</button>"; }).join(" ") + "</p>";
+  }).join(""));
+});
+$("btn-legend").addEventListener("click", legend);
+$("btn-help").addEventListener("click", help);
+$("btn-in").addEventListener("click", function () { zoom(1.2); });
+$("btn-out").addEventListener("click", function () { zoom(1 / 1.2); });
+$("btn-fit").addEventListener("click", fitAll);
+$("btn-follow").addEventListener("click", function () {
+  state.follow = !state.follow; this.classList.toggle("on", state.follow); this.textContent = "Follow: " + (state.follow ? "yes" : "no");
+});
+$("lnk-kanban").href = S.kanban;
+
+function sampleArrow(color, dashes, width) {
+  return '<svg width="54" height="14"><line x1="2" y1="7" x2="44" y2="7" stroke="' + color + '" stroke-width="' + width + '"' +
+         (dashes ? ' stroke-dasharray="' + dashes + '"' : "") + '/><polygon points="52,7 43,3 43,11" fill="' + color + '"/></svg>';
+}
+function sampleNode(type, designed) {
+  var c = designed ? "#a78bfa" : getComputedStyle(document.documentElement).getPropertyValue("--" + type).trim();
+  return '<svg width="54" height="22"><rect x="1" y="1" width="52" height="20" rx="5" fill="#121c38" stroke="' + (designed ? c : "#56688f") + '"' +
+         (designed ? ' stroke-dasharray="4 3"' : "") + '/><rect x="1" y="5" width="3" height="12" fill="' + c + '"/><text x="16" y="15" fill="' + c + '" font-size="11">' + ICONS[type] + "</text></svg>";
+}
+function legend() {
+  var h = "<h3>The state: the line of the box</h3>";
+  h += '<div class="legend-row">' + sampleNode("service") + "<span><b>Implemented</b>: a solid line and the tag IMPLEMENTED. It exists: its code is in the repository, or it is something outside that is already set up.</span></div>";
+  h += '<div class="legend-row">' + sampleNode("service", true) + "<span><b>Designed</b>: a dashed violet line and the tag DESIGNED. It is written in a decision record or in a document, with the card that builds it, and it is not built.</span></div>";
+  h += "<h3>The kind: the colour of the mark</h3>";
+  Object.keys(TYPES).forEach(function (t) { h += '<div class="legend-row">' + sampleNode(t) + "<span>" + TYPES[t] + "</span></div>"; });
+  h += "<p>A designed object is violet whatever its kind: its icon still says the kind. <b>COMMON</b> marks what every part uses, with no arrows drawn to it.</p>";
+  h += "<h3>Arrows</h3>";
+  h += '<div class="legend-row">' + sampleArrow("#a78bfa", "6 5", 2.6) + "<span>Designed, not built. Dashed violet, whatever passes along it.</span></div>";
+  h += '<div class="legend-row">' + sampleArrow("#38bdf8", "", 2.6) + "<span>Implemented: a WhatsApp message.</span></div>";
+  h += '<div class="legend-row">' + sampleArrow("#fb923c", "", 1.3) + "<span>Implemented: a call over HTTPS.</span></div>";
+  h += '<div class="legend-row">' + sampleArrow("#8ea3c7", "", 1.3) + "<span>Implemented: one part uses another.</span></div>";
+  h += '<div class="legend-row">' + sampleArrow("#34d399", "", 1.3) + "<span>Implemented: a write in a table.</span></div>";
+  h += '<div class="legend-row">' + sampleArrow("#5fae95", "", 1.3) + "<span>Implemented: a read of a table.</span></div>";
+  h += "<p>The thickness says the role: thick, the main path of a message; thin, what is auxiliary. A thin arrow shows its label with the mouse over it.</p>";
+  h += "<h3>In a scenario</h3><p>The yellow point is the stop. While it is on a designed object, the scene has a violet frame and says <b>Design, not built</b>.</p>";
+  panel("Legend", h);
+}
+function count() {
+  var n = { implemented: 0, designed: 0 }; S.nodes.forEach(function (x) { n[x.state]++; });
+  var f = { implemented: 0, designed: 0 }; S.arrows.forEach(function (x) { f[x.state]++; });
+  return { n: n, f: f };
+}
+function help() {
+  var c = count(), total = c.n.implemented + c.n.designed;
+  var h = '<div class="rule-box"><b>This board is the system.</b> It shows the architecture of ' + esc(S.project) + ' as it is: every change of the system is made here in the same change, and a request for a change cites its objects (<a href="' + esc(S.repository) + 'docs/adr/0005-architecture-board-and-kanban.md" target="_blank" rel="noopener">record 0005</a>).</div>';
+  h += "<h3>How far it is</h3><div class='meter'><i style='width:" + (total ? Math.round(100 * c.n.implemented / total) : 0) + "%'></i></div>";
+  h += "<p><b>" + c.n.implemented + "</b> of <b>" + total + "</b> objects implemented, and <b>" + c.n.designed + "</b> designed. <b>" + c.f.implemented + "</b> arrows implemented and <b>" + c.f.designed + "</b> designed. Model of " + esc(S.updated) + ".</p>";
+  h += "<h3>How it is used</h3><ul class='list'>" +
+       "<li><b>Click</b> on an object or an arrow: its sheet, with what it is, what it is for, what it connects to, its code, its documents, its cards and its reference.</li>" +
+       "<li><b>Right button</b>: the menu of the object (copy the reference, centre, open its document or its card).</li>" +
+       "<li><b>The mouse over</b> an object leaves in sight only what connects to it.</li>" +
+       "<li><b>Scenarios</b>, on the left: a path through the system, stop by stop. Keys ← and →, space to play, Esc to leave.</li>" +
+       "<li><b>Designed</b> hides or shows what is not built yet; <b>Cards</b> puts on each object the cards that touch it; <b>Changes</b> highlights what changed last.</li>" +
+       "<li><b>Wheel</b> to zoom, <b>drag</b> to move, <b>F</b> to see everything, <b>R</b> to start over.</li>" +
+       "<li>The address of the page holds the object or the stop that is chosen: it can be shared.</li></ul>";
+  h += "<h3>What the generator checks</h3><ul class='list'>" +
+       "<li>What is designed cites a card of the backlog that exists and is not done.</li>" +
+       "<li>What is implemented cites its code, or the document that proves it when it is outside the system.</li>" +
+       "<li>An implemented arrow joins two implemented objects.</li>" +
+       "<li>Every path that is cited exists in the repository, and every stop of a scenario exists in the model.</li></ul>" +
+       "<p>The texts, the scenarios and whether the code does what an arrow says are read again by hand in every change.</p>";
+  panel("How to use", h);
+}
+
+// ---------------------------------------------------------------- keyboard and start
+window.addEventListener("keydown", function (e) {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) { return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) { return; }
+  if (e.key === "ArrowRight") { next(); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { prev(); e.preventDefault(); }
+  else if (e.key === " ") { play(); e.preventDefault(); }
+  else if (e.key === "Escape") { closeMenu(); leaveRoute(); select(null); help(); }
+  else if (e.key === "f" || e.key === "F") { fitAll(); }
+  else if (e.key === "r" || e.key === "R") { location.href = location.pathname; }
+  else if (e.key === "d" || e.key === "D") { $("btn-designed").click(); }
+  else if (e.key === "k" || e.key === "K") { $("btn-cards").click(); }
+  else if (e.key === "c" || e.key === "C") { $("btn-changes").click(); }
+});
+window.addEventListener("resize", function () { if (!state.sel && !state.route) { fitAll(); } });
+
+(function () {
+  var c = count(), total = c.n.implemented + c.n.designed;
+  document.querySelector("#chip-progress span").textContent = c.n.implemented + " of " + total + " objects implemented · model of " + S.updated;
+  $("title").innerHTML = esc(S.title) + "<small>" + esc(S.sub) + "</small>";
+  document.title = S.title;
+  $("story").innerHTML = NO_ROUTE;
+})();
+draw();
+function fitTexts() { document.querySelectorAll("g.node text.title, g.node text.sub").forEach(function (t) { fit(t, NW - 36); }); }
+fitTexts();
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitTexts); }
+routeList();
+fitAll();
+help();
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get("route")) { start(q.get("route"), (parseInt(q.get("step"), 10) || 1) - 1); return; }
+  var id = q.get("object");
+  if (id && (nodes[id] || arrows[id])) { go(id); var c = centerOf(id); centerOn(c[0], c[1], 1); }
+})();
+</script>
+</body>
+</html>

@@ -2,8 +2,8 @@
 
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
-- Updated: 2026-11-28
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T02 is in progress: records 0001, the WhatsApp channel, and 0002, Java with Spring Boot and Spring AI, are accepted; record 0003, where the system runs and its database, waits for the owner. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
+- Updated: 2026-12-01
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is in progress: the kanban and the architecture board, which shows what is designed and what is implemented (record 0005). T02 waits for the owner: records 0001 and 0002 are accepted, and record 0003, where the system runs and its database, waits to be accepted or rejected. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -79,9 +79,47 @@ Log:
 
 ## In progress
 
+### T07 · Build the kanban and the architecture board
+- Type: Tool
+- Owner: development
+- Detail: [docs/adr/0005-architecture-board-and-kanban.md](docs/adr/0005-architecture-board-and-kanban.md)
+
+Two pages generated from the repository and published on GitHub Pages. The kanban shows the cards of `BACKLOG.md`. The architecture board shows the system object by object, from `docs/architecture-board/system.json`: what is implemented and what is designed are told apart at a glance.
+
+Stages:
+- [x] Written
+- [x] Tried
+- [x] Documented
+
+List:
+- [x] The kanban: `tools/backlog_md.py`, `tools/kanban.py` and `kanban/template.html`
+- [x] The architecture board: `tools/architecture_board.py`, its template and the first model of the system
+- [x] The site and its workflow: `tools/build_site.py` and `.github/workflows/publish.yml`
+- [ ] GitHub Pages turned on in the repository, and the first publication seen
+
+Log:
+- 2026-12-01: Created. Size: large, because it changes the way of working: record 0005, accepted. Commit and push authorized for this task.
+- 2026-12-01: Written, tried and documented. The tests pass, and both pages open as local files with no error. Pages is still to be turned on.
+
+## Ready
+
+### T05 · Read the clause on AI Providers in the WhatsApp terms
+- Type: Check
+- Owner: Andrés Landa
+- Detail: [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md)
+
+The official page of the WhatsApp Business Solution Terms does not let a program read it. The owner reads the clause on "AI Providers" at https://www.whatsapp.com/legal/business-solution-terms, notes its date, and says whether a service that a company runs for its own customers, with answers drawn from its own documents, stays outside it. Record 0001 rests on that.
+
+Log:
+- 2026-11-28: Created with record 0001.
+
+## Waiting
+
 ### T02 · Write the first decisions
 - Type: Decision
 - Owner: development
+- Waiting for: the owner, who accepts or rejects record 0003
+- Since: 2026-11-28
 - Detail: [docs/adr/README.md](docs/adr/README.md)
 
 Each one a record with the status "proposed", shown to the owner one at a time: the stack, the pieces the project takes, how it is verified, and what stays out of the repository. Nothing about a product or a version is written from memory.
@@ -107,20 +145,7 @@ Log:
 - 2026-11-28: Record 0002 proposed: Java 21, Spring Boot 4 and Spring AI 2.0, built with Maven. It waits for the owner. Next: where the system runs and its database.
 - 2026-11-28: Records 0001 and 0002 accepted by the owner. Record 0001 rests on T05, still open.
 - 2026-11-28: Record 0003 proposed: AWS in Ireland, ECS Express Mode and RDS for PostgreSQL with pgvector. It waits for the owner. Next: the provider of the model.
-
-## Ready
-
-### T05 · Read the clause on AI Providers in the WhatsApp terms
-- Type: Check
-- Owner: Andrés Landa
-- Detail: [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md)
-
-The official page of the WhatsApp Business Solution Terms does not let a program read it. The owner reads the clause on "AI Providers" at https://www.whatsapp.com/legal/business-solution-terms, notes its date, and says whether a service that a company runs for its own customers, with answers drawn from its own documents, stays outside it. Record 0001 rests on that.
-
-Log:
-- 2026-11-28: Created with record 0001.
-
-## Waiting
+- 2026-12-01: Moved to Waiting while T07 is built. It goes on when the owner accepts or rejects record 0003. Next: the provider of the model.
 
 ## Blocked
 
@@ -139,6 +164,7 @@ Stages:
 
 List:
 - [ ] The real monthly cost, read on the first bill of AWS and set against record 0003
+- [ ] The check that compares the architecture board with the code, in the first slice that has code (record 0005)
 
 Log:
 - 2026-11-28: Created with the repository.

@@ -2,6 +2,11 @@
 
 Each entry says what changed, where, and links to the document that holds the reason. The newest go first.
 
+## 2026-12-01
+
+- The kanban and the architecture board, two pages generated from the repository and published on GitHub Pages ([record 0005](docs/adr/0005-architecture-board-and-kanban.md), T07). The kanban shows the cards of the backlog ([`kanban/README.md`](kanban/README.md)). The architecture board shows the system object by object, with what is implemented in a solid line and what is designed in dashed violet ([`docs/architecture-board/README.md`](docs/architecture-board/README.md)): its first model has 23 objects, 3 of them implemented. Their tools and their tests are in [`tools/README.md`](tools/README.md), and the new rule, "The board is the system", in [`README.md`](README.md) and [`onboarding/how-we-work.md`](onboarding/how-we-work.md).
+- T02 moves to Waiting: it goes on when record 0003 is accepted or rejected.
+
 ## 2026-11-28
 
 - The official symbols of the project go to [`docs/brand/`](docs/brand/README.md), in a main and a simplified version, as SVG and PNG. [`README.md`](README.md) shows the main one.

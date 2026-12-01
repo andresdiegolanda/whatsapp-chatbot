@@ -11,10 +11,12 @@ What is in each folder of the repository.
 | `BACKLOG.md` | Everything pending, in cards with their owner. Its note is the state of the project |
 | `CHANGELOG.md` | What changed, with the link to the reason |
 | `docs/brand/` | The official symbols of the project, their colours and where each version goes |
+| `docs/architecture-board/` | The architecture board: the model of the system in `system.json`, its template, and how it is read and changed. Its page is generated and not versioned |
+| `kanban/` | The kanban: its template, and how it is read. Its page is generated from `BACKLOG.md` and not versioned |
 | `docs/adr/` | The decision records and their index |
 | `docs/` | Design, contracts, measurements and "how it was made" pages, as they are written |
-| `tools/` | `check.py`, the checker that is run before every push, and `README.md`, which says what it checks |
+| `tools/` | `check.py`, the checker that is run before every push; the tools that generate the kanban, the architecture board and the site, with their tests; and `README.md`, which says what each one does |
 | `reviews/` | The reports of the review of every week, and their index, with what the owner decided on each finding |
-| `.github/workflows/` | The workflow that makes GitHub run the one command after every push |
+| `.github/workflows/` | Two workflows that GitHub runs after every push: `check.yml` runs the one command, and `publish.yml` builds and publishes the pages |
 | `obsolete/` | What is no longer used, with its index |
 | `tmp/` | What is temporary in each session. It is not versioned |

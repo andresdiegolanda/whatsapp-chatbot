@@ -7,3 +7,8 @@ tmp/
 
 # Python cache
 __pycache__/
+
+# The generated pages of the kanban and of the architecture board: they are published on GitHub Pages (record 0005)
+kanban/index.html
+docs/architecture-board/*.html
+!docs/architecture-board/template.html

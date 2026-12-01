@@ -10,6 +10,13 @@
 
 WhatsApp Chatbot is an assistant that answers people's messages on WhatsApp.
 
+## The boards
+
+Two pages are generated from this repository and published after every push to `main`:
+
+- [The architecture board](https://andresdiegolanda.github.io/whatsapp-chatbot/docs/architecture-board/): the system object by object, with what is implemented in a solid line and what is designed in dashed violet.
+- [The kanban](https://andresdiegolanda.github.io/whatsapp-chatbot/kanban/): everything pending, card by card.
+
 ## Where to start
 
 If you are new here, person or assistant, read the [`onboarding/`](onboarding/README.md) folder. It is enough to understand the project and to start working.
@@ -38,6 +45,7 @@ A rule has a name and no number. It is cited by its name, in quotes: the rule "N
 - **Temporary goes in `tmp/`.** That folder is not versioned.
 - **One command.** What a program can check, a program checks: one command proves everything, and it is run before every push. GitHub runs it again after the push.
 - **A review every week.** A reviewer that did not build what it reads looks for what is wrong, with no list to follow, and leaves a report of at most seven findings. The owner decides each one.
+- **The board is the system.** The [architecture board](docs/architecture-board/README.md) shows the system as it is: every change of the system is made on it in the same change, and a request cites its objects. The [kanban](kanban/README.md) shows the backlog, read only.
 - **Roles, not products.** An AI assistant is named by what it does here, the builder or the reviewer, and no page of the method names the product behind it.
 
 How each rule is followed in a session is in [`onboarding/how-we-work.md`](onboarding/how-we-work.md).

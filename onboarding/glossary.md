@@ -5,6 +5,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Term | What it means here |
 |---|---|
 | ADR | Architecture decision record: one file under `docs/adr/` per significant decision, with its reasons, the alternatives, the costs and what would reverse it |
+| Architecture board | The page that shows the system object by object, with what is implemented in a solid line and what is designed in dashed violet. It is generated from `docs/architecture-board/system.json` |
 | Backlog | `BACKLOG.md`: everything pending, in cards. It is what rules over what is pending |
 | Card | One pending thing in the backlog, with its type, its owner, its stages and its log |
 | Checker | `tools/check.py`: the program that checks what a program can check, and fails when something does not hold |
@@ -15,15 +16,18 @@ The technical terms of the project. One is added the first time it comes up in a
 | Embedding | A list of numbers that stands for the meaning of a text. Texts with close meanings have close embeddings, and the search of a knowledge base compares them |
 | ETL | Extract, transform and load: the steps that read documents, cut them into passages and store them with their embeddings for the search |
 | Fixture | The calendar of the matches of a championship, with their results |
+| GitHub Pages | The service of GitHub that publishes a site built from a repository. Here it publishes the architecture board and the kanban |
 | Grade of evidence | PROVEN, INFERRED or ASSUMED: how far a technical claim was verified |
 | Handoff | What one session leaves for the next. Here it is the repository, and nothing else |
 | Instance | One copy of the system for one client, with its own knowledge base and its own memory, kept apart from those of every other client |
+| Kanban | The page that shows the cards of the backlog in columns. It is generated from `BACKLOG.md` and is read only |
 | Knowledge base | The documents that a client provides. The assistant answers from what is in them |
 | Memory | What the system keeps of each person: the history of their conversations and the facts they shared |
 | One command | The one program that proves everything a program can prove here. It is run before every push |
 | Owner | Who decides in the project, and whose the keys and the accesses are |
 | Person | Someone who writes to a client on WhatsApp. Not the client, which is the company |
 | Phone Number ID | The identifier that Meta gives to each business number. The system finds the client by the one that received the message |
+| Scenario | A path through the system told stop by stop, in the architecture board |
 | Session | One stretch of work by a person or an AI assistant, with no memory of the ones before |
 | Slice | A part of a version that works from end to end and can be shown |
 | Tech Provider | A company registered with Meta to run the WhatsApp Business Platform for other businesses, through its own app |

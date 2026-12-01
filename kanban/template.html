@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kanban of the project</title>
+<link rel="icon" href="../docs/brand/symbol-simplified.svg" type="image/svg+xml">
+<!--GENERATED-->
+<!-- The template of the kanban. This file is edited by hand; the data comes from BACKLOG.md
+     through tools/kanban.py, which writes kanban/index.html. One static page, with nothing from outside. -->
+<style>
+  /* Layout: a read-only board. A header with the project and a strip with the state, five columns
+     (Blocked to Done) that stack on a phone, and a side panel with the detail of each card. */
+  :root {
+    --bg: #eceeed; --surface: #ffffff; --col: #e1e4e3; --ink: #1b2226; --muted: #5a666c; --line: #cdd3d2;
+    --accent: #0b6e6e; --accent-soft: #dcefec;
+    --wait: #9c5f0b; --wait-soft: #fbefd9; --late: #b4322a; --late-soft: #f9e2df; --ok: #2b7a4b; --ok-soft: #dff1e5;
+    --document: #1f4fae; --document-soft: #e1e8f7; --decision: #5b3fb0; --decision-soft: #ebe5fa;
+    --component: #0f6e7a; --component-soft: #dcf1f2; --check: #8a4b12; --check-soft: #f6e7d6;
+    --tool: #3f5563; --tool-soft: #e3e9ed; --management: #9a3d6a; --management-soft: #f7e3ee;
+    --shadow: 0 1px 2px rgba(27, 34, 38, .08), 0 2px 6px rgba(27, 34, 38, .05);
+    --sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121618; --surface: #1c2225; --col: #171c1e; --ink: #e3e9ec; --muted: #97a4aa; --line: #2c3539;
+      --accent: #5fc9bd; --accent-soft: #16302e;
+      --wait: #f0b45a; --wait-soft: #3a2c14; --late: #f08a80; --late-soft: #3d1f1c; --ok: #6fcf97; --ok-soft: #173225;
+      --document: #7ea6ff; --document-soft: #1f2b45; --decision: #b9a4ff; --decision-soft: #2a2343;
+      --component: #6fd0da; --component-soft: #143236; --check: #e9a86b; --check-soft: #3b2a18;
+      --tool: #a9bcc8; --tool-soft: #26313a; --management: #f09cc4; --management-soft: #3a1d2c;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5;
+         padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .wrap { padding-inline: 20px; padding-block: 0 40px; max-width: 1500px; margin-inline: auto; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code { font-family: var(--mono); font-size: 12.5px; background: var(--col); padding: 0 4px; border-radius: 4px; }
+
+  /* header */
+  .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: -20px; padding: 14px 20px 12px; display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+  .top .id { flex: 1 1 420px; min-width: 0; display: flex; gap: 12px; align-items: flex-start; }
+  .top .id img { flex: none; border-radius: 8px; }
+  .top .id > div { min-width: 0; }
+  .kicker { font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  h1 { margin: 2px 0 2px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+  .story { margin: 0; color: var(--muted); }
+  .story b { color: var(--ink); font-weight: 500; }
+  .tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .rw { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--muted); white-space: nowrap; text-decoration: none; }
+  .rw:hover { border-color: var(--muted); color: var(--ink); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .seg button { border: 0; background: transparent; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 500; }
+
+  .strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; min-width: 0; max-width: 100%; }
+  .stat .k { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .stat .v { font-weight: 500; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .stat.next { border-color: var(--accent); background: var(--accent-soft); }
+  .lastnote { margin: 4px 0 14px; color: var(--muted); font-size: 13px; max-width: 110ch; }
+  .lastnote b { color: var(--ink); font-weight: 500; }
+
+  /* board */
+  .board { display: grid; grid-template-columns: repeat(5, minmax(220px, 1fr)); gap: 12px; align-items: start; }
+  .column { background: var(--col); border-radius: 10px; padding: 10px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .colhead { display: flex; align-items: baseline; gap: 8px; padding: 2px 4px 0; }
+  .colhead h2 { margin: 0; font-size: 13.5px; font-weight: 600; }
+  .colhead .n { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .colhead .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; align-self: center; }
+  .colhint { font-size: 12px; color: var(--muted); margin: -4px 4px 2px; }
+  .cards { display: flex; flex-direction: column; gap: 8px; min-height: 36px; }
+  .empty { font-size: 12.5px; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 10px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 9px 10px 8px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left; width: 100%; }
+  .card:hover { border-color: var(--muted); }
+  .card .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .card .title { font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+  .chip { font-family: var(--mono); font-size: 11.5px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; background: transparent; }
+  .chip.id { color: var(--ink); background: var(--col); border-color: transparent; font-weight: 500; }
+  .chip.k-document { color: var(--document); background: var(--document-soft); border-color: transparent; }
+  .chip.k-decision { color: var(--decision); background: var(--decision-soft); border-color: transparent; }
+  .chip.k-component { color: var(--component); background: var(--component-soft); border-color: transparent; }
+  .chip.k-check { color: var(--check); background: var(--check-soft); border-color: transparent; }
+  .chip.k-tool { color: var(--tool); background: var(--tool-soft); border-color: transparent; }
+  .chip.k-management { color: var(--management); background: var(--management-soft); border-color: transparent; }
+  .chip.wait { color: var(--wait); background: var(--wait-soft); border-color: transparent; white-space: normal; }
+  .chip.late { color: var(--late); background: var(--late-soft); border-color: transparent; }
+  .chip.ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+  .who { font-size: 12px; color: var(--muted); }
+  .bar { display: flex; gap: 3px; }
+  .bar i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+  .bar i.on { background: var(--ok); }
+  .needs { font-size: 12px; color: var(--muted); }
+  .needs .missing { color: var(--wait); font-weight: 500; }
+
+  .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 5px 11px; text-decoration: none; color: inherit; }
+  .btn:hover { border-color: var(--muted); }
+
+  /* detail panel */
+  .overlay { position: fixed; inset: 0; z-index: 20; background: rgba(10, 14, 16, .35); display: flex; justify-content: flex-end; }
+  .panel { background: var(--surface); width: min(560px, 100%); height: 100%; overflow-y: auto; padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px)); border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
+  .phead { display: flex; gap: 10px; align-items: flex-start; }
+  .phead .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .phead h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 14px; margin: 0; }
+  .fields div { min-width: 0; }
+  .fields dt { font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .fields dd { margin: 2px 0 0; overflow-wrap: anywhere; display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .depbtn { cursor: pointer; }
+  .depbtn:hover { border-color: var(--muted); }
+  .sec h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .ticks li { display: flex; gap: 9px; align-items: flex-start; }
+  .box { width: 15px; height: 15px; flex: none; margin-top: 3px; border: 1.5px solid var(--line); border-radius: 4px; position: relative; }
+  .box.on { background: var(--ok); border-color: var(--ok); }
+  .box.on::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid var(--surface); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .ticks li.on span { color: var(--muted); text-decoration: line-through; }
+  .notes p { margin: 0 0 8px; max-width: 65ch; }
+  .notes p:last-child { margin-bottom: 0; }
+  .refs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 12.5px; }
+  .log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .log li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 8px; font-size: 13px; }
+  .log .d { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pfoot { border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto; font-size: 12.5px; color: var(--muted); }
+
+  footer { margin-top: 26px; color: var(--muted); font-size: 13px; max-width: 110ch; display: grid; gap: 6px; }
+  footer b { color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 1100px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .wrap { padding-inline: 16px; }
+    .top { margin-inline: -16px; padding-inline: 16px; position: static; }
+    .board { grid-template-columns: minmax(0, 1fr); }
+    /* on a phone, what can be done comes first */
+    .column[data-col="in-progress"] { order: 1; } .column[data-col="ready"] { order: 2; } .column[data-col="waiting"] { order: 3; }
+    .column[data-col="blocked"] { order: 4; } .column[data-col="done"] { order: 5; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="id">
+      <img src="../docs/brand/symbol-main.svg" alt="" width="44" height="44">
+      <div>
+        <div class="kicker" id="kicker">Kanban of the project</div>
+        <h1 id="title">Kanban of the project</h1>
+        <p class="story"><b>What is pending, card by card.</b> <span id="count"></span></p>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Whose cards to show" id="filters"></div>
+      <a class="rw" id="rw" target="_blank" rel="noopener noreferrer"></a>
+      <a class="btn" id="lnk-board" title="The system object by object: what is designed and what is implemented">Architecture board</a>
+    </div>
+  </header>
+
+  <section class="strip" id="strip" aria-label="The state at a glance"></section>
+  <p class="lastnote" id="lastnote" hidden></p>
+
+  <main class="board" id="board"></main>
+
+  <footer id="foot">
+    <div><b>How it is read.</b> Each column says at the top what it means. Open a card to see its stages, its list, its notes and its log. The link to a card ends in its number, for example <code>#T02</code>.</div>
+    <div><b>How it is changed.</b> This page is read only. The cards are changed in <code>BACKLOG.md</code>, in the repository, and the page is generated and published again after every push to <code>main</code>.</div>
+    <div><b>In a session.</b> <code>python tools/kanban.py</code> generates it in <code>kanban/index.html</code>, which is not versioned: it opens in any browser.</div>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-title"></div>
+</div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var COLUMN_COLOR = { "blocked": "var(--muted)", "ready": "var(--accent)", "in-progress": "var(--decision)", "waiting": "var(--wait)", "done": "var(--ok)" };
+  var EMPTY = { "in-progress": "Nothing in progress. The first card under Ready is the next one." };
+  var FILTER_KEY = "kanban-filter";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var meta = DATA.meta;
+  var cards = {};
+  DATA.cards.forEach(function (c) { cards[c.id] = c; });
+  var filter = "all", open = null, lastOpen = null;
+  try { var f0 = localStorage.getItem(FILTER_KEY); if (f0) { filter = f0; } } catch (e) { /* no storage */ }
+  if (filter !== "all" && !meta.owners.some(function (o) { return o.name === filter; })) { filter = "all"; }
+
+  // ---------- helpers
+  function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function date(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) { return iso || ""; }
+    var p = iso.slice(0, 10).split("-"); var s = (+p[2]) + " " + MONTHS[+p[1] - 1];
+    return p[0] === today().slice(0, 4) ? s : s + " " + p[0];
+  }
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) { Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) { return; }
+      if (k === "text") { e.textContent = v; } else if (k === "cls") { e.className = v; }
+      else if (k.slice(0, 2) === "on") { e.addEventListener(k.slice(2), v); } else { e.setAttribute(k, v === true ? "" : v); }
+    }); }
+    (kids || []).forEach(function (c) { if (c !== null && c !== undefined) { e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); } });
+    return e;
+  }
+  function urlOf(path) {
+    if (/^https?:\/\//.test(path)) { return path; }
+    return (meta.repository || "") + "/blob/main/" + path.replace(/^(\.\/)+/, "").replace(/^\/+/, "");
+  }
+  // text with `code` and [links](path), without HTML
+  function inline(text) {
+    var frag = document.createDocumentFragment();
+    var re = /`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)/g, last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) { frag.appendChild(document.createTextNode(text.slice(last, m.index))); }
+      if (m[1] !== undefined) { frag.appendChild(el("code", { text: m[1] })); }
+      else { frag.appendChild(el("a", { href: urlOf(m[3]), target: "_blank", rel: "noopener noreferrer", text: m[2] })); }
+      last = re.lastIndex;
+    }
+    if (last < text.length) { frag.appendChild(document.createTextNode(text.slice(last))); }
+    return frag;
+  }
+  function capital(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function typeOf(c) { return meta.types[c.type] || { name: c.type, stages: [] }; }
+  function columnName(id) { for (var i = 0; i < meta.columns.length; i++) { if (meta.columns[i].id === id) { return meta.columns[i].name; } } return id; }
+  function all() { return Object.keys(cards).map(function (k) { return cards[k]; }); }
+  function visible(c) { return filter === "all" || c.owner === filter; }
+  function inColumn(col) { return all().filter(function (c) { return visible(c) && c.column === col; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0) || String(a.id).localeCompare(String(b.id)); }); }
+  function overdue(c) { var d = (c.goesOnWithoutIt || "").slice(0, 10); return c.column === "waiting" && /^\d{4}-\d{2}-\d{2}$/.test(d) && d < today(); }
+  function missing(c) { return (c.dependencies || []).filter(function (d) { return !cards[d] || cards[d].column !== "done"; }); }
+
+  // ---------- header, strip and note
+  function renderHeader() {
+    var openCards = all().filter(function (c) { return c.column !== "done"; });
+    var parts = meta.owners.map(function (o) { return openCards.filter(function (c) { return c.owner === o.name; }).length + " of " + o.name; });
+    var txt = openCards.length + (openCards.length === 1 ? " open card" : " open cards");
+    if (parts.length) { txt += ": " + parts.slice(0, -1).join(", ") + (parts.length > 1 ? " and " : "") + parts[parts.length - 1]; }
+    $("count").textContent = txt + ".";
+    if (meta.project) {
+      $("kicker").textContent = meta.project + " · kanban of the project";
+      $("title").textContent = "Kanban of " + meta.project;
+      document.title = "Kanban of " + meta.project;
+    }
+    var rw = $("rw"); rw.href = meta.backlog;
+    rw.textContent = "Generated from BACKLOG.md of " + date(meta.updated) + " · read only";
+    $("lnk-board").href = meta.board;
+  }
+  function stat(cls, k, v) { return el("div", { cls: "stat" + (cls ? " " + cls : "") }, [el("span", { cls: "k", text: k }), el("span", { cls: "v", text: v })]); }
+  function renderStrip() {
+    var s = $("strip"); s.textContent = "";
+    var vis = all().filter(visible); if (!vis.length) { return; }
+    var progress = inColumn("in-progress"), ready = inColumn("ready"), waiting = inColumn("waiting"), blocked = inColumn("blocked"), done = inColumn("done");
+    var next = progress[0] || ready[0];
+    if (next) { s.appendChild(stat("next", progress[0] ? "In progress" : "Next", next.id + " · " + next.title)); }
+    var by = {};
+    waiting.forEach(function (c) { var w = c.waitingFor || "someone"; by[w] = (by[w] || 0) + 1; });
+    s.appendChild(stat("", "Waiting for", Object.keys(by).map(function (k) { return k + (by[k] > 1 ? " (" + by[k] + ")" : ""); }).join(" · ") || "nothing"));
+    s.appendChild(stat("", "Blocked", blocked.length ? blocked.map(function (c) { return c.id; }).join(" · ") : "none"));
+    s.appendChild(stat("", "Done", done.length + " of " + vis.length + " cards"));
+  }
+  function renderNote() {
+    var n = $("lastnote");
+    if (meta.note) {
+      n.textContent = "";
+      n.appendChild(el("b", { text: "The state of the project, " + date(meta.updated) + ": " }));
+      n.appendChild(inline(meta.note));
+      n.hidden = false;
+    } else { n.hidden = true; }
+  }
+  function renderFilters() {
+    var seg = $("filters"); seg.textContent = "";
+    [{ id: "all", txt: "All" }].concat(meta.owners.map(function (o) { return { id: o.name, txt: capital(o.name) }; })).forEach(function (o) {
+      seg.appendChild(el("button", { type: "button", "aria-pressed": filter === o.id ? "true" : "false", text: o.txt, onclick: function () {
+        filter = o.id;
+        try { localStorage.setItem(FILTER_KEY, o.id); } catch (e) { /* no storage */ }
+        renderFilters(); render();
+      } }));
+    });
+  }
+
+  // ---------- board
+  function face(c) {
+    var type = typeOf(c);
+    var kids = [
+      el("div", { cls: "row" }, [
+        el("span", { cls: "chip id", text: c.id }),
+        el("span", { cls: "chip k-" + c.type, text: type.name }),
+        c.column === "waiting" && c.waitingFor ? el("span", { cls: "chip " + (overdue(c) ? "late" : "wait"), text: "waits for: " + c.waitingFor + (c.since ? ", since " + date(c.since) : "") }) : null
+      ]),
+      el("div", { cls: "title", text: c.title })
+    ];
+    var st = c.stages || [];
+    if (st.length) {
+      var bar = el("div", { cls: "bar", "aria-hidden": "true" });
+      st.forEach(function (s) { bar.appendChild(el("i", { cls: s.done ? "on" : "" })); });
+      kids.push(bar);
+      var next = null; for (var i = 0; i < st.length; i++) { if (!st[i].done) { next = st[i].text; break; } }
+      kids.push(el("div", { cls: "who", text: st.filter(function (s) { return s.done; }).length + "/" + st.length + (next ? " · next: " + next : " · all the stages done") }));
+    }
+    if ((c.list || []).length) { kids.push(el("div", { cls: "who", text: "List " + c.list.filter(function (x) { return x.done; }).length + "/" + c.list.length })); }
+    var m = missing(c);
+    kids.push(el("div", { cls: "needs" }, ["Owner: " + c.owner, m.length ? " · " : null, m.length ? el("span", { cls: "missing", text: "needs " + m.join(", ") }) : null]));
+    return el("article", { cls: "card", tabindex: "0", role: "button", "data-id": c.id,
+      "aria-label": c.id + ", " + c.title + ", " + columnName(c.column),
+      onclick: function () { openCard(c.id); },
+      onkeydown: function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(c.id); } } }, kids);
+  }
+  function render() {
+    var board = $("board"); board.textContent = "";
+    meta.columns.forEach(function (col) {
+      var items = inColumn(col.id);
+      var body = el("div", { cls: "cards" });
+      if (!items.length) { body.appendChild(el("div", { cls: "empty", text: EMPTY[col.id] || "Nothing here." })); }
+      items.forEach(function (c) { body.appendChild(face(c)); });
+      board.appendChild(el("section", { cls: "column", "data-col": col.id, "aria-label": col.name }, [
+        el("div", { cls: "colhead" }, [el("span", { cls: "dot", style: "background:" + (COLUMN_COLOR[col.id] || "var(--muted)") }), el("h2", { text: col.name }), el("span", { cls: "n", text: String(items.length) })]),
+        col.hint ? el("div", { cls: "colhint", text: col.hint }) : null,
+        body
+      ]));
+    });
+    renderHeader(); renderStrip(); renderNote();
+  }
+  function renderFoot() {
+    Object.keys(meta.types).filter(function (k) { return meta.types[k].stages.length; }).forEach(function (k) {
+      $("foot").appendChild(el("div", {}, [el("b", { text: "Stages of a " + meta.types[k].name.toLowerCase() + ":" }), " " + meta.types[k].stages.join(", ") + "."]));
+    });
+  }
+
+  // ---------- detail panel
+  function section(title, content) { return el("div", { cls: "sec" }, [el("h3", { text: title }), content]); }
+  function boxes(c, field) {
+    var ul = el("ul", { cls: "ticks" });
+    (c[field] || []).forEach(function (item) {
+      var span = el("span"); span.appendChild(inline(item.text));
+      ul.appendChild(el("li", { cls: item.done ? "on" : "" }, [el("span", { cls: "box" + (item.done ? " on" : ""), role: "img", "aria-label": item.done ? "done" : "not done" }), span]));
+    });
+    return ul;
+  }
+  function fieldOf(k, v) { return el("div", {}, [el("dt", { text: k }), el("dd", {}, Array.isArray(v) ? v : [v])]); }
+  function openCard(id, noHash) {
+    if (!cards[id]) { return; }
+    lastOpen = id; open = id;
+    buildPanel();
+    $("overlay").hidden = false;
+    var title = $("p-title"); if (title) { title.focus(); }
+    if (!noHash && location.hash !== "#" + id) { try { location.hash = id; } catch (e) { /* no hash */ } }
+  }
+  function buildPanel() {
+    var c = cards[open], p = $("panel"); if (!c) { return; }
+    var type = typeOf(c);
+    p.textContent = "";
+    p.appendChild(el("div", { cls: "phead" }, [el("div", { cls: "grow" }, [
+      el("div", { cls: "row", style: "display:flex;gap:6px;flex-wrap:wrap" }, [
+        el("span", { cls: "chip id", text: c.id }), el("span", { cls: "chip k-" + c.type, text: type.name }),
+        el("span", { cls: "chip", text: columnName(c.column) })]),
+      el("h2", { id: "p-title", tabindex: "-1", text: c.title })]),
+      el("button", { cls: "btn", type: "button", text: "Close", "aria-label": "Close the card", onclick: function () { closeCard(); } })]));
+    var fields = [fieldOf("Column", columnName(c.column)), fieldOf("Owner", c.owner)];
+    if (c.waitingFor) { fields.push(fieldOf("Waiting for", c.waitingFor)); }
+    if (c.since) { fields.push(fieldOf("Since", date(c.since))); }
+    if (c.lastContact) { fields.push(fieldOf("Last contact", date(c.lastContact))); }
+    if (c.goesOnWithoutIt) { fields.push(fieldOf("Goes on without it", c.goesOnWithoutIt)); }
+    p.appendChild(el("dl", { cls: "fields" }, fields));
+    var deps = c.dependencies || [];
+    if (deps.length) {
+      p.appendChild(section("Depends on", el("div", { cls: "row", style: "display:flex;gap:6px;flex-wrap:wrap" }, deps.map(function (d) {
+        var done = cards[d] && cards[d].column === "done";
+        return el("button", { type: "button", cls: "chip depbtn " + (done ? "ok" : "wait"), title: cards[d] ? cards[d].title : d, text: d + (done ? " done" : ""), onclick: function () { openCard(d); } });
+      }))));
+    }
+    if ((c.stages || []).length) { p.appendChild(section("Stages", boxes(c, "stages"))); }
+    if ((c.list || []).length) { p.appendChild(section("List", boxes(c, "list"))); }
+    if ((c.notes || []).length) {
+      var notes = el("div", { cls: "notes" });
+      c.notes.forEach(function (n) { var par = el("p"); par.appendChild(inline(n)); notes.appendChild(par); });
+      p.appendChild(section("Notes", notes));
+    }
+    if ((c.detail || []).length) {
+      var refs = el("ul", { cls: "refs" });
+      c.detail.forEach(function (d) { refs.appendChild(el("li", {}, [el("a", { href: urlOf(d.path), target: "_blank", rel: "noopener noreferrer", text: d.text })])); });
+      p.appendChild(section("Where the detail is", refs));
+    }
+    var log = el("ul", { cls: "log" });
+    (c.log || []).slice().reverse().forEach(function (r) { var tx = el("span"); tx.appendChild(inline(r.text)); log.appendChild(el("li", {}, [el("span", { cls: "d", text: date(r.date) }), tx])); });
+    p.appendChild(section("Log", log));
+    p.appendChild(el("div", { cls: "pfoot" }, ["This card is the block ", el("code", { text: "### " + c.id }), " of ", el("a", { href: meta.backlog, target: "_blank", rel: "noopener noreferrer", text: "BACKLOG.md" }), ", which is what rules: it is changed there."]));
+  }
+  function closeCard(noHash) {
+    open = null;
+    $("overlay").hidden = true;
+    $("panel").textContent = "";
+    if (!noHash && location.hash) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* no history */ } }
+    var c = document.querySelector('.card[data-id="' + (lastOpen || "") + '"]'); if (c) { c.focus(); }
+  }
+  function followHash() {
+    var m = /^#([A-Za-z0-9-]+)$/.exec(location.hash);
+    if (m && cards[m[1]]) { if (open !== m[1]) { openCard(m[1], true); } }
+    else if (open) { closeCard(true); }
+  }
+  $("overlay").addEventListener("click", function (e) { if (e.target === $("overlay")) { closeCard(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) { closeCard(); } });
+  window.addEventListener("hashchange", followHash);
+
+  // ---------- start
+  renderFilters(); render(); renderFoot(); followHash();
+})();
+</script>
+</body>
+</html>

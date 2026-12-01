@@ -95,6 +95,63 @@ Windows PowerShell 5.1 reads what a program prints with the encoding of its cons
 
 [PROVEN: tried in Project Boot, where this checker comes from, on Windows 11 with Windows PowerShell 5.1 and Python 3.14, on 2026-11-22, with a file whose name has an accent and the answer captured into a variable]
 
+## The tools of the pages
+
+Four programs generate the two pages of the project, the kanban and the architecture board ([record 0005](../docs/adr/0005-architecture-board-and-kanban.md)). They only read the repository, they use only what Python brings, and what they write is not versioned.
+
+| Program | What it does | It reads | It writes |
+|---|---|---|---|
+| `backlog_md.py` | Reads the backlog for the others: the note at the top, the tables of columns, types and owners, and every card | `BACKLOG.md`, and the name of the project in `README.md` | Nothing |
+| `kanban.py` | Generates the kanban | `BACKLOG.md` and `kanban/template.html` | `kanban/index.html` |
+| `architecture_board.py` | Checks the model of the system and generates the architecture board | `docs/architecture-board/system.json`, its `template.html` and `BACKLOG.md` | `docs/architecture-board/index.html` |
+| `build_site.py` | Builds the whole site: a home page, the two pages and the symbols of the project | The same sources, and `docs/brand/` | `tmp/site/`, or the folder it is given |
+
+```sh
+python tools/kanban.py
+python tools/architecture_board.py
+python tools/build_site.py
+```
+
+Each one ends with `Done:` and code 0, or names every problem, writes nothing and ends with code 1. Generating twice gives the same files: nothing in them depends on the date or on the machine.
+
+```mermaid
+flowchart LR
+    B[BACKLOG.md] --> R[backlog_md.py]
+    R --> K[kanban.py]
+    R --> A[architecture_board.py]
+    M[system.json] --> A
+    K --> S[build_site.py]
+    A --> S
+    S --> P[The site:<br/>home, kanban and board]
+```
+
+### What `architecture_board.py` checks
+
+It fails when one of these does not hold. Each line it prints names the object or the arrow.
+
+| Check | A line it prints |
+|---|---|
+| Every object and every arrow has its fields, a known kind and a known state, and an id of its own | `the object webhook has no 'why'` |
+| No two objects share a cell of the grid | `the objects person and webhook are in the same cell (0, 1)` |
+| What is designed cites a card of the backlog that exists and is not done | `the object webhook is designed and cites no card that builds it` |
+| What is implemented cites its code, or a document when it is outside the system | `the object webhook is implemented and cites no code` |
+| An implemented arrow joins two implemented objects | `the arrow cloud-api>webhook is implemented, but one of its ends is designed` |
+| Every path that is cited exists in the repository | `the object webhook cites docs/gone.md, which is not in the repository` |
+| Every stop of a scenario and every object of the history exists | `stop 2 of the scenario question is at nowhere, which does not exist` |
+| The date of the model is the date of the last entry of its history | `'updated' is 2026-12-01, and the last entry of the history is of 2026-12-02` |
+
+It does not check the texts, the scenarios, or whether the code does what an arrow says: those are read again by hand in every change. How the model is written is in [`docs/architecture-board/README.md`](../docs/architecture-board/README.md).
+
+### The tests
+
+```sh
+python tools/tests/test_boards.py
+```
+
+`tools/tests/test_boards.py` tries the four programs: it reads a sample backlog and the backlog of this repository, changes the model one thing at a time and expects the problem of each check, and generates the three pages. A check that is switched off is noticed. It ends with `OK`.
+
+[PROVEN: run on 2026-12-01 with Python 3.13 on Linux and Python 3.14 on Windows 11, 14 cases, all passing. Both pages were opened as local files in Chrome for Testing 153, with no error in the console]
+
 ## When it is run
 
 Whoever is working runs it, a person or an AI assistant, and GitHub runs it again after every push to `main`, with the workflow in `.github/workflows/check.yml`. That run writes nothing to the repository: a failed one shows beside the commit, and GitHub tells the owner. A repository that cannot run workflows takes that file out and says so here. The repository starts with no hook.
@@ -116,6 +173,7 @@ flowchart TD
 - **Before a card is closed, and before anything is handed over,** once the changelog and the backlog are up to date.
 - **After every change to `BACKLOG.md`.** Most of its rules are about the backlog, and a card moved by hand is the easiest thing to get wrong.
 - **Before a version,** from a new clone on a second machine.
+- **After a change of the model of the board, of the backlog or of a template,** `python tools/build_site.py` is run too, and `python tools/tests/test_boards.py` when a tool or a template changed. GitHub runs both again after every push to `main`, with the workflow in `.github/workflows/publish.yml`, and then publishes the site.
 
 When it fails, what each line names is fixed and it is run again. A push does not go out with it failing.
 

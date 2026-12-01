@@ -83,6 +83,15 @@ The concrete sign that would force a review.
 
 There is no other register of decisions. An accepted record is not edited: if the decision changes, a new record replaces it and the old one becomes "replaced by". A correction that leaves the decision as it was is made in place and noted in the changelog. A decision is proposed as a record with the status "proposed", and the owner accepts it or rejects it. The code does not come before that.
 
+### The architecture board and the kanban
+
+The system is drawn in the [architecture board](../docs/architecture-board/README.md), and what is pending is shown in the [kanban](../kanban/README.md) ([record 0005](../docs/adr/0005-architecture-board-and-kanban.md), the rule "The board is the system"). Both are pages generated from the repository.
+
+- **Every change of the system is made on the board in the same change.** A change of the code or of the design that touches an object or an arrow changes [`docs/architecture-board/system.json`](../docs/architecture-board/system.json) in the same commit, and adds an entry to its history. What is built passes from designed to implemented in the commit that builds it.
+- **A request cites the board.** An object is cited as `architecture: webhook`, and an arrow as `architecture: cloud-api>webhook`.
+- **The kanban is read only.** A card is changed in `BACKLOG.md`.
+- **After a change of the model or of the backlog, the pages are generated:** `python tools/build_site.py` checks the model and leaves the whole site under `tmp/site/`. With a problem it says which, and writes nothing.
+
 ### The size of a change
 
 | Size | What it is | What it carries |
@@ -124,7 +133,7 @@ It has to end with "All good". It is the checker: if something fails, it says wh
 
 When the project has a system, one Python program runs the checker, the tests and a start from nothing, and that program becomes the one command. It is never a shell script: with Windows line endings a shell script can end well without having checked anything. For the same reason every text file has LF on every machine, which `.gitattributes` sets.
 
-GitHub runs the same command again after every push to `main`, with the workflow in `.github/workflows/check.yml`. It is the same control on a clean machine, and not another one. It writes nothing to the repository: the result is the mark beside the commit, and when it fails GitHub tells the owner.
+GitHub runs the same command again after every push to `main`, with the workflow in `.github/workflows/check.yml`. A second workflow, `.github/workflows/publish.yml`, tries the tools of the pages, builds the site and publishes it. It is the same control on a clean machine, and not another one. It writes nothing to the repository: the result is the mark beside the commit, and when it fails GitHub tells the owner.
 
 ## When a session ends
 
@@ -135,7 +144,8 @@ What a change carries depends on its size. What applies from this list:
 3. If a significant decision was taken, its record.
 4. If the work taught something that contradicts a document, the document is corrected (the rule "Documentation first").
 5. The note at the top of the backlog up to date: it is the one place where the state of the project is written.
-6. If the session stops before its card is done, a line in the log of the card: what is done, what is left and what is not committed.
+6. If the change touched the architecture, the board: `system.json`, with its entry in the history.
+7. If the session stops before its card is done, a line in the log of the card: what is done, what is left and what is not committed.
 
 ### Commits
 
@@ -148,6 +158,7 @@ What a change carries depends on its size. What applies from this list:
 ### Before something is called done
 
 - The one command passed on the very thing that is handed over.
+- If the model of the board or the backlog changed, `python tools/build_site.py` ended well.
 - Before a delivery or a version, it is run from a new clone on a second machine. What fails there and not on the first one is a defect or a requirement that was not written. The second machine is another operating system, with nothing carried over from the first: a runner of GitHub Actions, a session in the cloud, WSL or a container count, and another folder on the same system does not.
 - A version is marked with an annotated tag. Its message says on which commit the check was run, where, with which versions and with what result, and what could not be run.
 - The review of every week is made by the reviewer, with no list to follow, and before a version or a delivery it is run again. It leaves a report of at most seven findings, and the owner decides each one ([reviews/README.md](../reviews/README.md)). Each finding is checked against the code before anything is done about it.
@@ -164,4 +175,5 @@ What a change carries depends on its size. What applies from this list:
 
 - The repository: https://github.com/andresdiegolanda/whatsapp-chatbot. The main branch is `main`.
 - Git and Python 3 are needed to work on the documents, and nothing else: the checker uses only what Python brings. On some systems the command is `python3`. What the system of the project needs is added here when it exists, with how to prove that it works.
+- The published pages: <https://andresdiegolanda.github.io/whatsapp-chatbot/>, with the architecture board and the kanban. GitHub builds them after every push to `main`, with the workflow in `.github/workflows/publish.yml`.
 - The project was started on 2026-11-28 with Project Boot 1.2.0, the method these rules come from.
