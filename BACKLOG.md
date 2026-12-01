@@ -97,8 +97,8 @@ Stages:
 List:
 - [ ] The source of the demo knowledge base, and whether its terms allow that use
 - [ ] The shared storage the documents of a client come from
-- [ ] What is kept about a person, for how long, and how a person asks to be forgotten
-- [ ] How an answer is judged right, and how a conversation on WhatsApp is simulated in a test
+- [ ] What is kept about a person, for how long, and how a person asks to be forgotten, under the law of Spain and under the law of Uruguay
+- [ ] How an answer is judged right, in the Spanish of both countries, with vos and with tú, and how a conversation on WhatsApp is simulated in a test
 - [ ] How the fixtures and the documents are each searched
 - [x] The domain name that points to the server of the demo and is the address of the webhook: `chatbot.adlanda.com`, in point 3 of record 0003
 
@@ -117,6 +117,7 @@ Log:
 - 2026-12-01: Record 0003 accepted by the owner, with the plan of 4 GB and the address `chatbot.adlanda.com`. Back to In progress. Next: the provider of the model.
 - 2026-12-01: Record 0006 proposed: the models are reached through Amazon Bedrock with European routing, and the voice notes through Amazon Transcribe, in the AWS account of the project. The model that answers is a setting, and the 50 questions of the check decide it. It waits for the owner. Next: the open decisions of the list.
 - 2026-12-01: The owner leaves voice notes for a later version: `onboarding/project.md` says so. Record 0006, still proposed, no longer decides how they are transcribed, and keeps what it found for the record that does.
+- 2026-12-01: With prospects in Uruguay and in Spain, record 0006 says why one place in the European Union serves the clients of both countries. Two items of the list now name both: what is kept about a person, and how an answer is judged right.
 
 ## Ready
 

@@ -12,6 +12,7 @@ What weighs on the choice:
 - **The data of the persons.** A question and an image are personal data. [Record 0003](0003-aws-ireland-one-server-for-the-demo.md) keeps them in the European Union. The provider of the models has to do the same, and must not train its models on them.
 - **One more provider.** Record 0003 turned down a database outside the AWS account because it added a provider that holds the personal data. The same weighs here.
 - **Spanish.** The first version answers in Spanish, with vos in Uruguay and tú in Spain.
+- **Two countries.** The first prospects are in Uruguay and in Spain. The place where the models run has to be allowed for the data of a client of either country.
 - **The cost of a demo.** No client pays yet.
 - **Spring AI 2.0.** What it does not reach, the system has to write itself.
 
@@ -34,6 +35,8 @@ Where the data goes:
 - Bedrock serves a call in one of three ways. In-Region: the request never leaves the region. Geographic: it goes to a region inside one geography, such as the European Union, and the data stays there. Global: it goes to any region in the world, for when there is no rule on where the data may be [PROVEN: https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html, read 2026-12-01].
 - Bedrock does not store or log the prompts and the answers, does not use them to train the models of AWS, and does not give them to third parties. The companies that make the models have no access to the accounts where their models run [PROVEN: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html, read 2026-12-01].
 - A few models are an exception: for the models of OpenAI and for Claude Fable 5, 5.1 and 5.2, Bedrock keeps traffic for up to 30 days to detect abuse [PROVEN: https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html, read 2026-12-01]. With the account set to zero data retention, Bedrock blocks a call to a model that requires retention [PROVEN: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html, read 2026-12-01]. None of the models of this record is on that list.
+- One place in the European Union serves the clients of both countries. For a client in Spain, the data never leaves the European Union. For a client in Uruguay, sending it to Ireland is an international transfer: the law of Uruguay forbids transfers to countries without adequate protection, and its regulator counts the members of the European Union among the adequate ones [PROVEN: https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-23021, read 2026-12-01]. In the other direction, the European Commission holds that Uruguay protects personal data adequately, and confirmed it in January 2024 [PROVEN: https://www.gub.uy/unidad-reguladora-control-datos-personales/comunicacion/noticias/comision-europea-ratifica-nivel-adecuado-uruguay-para-proteccion-datos-0, read 2026-12-01].
+- Global routing could serve a request in a country that is on neither list. For a client in Uruguay that is one more reason for point 2 [INFERRED: from the two pages above and from what global routing is].
 - The calls, the database and the secrets stay in one AWS account, with one bill, and the owner knows AWS.
 
 The model that answers:
@@ -76,11 +79,13 @@ Voice notes, for later. Nothing is decided on them here. This is what was found,
 - Amazon Titan Text Embeddings V2 is optimized for English, with support for other languages [PROVEN: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html, read 2026-12-01]. If the search in Spanish falls short, Cohere Embed Multilingual, also served in Ireland [PROVEN: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-embed-multilingual.html, read 2026-12-01], takes its place, and every passage is embedded again.
 - A new model can come out with global routing only. The system does without it until it has European routing.
 - The system depends more on AWS. The portable API of Spring AI keeps the model that answers and the embeddings easy to move.
+- What is said here of the law of Uruguay is the reading of the project, from the pages of its regulator. A client in Uruguay confirms it for its own case.
 
 ## What would reverse it
 
 - No model with European routing passes the checks of `onboarding/project.md`.
 - A client requires a European provider, or a provider of its own.
+- A client requires its data inside its own country. For Uruguay that is not possible on AWS: its regions in Latin America are in Brazil, in Mexico and, opening now, in Chile [PROVEN: https://www.aboutamazon.com/news/aws/aws-south-america-chile-region-launch, read 2026-12-01].
 - AWS changes what Bedrock does with the data.
 - The first bill is far above the estimate.
 - Spring AI stops reaching Bedrock.
