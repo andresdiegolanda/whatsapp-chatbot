@@ -9,7 +9,7 @@ In its first version the system calls models for three things ([`onboarding/proj
 
 What weighs on the choice:
 
-- **The data of the persons.** A question and an image are personal data. [Record 0003](0003-aws-ireland-one-server-for-the-demo.md) keeps them in the European Union. The provider of the models has to do the same, and must not train its models on them.
+- **The data of the persons.** A question and an image are personal data. [Record 0003](0003-aws-ireland-one-server-for-the-demo.md) keeps them in the European Union. The provider of the models has to do the same, and must not train its models on them. The rule comes from Europe, and not from the country of each client: the project is run from Ireland, so the data protection law of the European Union binds what it does with the data of every person, also of those who write to a client in Uruguay [INFERRED: from Article 3(1) of the regulation, which covers a processor established in the Union wherever the processing takes place, as read in https://edpb.europa.eu/sites/edpb/files/files/file1/edpb_guidelines_3_2018_territorial_scope_en.pdf on 2026-12-01. That the project counts as established in Ireland is the reading of the project].
 - **One more provider.** Record 0003 turned down a database outside the AWS account because it added a provider that holds the personal data. The same weighs here.
 - **Spanish.** The first version answers in Spanish, with vos in Uruguay and tú in Spain.
 - **Two countries.** The first prospects are in Uruguay and in Spain. The place where the models run has to be allowed for the data of a client of either country.
@@ -79,7 +79,6 @@ Voice notes, for later. Nothing is decided on them here. This is what was found,
 - Amazon Titan Text Embeddings V2 is optimized for English, with support for other languages [PROVEN: https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html, read 2026-12-01]. If the search in Spanish falls short, Cohere Embed Multilingual, also served in Ireland [PROVEN: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-embed-multilingual.html, read 2026-12-01], takes its place, and every passage is embedded again.
 - A new model can come out with global routing only. The system does without it until it has European routing.
 - The system depends more on AWS. The portable API of Spring AI keeps the model that answers and the embeddings easy to move.
-- What is said here of the law of Uruguay is the reading of the project, from the pages of its regulator. A client in Uruguay confirms it for its own case.
 
 ## What would reverse it
 
