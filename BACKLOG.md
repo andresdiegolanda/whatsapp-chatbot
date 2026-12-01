@@ -116,6 +116,7 @@ Log:
 - 2026-12-01: Record 0003 proposes `chatbot.adlanda.com` as the address of the webhook in the demo period, in its point 3: a subdomain of a domain that the owner already has. The record is still proposed.
 - 2026-12-01: Record 0003 accepted by the owner, with the plan of 4 GB and the address `chatbot.adlanda.com`. Back to In progress. Next: the provider of the model.
 - 2026-12-01: Record 0006 proposed: the models are reached through Amazon Bedrock with European routing, and the voice notes through Amazon Transcribe, in the AWS account of the project. The model that answers is a setting, and the 50 questions of the check decide it. It waits for the owner. Next: the open decisions of the list.
+- 2026-12-01: The owner leaves voice notes for a later version: `onboarding/project.md` says so. Record 0006, still proposed, no longer decides how they are transcribed, and keeps what it found for the record that does.
 
 ## Ready
 
@@ -152,7 +153,6 @@ List:
 - [ ] The address record of `chatbot.adlanda.com`, which the owner adds to the DNS of the domain when the server of the demo exists ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
 - [ ] The line of the demo of [record 0001](docs/adr/0001-whatsapp-through-cloud-api.md), which the owner gets before the slice that opens the demo to prospects. Until then the test number of Meta is enough
 - [ ] The 50 questions run on the three candidate models of [record 0006](docs/adr/0006-models-through-amazon-bedrock.md), in the slice that answers: the cheapest that passes stays
-- [ ] The opt-out of the AWS account from the use of its content to improve the AI services of AWS, which the owner sets before a voice note of a person is transcribed, and the format of the first voice note ([record 0006](docs/adr/0006-models-through-amazon-bedrock.md))
 - [ ] The check that compares the architecture board with the code, in the first slice that has code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
 
 Log:

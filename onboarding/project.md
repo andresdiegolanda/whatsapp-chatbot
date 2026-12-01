@@ -36,7 +36,8 @@ What the first version holds depends on the first client. The first prospects ar
 The first version:
 
 - answers the questions of a person on WhatsApp from the documents of its knowledge base;
-- takes questions as text, as voice notes and as images;
+- takes questions as text and as images;
+- answers a voice note by saying that, for now, it takes text and images;
 - answers in Spanish, in the form of the country of the client: vos in Uruguay, tú in Spain;
 - says which document or which data each answer comes from;
 - says so when the answer is not in the knowledge base, and does not make one up;
@@ -53,6 +54,7 @@ T02 decides which sources the demo data and document come from and whether their
 - A page where a client manages its documents. They come from a shared storage, as the previous section says.
 - Payments.
 - Handing a conversation over to a human.
+- Voice notes, for now. A later version takes them. What was found on how to transcribe them is in [record 0006](../docs/adr/0006-models-through-amazon-bedrock.md).
 
 ## How we know it works
 
