@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 waits for the owner: records 0001 and 0002 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md` and `docs/adr/0002-java-spring-boot-spring-ai.md`), and record 0003, `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`, where the system runs and its database, waits to be accepted or rejected. It was written again on 2026-12-01: one server on AWS in Ireland for the demo period, and the managed services of AWS with the first paying client. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is in progress: records 0001, 0002 and 0003 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md`, `docs/adr/0002-java-spring-boot-spring-ai.md` and `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`). Record 0003 puts the demo on one server on AWS in Ireland, and the managed services of AWS come with the first paying client. The next record is the provider of the model. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -81,26 +81,9 @@ A card links to every document it refers to: in its `Detail` field, or where its
 
 ## In progress
 
-## Ready
-
-### T05 · Read the clause on AI Providers in the WhatsApp terms
-- Type: Check
-- Owner: Andrés Landa
-- Detail: [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md)
-
-The official page of the WhatsApp Business Solution Terms does not let a program read it. The owner reads the clause on "AI Providers" at https://www.whatsapp.com/legal/business-solution-terms, notes its date, and says whether a service that a company runs for its own customers, with answers drawn from its own documents, stays outside it. Record 0001 rests on that.
-
-Log:
-- 2026-11-28: Created with record 0001.
-
-## Waiting
-
 ### T02 · Write the first decisions
 - Type: Decision
 - Owner: development
-- Waiting for: the owner, who accepts or rejects [record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md)
-- Since: 2026-11-28
-- Last contact: 2026-12-01
 - Detail: [docs/adr/README.md](docs/adr/README.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-one-server-for-the-demo.md](docs/adr/0003-aws-ireland-one-server-for-the-demo.md)
 
 Each one a record with the status "proposed", shown to the owner one at a time: the stack, the pieces the project takes, how it is verified, and what stays out of the repository. Nothing about a product or a version is written from memory.
@@ -117,7 +100,7 @@ List:
 - [ ] What is kept about a person, for how long, and how a person asks to be forgotten
 - [ ] How an answer is judged right, and how a conversation on WhatsApp is simulated in a test
 - [ ] How the fixtures and the documents are each searched
-- [ ] The domain name that points to the server of the demo and is the address of the webhook: point 3 of record 0003 proposes `chatbot.adlanda.com`
+- [x] The domain name that points to the server of the demo and is the address of the webhook: `chatbot.adlanda.com`, in point 3 of record 0003
 
 Log:
 - 2026-11-28: Created with the repository.
@@ -131,6 +114,21 @@ Log:
 - 2026-12-01: Record 0003 written again, and still proposed. In the demo period the system runs on one server on AWS in Ireland, and it moves to ECS Express Mode and RDS with the first paying client. Its first proposal came to about 55 to 60 dollars a month with no client, once the charge for public addresses was added. Its file is now `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`. It waits for the owner.
 - 2026-12-01: The owner sets the plan of 4 GB for the server of the demo, at 24 dollars a month. Point 4 of record 0003 says so. The record is still proposed.
 - 2026-12-01: Record 0003 proposes `chatbot.adlanda.com` as the address of the webhook in the demo period, in its point 3: a subdomain of a domain that the owner already has. The record is still proposed.
+- 2026-12-01: Record 0003 accepted by the owner, with the plan of 4 GB and the address `chatbot.adlanda.com`. Back to In progress. Next: the provider of the model.
+
+## Ready
+
+### T05 · Read the clause on AI Providers in the WhatsApp terms
+- Type: Check
+- Owner: Andrés Landa
+- Detail: [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md)
+
+The official page of the WhatsApp Business Solution Terms does not let a program read it. The owner reads the clause on "AI Providers" at https://www.whatsapp.com/legal/business-solution-terms, notes its date, and says whether a service that a company runs for its own customers, with answers drawn from its own documents, stays outside it. Record 0001 rests on that.
+
+Log:
+- 2026-11-28: Created with record 0001.
+
+## Waiting
 
 ## Blocked
 
@@ -151,6 +149,7 @@ List:
 - [ ] The real monthly cost, read on the first bill of AWS and set against [record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md)
 - [ ] The server of the demo on its first deployment: the memory that the service and PostgreSQL take, set against the plan of 4 GB and against the one of 2 GB, and the kind of its processor, for which the container image is built ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
 - [ ] The address record of `chatbot.adlanda.com`, which the owner adds to the DNS of the domain when the server of the demo exists ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
+- [ ] The line of the demo of [record 0001](docs/adr/0001-whatsapp-through-cloud-api.md), which the owner gets before the slice that opens the demo to prospects. Until then the test number of Meta is enough
 - [ ] The check that compares the architecture board with the code, in the first slice that has code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
 
 Log:

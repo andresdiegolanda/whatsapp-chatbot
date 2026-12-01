@@ -1,6 +1,6 @@
 # 0003. Run the demo on one server on AWS in Ireland, and move to the managed setup with the first client
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-01
 
 ## Context

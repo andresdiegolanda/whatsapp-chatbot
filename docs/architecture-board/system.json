@@ -6,7 +6,7 @@
   {"id": "conversation", "title": "A conversation", "sub": "from left to right: the question comes in, and the answer goes back", "rows": [0, 2], "columns": true},
   {"id": "kept", "title": "What is kept", "sub": "tables of one PostgreSQL database, like the two queues above", "rows": [4, 4]},
   {"id": "knowledge", "title": "The knowledge base of a client", "sub": "how its documents come in", "rows": [6, 6]},
-  {"id": "runs", "title": "Where it runs", "sub": "one server on AWS in Ireland for the demo period, as record 0003 proposes", "rows": [8, 8]}
+  {"id": "runs", "title": "Where it runs", "sub": "one server on AWS in Ireland for the demo period, as record 0003 decides", "rows": [8, 8]}
  ],
  "columns": [
   {"col": 0, "title": "People"},
@@ -124,17 +124,17 @@
   {"id": "aws/server", "type": "infra", "state": "designed", "col": 2, "row": 8, "common": true,
    "title": "Server of the demo", "sub": "one Lightsail server, in Ireland",
    "what": "One server of Amazon Lightsail, with Linux, in Ireland, on the plan of 4 GB of memory. In the demo period it runs everything as containers: the service, PostgreSQL and the web server.",
-   "why": "A demo with no client does not pay for the managed services of AWS, which cost about 55 to 60 dollars a month with no traffic. With the first paying client the same container moves to ECS Express Mode, and the database to RDS. Record 0003 proposes it, and waits for the owner.",
+   "why": "A demo with no client does not pay for the managed services of AWS, which cost about 55 to 60 dollars a month with no traffic. With the first paying client the same container moves to ECS Express Mode, and the database to RDS. Record 0003 decides it.",
    "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02", "T03"]},
   {"id": "aws/https", "type": "infra", "state": "designed", "col": 3, "row": 8, "common": true,
    "title": "Web server", "sub": "Caddy, for HTTPS",
    "what": "Caddy, a web server, in a container on the server of the demo. It receives the calls of Meta over HTTPS, under the name chatbot.adlanda.com, which points to the server, and passes them to the webhook. It gets the certificate of that name and renews it.",
-   "why": "Meta only calls a webhook whose server has a valid certificate, and a certificate needs a domain name. The name is a subdomain of a domain that the owner already has. Record 0003 proposes it, and waits for the owner.",
+   "why": "Meta only calls a webhook whose server has a valid certificate, and a certificate needs a domain name. The name is a subdomain of a domain that the owner already has. Record 0003 decides it.",
    "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02"]},
   {"id": "aws/postgres", "type": "infra", "state": "designed", "col": 4, "row": 8, "common": true,
    "title": "PostgreSQL", "sub": "with pgvector, on the server",
    "what": "PostgreSQL with pgvector, in a container on the server of the demo, with its data on the disk of the server. Every table of this board lives in it.",
-   "why": "One database holds the conversations, the queues, the fixtures and the documents, and the personal data stays in the European Union. In the demo period it has no backups: the fixtures and the documents are imported again, and the memory of the persons can be lost. Record 0003 proposes it, and waits for the owner.",
+   "why": "One database holds the conversations, the queues, the fixtures and the documents, and the personal data stays in the European Union. In the demo period it has no backups: the fixtures and the documents are imported again, and the memory of the persons can be lost. Record 0003 decides it.",
    "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02"]},
   {"id": "aws/secrets", "type": "infra", "state": "designed", "col": 5, "row": 8, "common": true,
    "title": "Secrets", "sub": "a file on the server",
@@ -293,6 +293,9 @@
    "objects": ["aws/server"]},
   {"date": "2026-12-01",
    "text": "The address of the webhook in the demo period is chatbot.adlanda.com, as point 3 of record 0003 now says.",
-   "objects": ["aws/https"]}
+   "objects": ["aws/https"]},
+  {"date": "2026-12-01",
+   "text": "Record 0003 is accepted: where the system runs in the demo period is decided, and no longer a proposal. Nothing of it is built yet.",
+   "objects": ["aws/server", "aws/https", "aws/postgres"]}
  ]
 }
