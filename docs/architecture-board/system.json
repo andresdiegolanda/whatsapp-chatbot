@@ -98,9 +98,9 @@
    "docs": ["docs/proof-of-concept.md", "onboarding/project.md"], "cards": ["T03"]},
   {"id": "db/fixtures", "type": "table", "state": "designed", "col": 5, "row": 4,
    "title": "Fixtures and results", "sub": "the data of the demo",
-   "what": "The matches of the championships of Uruguay and Spain, with their results, their source and the date of their last update.",
-   "why": "It is the demo knowledge base that anyone can check. A question on the calendar is a query on this table, filtered and sorted.",
-   "docs": ["onboarding/project.md", "docs/proof-of-concept.md"], "cards": ["T02", "T03"]},
+   "what": "The matches of the championships of Uruguay and Spain, with their results, the pages where they were checked and the date of their last update. They come from one file for each championship, which the project keeps by hand from public facts.",
+   "why": "It is the demo knowledge base that anyone can check. A question on the calendar is a query on this table, filtered and sorted. Record 0007 proposes where the files come from, and waits for the owner.",
+   "docs": ["onboarding/project.md", "docs/proof-of-concept.md", "docs/adr/0007-demo-knowledge-base-written-by-the-project.md"], "cards": ["T02", "T03"]},
   {"id": "db/documents", "type": "table", "state": "designed", "col": 6, "row": 4,
    "title": "Documents", "sub": "passages and their embeddings",
    "what": "The current documents of each client, cut into passages, each with its embedding and the version of its original, in PostgreSQL with pgvector.",
@@ -305,6 +305,9 @@
    "objects": ["media", "model", "person"]},
   {"date": "2026-12-01",
    "text": "Record 0006 is accepted: the models are reached through Amazon Bedrock, inside the European Union. Nothing of it is built yet.",
-   "objects": ["model"]}
+   "objects": ["model"]},
+  {"date": "2026-12-01",
+   "text": "Record 0007 proposes where the demo knowledge base comes from: the project writes it itself, with one file of fixtures for each championship, kept by hand from public facts, and a document of its own. It waits for the owner.",
+   "objects": ["db/fixtures"]}
  ]
 }

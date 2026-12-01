@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is in progress: records 0001, 0002 and 0003 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md`, `docs/adr/0002-java-spring-boot-spring-ai.md` and `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`). Record 0003 puts the demo on one server on AWS in Ireland, and the managed services of AWS come with the first paying client. Record 0006, `docs/adr/0006-models-through-amazon-bedrock.md`, is accepted too: the models are reached through Amazon Bedrock, inside the European Union. The open decisions of the list of T02 come next. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is in progress: records 0001, 0002 and 0003 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md`, `docs/adr/0002-java-spring-boot-spring-ai.md` and `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`). Record 0003 puts the demo on one server on AWS in Ireland, and the managed services of AWS come with the first paying client. Record 0006, `docs/adr/0006-models-through-amazon-bedrock.md`, is accepted too: the models are reached through Amazon Bedrock, inside the European Union. Record 0007, `docs/adr/0007-demo-knowledge-base-written-by-the-project.md`, where the demo knowledge base comes from, waits to be accepted or rejected. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -84,7 +84,7 @@ A card links to every document it refers to: in its `Detail` field, or where its
 ### T02 · Write the first decisions
 - Type: Decision
 - Owner: development
-- Detail: [docs/adr/README.md](docs/adr/README.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-one-server-for-the-demo.md](docs/adr/0003-aws-ireland-one-server-for-the-demo.md), [docs/adr/0006-models-through-amazon-bedrock.md](docs/adr/0006-models-through-amazon-bedrock.md)
+- Detail: [docs/adr/README.md](docs/adr/README.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-one-server-for-the-demo.md](docs/adr/0003-aws-ireland-one-server-for-the-demo.md), [docs/adr/0006-models-through-amazon-bedrock.md](docs/adr/0006-models-through-amazon-bedrock.md), [docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md)
 
 Each one a record with the status "proposed", shown to the owner one at a time: the stack, the pieces the project takes, how it is verified, and what stays out of the repository. Nothing about a product or a version is written from memory.
 
@@ -120,6 +120,7 @@ Log:
 - 2026-12-01: With prospects in Uruguay and in Spain, record 0006 says why one place in the European Union serves the clients of both countries. Two items of the list now name both: what is kept about a person, and how an answer is judged right.
 - 2026-12-01: The owner sets the weight of the two countries: the rule that binds is the European one, because the project is run from Ireland, and no client in Uruguay is expected to ask for more. Record 0006 says so in its context, and the item on what is kept about a person names European law.
 - 2026-12-01: Record 0006 accepted by the owner. Next: the source of the demo knowledge base.
+- 2026-12-01: Record 0007 proposed: the project writes the demo knowledge base itself, from public facts. One file of fixtures for each championship, kept by hand, and a document of its own on how the two championships are played. It waits for the owner.
 
 ## Ready
 
@@ -156,6 +157,7 @@ List:
 - [ ] The address record of `chatbot.adlanda.com`, which the owner adds to the DNS of the domain when the server of the demo exists ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
 - [ ] The line of the demo of [record 0001](docs/adr/0001-whatsapp-through-cloud-api.md), which the owner gets before the slice that opens the demo to prospects. Until then the test number of Meta is enough
 - [ ] The 50 questions run on the three candidate models of [record 0006](docs/adr/0006-models-through-amazon-bedrock.md), in the slice that answers: the cheapest that passes stays
+- [ ] The demo knowledge base of [record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md): the two files of fixtures and the document, written under `demo/`, and who keeps the files current each week
 - [ ] The check that compares the architecture board with the code, in the first slice that has code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
 
 Log:
