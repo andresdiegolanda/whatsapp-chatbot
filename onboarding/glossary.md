@@ -29,6 +29,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Owner | Who decides in the project, and whose the keys and the accesses are |
 | Person | Someone who writes to a client on WhatsApp. Not the client, which is the company |
 | Phone Number ID | The identifier that Meta gives to each business number. The system finds the client by the one that received the message |
+| Procedure | What a person does with the State to get a document or a right, such as renewing an identity document. In Spanish, trámite. The demo knowledge base is about them ([record 0007](../docs/adr/0007-demo-knowledge-base-written-by-the-project.md)) |
 | Scenario | A path through the system told stop by stop, in the architecture board |
 | Session | One stretch of work by a person or an AI assistant, with no memory of the ones before |
 | Slice | A part of a version that works from end to end and can be shown |

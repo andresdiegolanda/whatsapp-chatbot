@@ -31,7 +31,7 @@ flowchart LR
 
 ## What goes into the first version
 
-What the first version holds depends on the first client. The first prospects are in Uruguay and Spain. Until one of them is a client, the first version is built and shown with one instance and a demo knowledge base on a subject that anyone can check: the fixtures and results of the football championships of Uruguay and Spain, as data, and one document on the same subject, such as the rules of a competition, so that the demo also shows answers drawn from a document. Where that comes from is in [`docs/proof-of-concept.md`](../docs/proof-of-concept.md).
+What the first version holds depends on the first client. The first prospects are in Uruguay and Spain. Until one of them is a client, the first version is built and shown with one instance and a demo knowledge base on a subject that anyone can check: the procedures that a person carries out with the State in Uruguay and in Spain, such as renewing an identity document or a passport, as documents, and the public holidays of both countries, as data, so that the demo shows answers drawn from a document and answers drawn from a table. What it holds and where it comes from is in [record 0007](../docs/adr/0007-demo-knowledge-base-written-by-the-project.md). The proof of concept had proposed football ([`docs/proof-of-concept.md`](../docs/proof-of-concept.md)).
 
 The first version:
 
@@ -46,7 +46,7 @@ The first version:
 - keeps the memory of each person apart from that of every other person;
 - takes the documents of a client from a shared storage, such as Google Drive, S3 or similar, and not from a page of its own.
 
-T02 decides which sources the demo data and document come from and whether their terms allow that use, how the fixtures and the documents are each searched, which storage the documents of a client come from, and what is kept about a person and for how long.
+T02 decides which sources the demo data and document come from and whether their terms allow that use, how the table and the documents are each searched, which storage the documents of a client come from, and what is kept about a person and for how long.
 
 ## What stays out
 
