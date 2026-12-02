@@ -109,7 +109,7 @@
   {"id": "storage", "type": "external", "state": "designed", "col": 4, "row": 6,
    "title": "Storage of the client", "sub": "a Google Drive folder",
    "what": "A folder of Google Drive where a client leaves the documents of its knowledge base. The client shares it with a service account of the project, which only reads it.",
-   "why": "The first version has no page where a client manages its documents: they come from here. Record 0008 proposes Google Drive as the first storage, and waits for the owner.",
+   "why": "The first version has no page where a client manages its documents: they come from here. Record 0008 decides Google Drive as the first storage.",
    "docs": ["onboarding/project.md", "docs/adr/0008-documents-from-a-google-drive-folder.md"], "cards": ["T02", "T03"]},
   {"id": "importer", "type": "service", "state": "designed", "col": 5, "row": 6,
    "title": "Importer", "sub": "new, changed and removed files",
@@ -317,6 +317,9 @@
    "objects": ["db/holidays", "db/documents"]},
   {"date": "2026-12-02",
    "text": "Record 0008 proposes the first storage of a client: a folder of Google Drive that the client shares with a service account of the project, which only reads it and asks about every minute what changed. It waits for the owner.",
+   "objects": ["storage", "importer"]},
+  {"date": "2026-12-02",
+   "text": "Record 0008 is accepted: the documents of a client come from a folder of Google Drive that the client shares with a service account of the project. Nothing of it is built yet.",
    "objects": ["storage", "importer"]}
  ]
 }

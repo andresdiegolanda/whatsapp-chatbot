@@ -44,9 +44,9 @@ The first version:
 - gives a person a way to reach the client, such as a phone number, an email or a web page, when the person asks for one ([record 0001](../docs/adr/0001-whatsapp-through-cloud-api.md));
 - remembers each person, both the history of their conversations and the facts they shared, and uses them when they write again;
 - keeps the memory of each person apart from that of every other person;
-- takes the documents of a client from a shared storage, such as Google Drive, S3 or similar, and not from a page of its own.
+- takes the documents of a client from a shared storage, and not from a page of its own. The first storage is a folder of Google Drive that the client shares ([record 0008](../docs/adr/0008-documents-from-a-google-drive-folder.md)).
 
-T02 decides how the table and the documents are each searched, which storage the documents of a client come from, and what is kept about a person and for how long.
+T02 decides how the table and the documents are each searched, and what is kept about a person and for how long.
 
 ## What stays out
 

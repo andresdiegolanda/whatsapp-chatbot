@@ -1,6 +1,6 @@
 # 0008. Take the documents of a client from a Google Drive folder that the client shares
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-02
 
 ## Context
