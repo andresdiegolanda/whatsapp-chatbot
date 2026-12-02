@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03, the plan of the first version, is ready to start. T05 asks the owner to read one clause of the WhatsApp terms. T09 changed the publication on GitHub Pages, after it failed three times at its last step: the pages are built and published in two jobs, and the publication is tried once more. The card waits for twenty publications in a row with no failure. No code of the system is written before T03 is done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03 is in progress: the draft of the plan of the first version, `docs/plan-first-version.md`, cuts it into eight slices and waits for the owner to read it. T05 asks the owner to read one clause of the WhatsApp terms. T09 changed the publication on GitHub Pages, after it failed three times at its last step: the pages are built and published in two jobs, and the publication is tried once more. The card waits for twenty publications in a row with no failure. No code of the system is written before T03 is done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -81,29 +81,18 @@ A card links to every document it refers to: in its `Detail` field, or where its
 
 ## In progress
 
-## Ready
-
-### T05 · Read the clause on AI Providers in the WhatsApp terms
-- Type: Check
-- Owner: Andrés Landa
-- Detail: [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md)
-
-The official page of the WhatsApp Business Solution Terms does not let a program read it. The owner reads the clause on "AI Providers" at https://www.whatsapp.com/legal/business-solution-terms, notes its date, and says whether a service that a company runs for its own customers, with answers drawn from its own documents, stays outside it. Record 0001 rests on that.
-
-Log:
-- 2026-11-28: Created with record 0001.
-
 ### T03 · Write the plan of the first version
 - Type: Document
 - Owner: development
 - Depends on: T01, T02
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md)
 
 The first version cut into slices that work from end to end, with what is shown at the end of each one and how it is checked. Each slice becomes a card.
 
 Stages:
-- [ ] Draft
+- [x] Draft
 - [ ] Grades and sources
-- [ ] Diagrams
+- [x] Diagrams
 - [ ] Reread and checked
 
 List:
@@ -123,12 +112,25 @@ List:
 - [ ] The script that is run by hand on a phone, against the test number of Meta, before a slice is shown ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
 - [ ] The starting numbers of the search, set with the cases: the size of a passage, how many passages go to the model, the floor of likeness and the limit of rows ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
 - [ ] Cases for the search: a date and an amount written the Spanish way in a spreadsheet, a question that only makes sense with the one before it, and an exact name or code ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
-- [ ] The version of Spring AI that the first slice uses: a page of its documentation names 2.1.0 as the current stable release, and [record 0002](docs/adr/0002-java-spring-boot-spring-ai.md) names 2.0 ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
+- [x] The version of Spring AI that the first slice uses: a page of its documentation names 2.1.0 as the current stable release, and [record 0002](docs/adr/0002-java-spring-boot-spring-ai.md) names 2.0 ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)): slice 1 starts on the latest 2.0, whose line is still kept, as [docs/plan-first-version.md](docs/plan-first-version.md) says
 - [ ] The check that compares the architecture board with the code, in the first slice that has code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
 
 Log:
 - 2026-11-28: Created with the repository.
 - 2026-12-02: T02 is done, so the card goes from Blocked to Ready.
+- 2026-12-02: Started. The draft of the plan is written: eight slices, what each one shows and how it is checked, what the owner opens before each, and the work that is not a slice. The cut and the order wait for the owner.
+
+## Ready
+
+### T05 · Read the clause on AI Providers in the WhatsApp terms
+- Type: Check
+- Owner: Andrés Landa
+- Detail: [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md)
+
+The official page of the WhatsApp Business Solution Terms does not let a program read it. The owner reads the clause on "AI Providers" at https://www.whatsapp.com/legal/business-solution-terms, notes its date, and says whether a service that a company runs for its own customers, with answers drawn from its own documents, stays outside it. Record 0001 rests on that.
+
+Log:
+- 2026-11-28: Created with record 0001.
 
 ## Waiting
 
