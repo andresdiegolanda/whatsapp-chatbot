@@ -46,7 +46,7 @@ The first version:
 - keeps the memory of each person apart from that of every other person;
 - takes the documents of a client from a shared storage, such as Google Drive, S3 or similar, and not from a page of its own.
 
-T02 decides which sources the demo data and document come from and whether their terms allow that use, how the table and the documents are each searched, which storage the documents of a client come from, and what is kept about a person and for how long.
+T02 decides how the table and the documents are each searched, which storage the documents of a client come from, and what is kept about a person and for how long.
 
 ## What stays out
 

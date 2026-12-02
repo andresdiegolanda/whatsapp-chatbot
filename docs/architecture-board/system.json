@@ -1,7 +1,7 @@
 {
  "title": "WhatsApp Chatbot · architecture board",
  "sub": "the system object by object: what is implemented and what is designed",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "bands": [
   {"id": "conversation", "title": "A conversation", "sub": "from left to right: the question comes in, and the answer goes back", "rows": [0, 2], "columns": true},
   {"id": "kept", "title": "What is kept", "sub": "tables of one PostgreSQL database, like the two queues above", "rows": [4, 4]},
@@ -99,11 +99,11 @@
   {"id": "db/holidays", "type": "table", "state": "designed", "col": 5, "row": 4,
    "title": "Public holidays", "sub": "the data of the demo",
    "what": "The public holidays of Uruguay and Spain, one row for each holiday in each territory, with the publication where it was checked and the date of the last update. They come from one file for each country, which the project writes from official publications.",
-   "why": "It is the part of the demo knowledge base that is data, as the price list of a client would be. A question such as the next holiday in a territory is a query on this table, filtered and sorted. Record 0007 proposes it, and waits for the owner.",
+   "why": "It is the part of the demo knowledge base that is data, as the price list of a client would be. A question such as the next holiday in a territory is a query on this table, filtered and sorted. Record 0007 decides it.",
    "docs": ["onboarding/project.md", "docs/proof-of-concept.md", "docs/adr/0007-demo-knowledge-base-written-by-the-project.md"], "cards": ["T02", "T03"]},
   {"id": "db/documents", "type": "table", "state": "designed", "col": 6, "row": 4,
    "title": "Documents", "sub": "passages and their embeddings",
-   "what": "The current documents of each client, cut into passages, each with its embedding and the version of its original, in PostgreSQL with pgvector. In the demo they are the texts on the procedures of the State that record 0007 proposes.",
+   "what": "The current documents of each client, cut into passages, each with its embedding and the version of its original, in PostgreSQL with pgvector. In the demo they are the texts on the procedures of the State that record 0007 decides.",
    "why": "A question on a document is a search among these passages. When a file is replaced or retired, its old version leaves the answers.",
    "docs": ["docs/proof-of-concept.md", "docs/adr/0003-aws-ireland-one-server-for-the-demo.md", "docs/adr/0007-demo-knowledge-base-written-by-the-project.md"], "cards": ["T02", "T03"]},
   {"id": "storage", "type": "external", "state": "designed", "col": 4, "row": 6,
@@ -311,6 +311,9 @@
    "objects": ["db/holidays"]},
   {"date": "2026-12-01",
    "text": "The subject of the demo changes from football to the procedures of the State and the public holidays of Uruguay and Spain. The table of fixtures (db/fixtures) becomes the table of public holidays (db/holidays), and the documents of the demo are texts on the procedures. Record 0007 is written again for it, and waits for the owner.",
-   "objects": ["db/holidays", "db/documents", "search", "aws/postgres"]}
+   "objects": ["db/holidays", "db/documents", "search", "aws/postgres"]},
+  {"date": "2026-12-02",
+   "text": "Record 0007 is accepted: the project writes the demo knowledge base itself, with texts on the procedures of the State and a table of the public holidays of Uruguay and Spain. Nothing of it is built yet.",
+   "objects": ["db/holidays", "db/documents"]}
  ]
 }

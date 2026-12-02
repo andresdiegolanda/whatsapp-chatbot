@@ -1,7 +1,7 @@
 # 0007. The project writes the demo knowledge base itself, from public facts
 
-- Status: proposed
-- Date: 2026-12-01
+- Status: accepted
+- Date: 2026-12-02
 
 ## Context
 

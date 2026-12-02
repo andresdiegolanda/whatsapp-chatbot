@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is in progress: records 0001, 0002 and 0003 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md`, `docs/adr/0002-java-spring-boot-spring-ai.md` and `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`). Record 0003 puts the demo on one server on AWS in Ireland, and the managed services of AWS come with the first paying client. Record 0006, `docs/adr/0006-models-through-amazon-bedrock.md`, is accepted too: the models are reached through Amazon Bedrock, inside the European Union. Record 0007, `docs/adr/0007-demo-knowledge-base-written-by-the-project.md`, was written again for a new subject of the demo: the procedures of the State and the public holidays of Uruguay and Spain, in place of football. It waits to be accepted or rejected. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is in progress: records 0001, 0002 and 0003 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md`, `docs/adr/0002-java-spring-boot-spring-ai.md` and `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`). Record 0003 puts the demo on one server on AWS in Ireland, and the managed services of AWS come with the first paying client. Record 0006, `docs/adr/0006-models-through-amazon-bedrock.md`, is accepted too: the models are reached through Amazon Bedrock, inside the European Union. Record 0007, `docs/adr/0007-demo-knowledge-base-written-by-the-project.md`, is accepted as well: the project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain. The open decisions of the list of T02 come next. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -95,7 +95,7 @@ Stages:
 - [ ] Accepted
 
 List:
-- [ ] The source of the demo knowledge base, and whether its terms allow that use
+- [x] The source of the demo knowledge base, and whether its terms allow that use: [record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md)
 - [ ] The shared storage the documents of a client come from
 - [ ] What is kept about a person, for how long, and how a person asks to be forgotten, under the data protection law of the European Union, which binds the project for the persons of both countries
 - [ ] How an answer is judged right, in the Spanish of both countries, with vos and with tú, and how a conversation on WhatsApp is simulated in a test
@@ -122,6 +122,7 @@ Log:
 - 2026-12-01: Record 0006 accepted by the owner. Next: the source of the demo knowledge base.
 - 2026-12-01: Record 0007 proposed: the project writes the demo knowledge base itself, from public facts. One file of fixtures for each championship, kept by hand, and a document of its own on how the two championships are played. It waits for the owner.
 - 2026-12-01: The owner changes the subject of the demo: the procedures of the State in Uruguay and Spain, as documents, in place of football. Record 0007 is written again for it, and adds the public holidays of both countries as the data of the demo. It is still proposed, and waits for the owner.
+- 2026-12-02: Record 0007 accepted by the owner. Next: the shared storage the documents of a client come from.
 
 ## Ready
 

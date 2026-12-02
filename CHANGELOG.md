@@ -2,6 +2,10 @@
 
 Each entry says what changed, where, and links to the document that holds the reason. The newest go first.
 
+## 2026-12-02
+
+- Record 0007 accepted: the project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain ([docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), [docs/adr/README.md](docs/adr/README.md), T02). The architecture board says that the record decides ([`docs/architecture-board/system.json`](docs/architecture-board/system.json)). In [`BACKLOG.md`](BACKLOG.md), the item of T02 on the source of the demo knowledge base is done, and [`onboarding/project.md`](onboarding/project.md) no longer lists it as open. Next in T02: the shared storage the documents of a client come from.
+
 ## 2026-12-01
 
 - Record 0007, still proposed, is written again for a new subject of the demo: the procedures of the State in Uruguay and Spain, as texts that the project writes from official publications, and the public holidays of both countries, as data ([docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), T02). Football leaves the demo. [`onboarding/project.md`](onboarding/project.md) names the new subject, and [`onboarding/glossary.md`](onboarding/glossary.md) gets the term procedure. On the architecture board, the table of fixtures becomes the table of public holidays, `db/holidays` ([`docs/architecture-board/system.json`](docs/architecture-board/system.json)). In [`BACKLOG.md`](BACKLOG.md), T03 gets the writing of the texts and of the two files, and the reading of the legal notice of each site before its text is written.
