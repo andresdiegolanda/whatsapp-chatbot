@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is in progress: records 0001, 0002 and 0003 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md`, `docs/adr/0002-java-spring-boot-spring-ai.md` and `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`). Record 0003 puts the demo on one server on AWS in Ireland, and the managed services of AWS come with the first paying client. Record 0006, `docs/adr/0006-models-through-amazon-bedrock.md`, is accepted too: the models are reached through Amazon Bedrock, inside the European Union. Record 0007, `docs/adr/0007-demo-knowledge-base-written-by-the-project.md`, is accepted as well: the project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain. Record 0008, `docs/adr/0008-documents-from-a-google-drive-folder.md`, is accepted as well: the documents of a client come from a folder of Google Drive that the client shares. Record 0009, `docs/adr/0009-what-is-kept-about-a-person.md`, is accepted as well: what is kept about a person, for twelve months of silence at most, and deleted when the person asks. Record 0010, `docs/adr/0010-how-an-answer-is-judged-right.md`, is accepted as well: how an answer is judged right, and how a conversation is simulated in a test. Record 0011, `docs/adr/0011-how-the-table-and-the-documents-are-searched.md`, on how the table and the documents are each searched, is the last decision of the list of T02 and waits to be accepted or rejected. T05 asks the owner to read one clause of the WhatsApp terms. T09 asks to make the publication on GitHub Pages hold, after it failed three times at its last step. No code of the system is written before T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03, the plan of the first version, is ready to start. T05 asks the owner to read one clause of the WhatsApp terms. T09 asks to make the publication on GitHub Pages hold, after it failed three times at its last step. No code of the system is written before T03 is done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -81,56 +81,6 @@ A card links to every document it refers to: in its `Detail` field, or where its
 
 ## In progress
 
-### T02 · Write the first decisions
-- Type: Decision
-- Owner: development
-- Detail: [docs/adr/README.md](docs/adr/README.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-one-server-for-the-demo.md](docs/adr/0003-aws-ireland-one-server-for-the-demo.md), [docs/adr/0006-models-through-amazon-bedrock.md](docs/adr/0006-models-through-amazon-bedrock.md), [docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), [docs/adr/0008-documents-from-a-google-drive-folder.md](docs/adr/0008-documents-from-a-google-drive-folder.md), [docs/adr/0009-what-is-kept-about-a-person.md](docs/adr/0009-what-is-kept-about-a-person.md), [docs/adr/0010-how-an-answer-is-judged-right.md](docs/adr/0010-how-an-answer-is-judged-right.md), [docs/adr/0011-how-the-table-and-the-documents-are-searched.md](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
-
-Each one a record with the status "proposed", shown to the owner one at a time: the stack, the pieces the project takes, how it is verified, and what stays out of the repository. Nothing about a product or a version is written from memory.
-
-Stages:
-- [ ] Context and alternatives
-- [ ] Sources checked
-- [ ] Written
-- [ ] Accepted
-
-List:
-- [x] The source of the demo knowledge base, and whether its terms allow that use: [record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md)
-- [x] The shared storage the documents of a client come from: [record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md)
-- [x] What is kept about a person, for how long, and how a person asks to be forgotten, under the data protection law of the European Union, which binds the project for the persons of both countries: [record 0009](docs/adr/0009-what-is-kept-about-a-person.md)
-- [x] How an answer is judged right, in the Spanish of both countries, with vos and with tú, and how a conversation on WhatsApp is simulated in a test: [record 0010](docs/adr/0010-how-an-answer-is-judged-right.md)
-- [ ] How the table of the demo and the documents are each searched
-- [x] The domain name that points to the server of the demo and is the address of the webhook: `chatbot.adlanda.com`, in point 3 of record 0003
-
-Log:
-- 2026-11-28: Created with the repository.
-- 2026-11-28: Started. Size: large. Commit and push authorized for this task. The owner sets Java with Spring AI as the starting point of the stack, and leaves where it runs and the provider of the model to the evaluation. The first record is how the system talks to WhatsApp.
-- 2026-11-28: Record 0001 proposed: the system talks to WhatsApp through Cloud API. It waits for the owner, and rests on T05.
-- 2026-11-28: The proof of concept goes to `docs/proof-of-concept.md`. Record 0001 takes what it found: the demo line, the free tier of 1,000 service messages and the app that has to be published.
-- 2026-11-28: Record 0002 proposed: Java 21, Spring Boot 4 and Spring AI 2.0, built with Maven. It waits for the owner. Next: where the system runs and its database.
-- 2026-11-28: Records 0001 and 0002 accepted by the owner. Record 0001 rests on T05, still open.
-- 2026-11-28: Record 0003 proposed: AWS in Ireland, ECS Express Mode and RDS for PostgreSQL with pgvector. It waits for the owner. Next: the provider of the model.
-- 2026-12-01: Moved to Waiting while T07 is built. It goes on when the owner accepts or rejects record 0003. Next: the provider of the model.
-- 2026-12-01: Record 0003 written again, and still proposed. In the demo period the system runs on one server on AWS in Ireland, and it moves to ECS Express Mode and RDS with the first paying client. Its first proposal came to about 55 to 60 dollars a month with no client, once the charge for public addresses was added. Its file is now `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`. It waits for the owner.
-- 2026-12-01: The owner sets the plan of 4 GB for the server of the demo, at 24 dollars a month. Point 4 of record 0003 says so. The record is still proposed.
-- 2026-12-01: Record 0003 proposes `chatbot.adlanda.com` as the address of the webhook in the demo period, in its point 3: a subdomain of a domain that the owner already has. The record is still proposed.
-- 2026-12-01: Record 0003 accepted by the owner, with the plan of 4 GB and the address `chatbot.adlanda.com`. Back to In progress. Next: the provider of the model.
-- 2026-12-01: Record 0006 proposed: the models are reached through Amazon Bedrock with European routing, and the voice notes through Amazon Transcribe, in the AWS account of the project. The model that answers is a setting, and the 50 questions of the check decide it. It waits for the owner. Next: the open decisions of the list.
-- 2026-12-01: The owner leaves voice notes for a later version: `onboarding/project.md` says so. Record 0006, still proposed, no longer decides how they are transcribed, and keeps what it found for the record that does.
-- 2026-12-01: With prospects in Uruguay and in Spain, record 0006 says why one place in the European Union serves the clients of both countries. Two items of the list now name both: what is kept about a person, and how an answer is judged right.
-- 2026-12-01: The owner sets the weight of the two countries: the rule that binds is the European one, because the project is run from Ireland, and no client in Uruguay is expected to ask for more. Record 0006 says so in its context, and the item on what is kept about a person names European law.
-- 2026-12-01: Record 0006 accepted by the owner. Next: the source of the demo knowledge base.
-- 2026-12-01: Record 0007 proposed: the project writes the demo knowledge base itself, from public facts. One file of fixtures for each championship, kept by hand, and a document of its own on how the two championships are played. It waits for the owner.
-- 2026-12-01: The owner changes the subject of the demo: the procedures of the State in Uruguay and Spain, as documents, in place of football. Record 0007 is written again for it, and adds the public holidays of both countries as the data of the demo. It is still proposed, and waits for the owner.
-- 2026-12-02: Record 0007 accepted by the owner. Next: the shared storage the documents of a client come from.
-- 2026-12-02: Record 0008 proposed: the documents of a client come from a folder of Google Drive that the client shares with a service account of the project, which only reads it. It waits for the owner.
-- 2026-12-02: Record 0008 accepted by the owner. Next: what is kept about a person, and for how long.
-- 2026-12-02: Record 0009 proposed: of each person the system keeps the identifiers that Meta gives, the messages and the facts they shared, deletes them after twelve months of silence, three in the demo, and deletes them at once when the person asks with a fixed word. It waits for the owner.
-- 2026-12-02: Record 0009 accepted by the owner. Next: how an answer is judged right, and how a conversation is simulated in a test.
-- 2026-12-02: Record 0010 proposed: an answer is right by the facts, the source and the form of Spanish that its case asks for, which a program checks; a model reads for what was made up, and a person reads last. A test sends to the webhook what Meta sends, against a fake Cloud API. It waits for the owner.
-- 2026-12-02: Record 0010 accepted by the owner. Next: how the table and the documents are each searched.
-- 2026-12-02: Record 0011 proposed: the documents are searched by meaning, by the code and on every question, and a table is searched through one tool, with a query that the code builds from what the model asks. It waits for the owner.
-
 ## Ready
 
 ### T05 · Read the clause on AI Providers in the WhatsApp terms
@@ -163,10 +113,6 @@ List:
 Log:
 - 2026-12-02: Created after the second failure.
 - 2026-12-02: A third failure, on the push of `9c438fa`, at the same step and with the same message. The pages stayed one push behind until the next push.
-
-## Waiting
-
-## Blocked
 
 ### T03 · Write the plan of the first version
 - Type: Document
@@ -203,8 +149,64 @@ List:
 
 Log:
 - 2026-11-28: Created with the repository.
+- 2026-12-02: T02 is done, so the card goes from Blocked to Ready.
+
+## Waiting
+
+## Blocked
 
 ## Done
+
+### T02 · Write the first decisions
+- Type: Decision
+- Owner: development
+- Detail: [docs/adr/README.md](docs/adr/README.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-one-server-for-the-demo.md](docs/adr/0003-aws-ireland-one-server-for-the-demo.md), [docs/adr/0006-models-through-amazon-bedrock.md](docs/adr/0006-models-through-amazon-bedrock.md), [docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), [docs/adr/0008-documents-from-a-google-drive-folder.md](docs/adr/0008-documents-from-a-google-drive-folder.md), [docs/adr/0009-what-is-kept-about-a-person.md](docs/adr/0009-what-is-kept-about-a-person.md), [docs/adr/0010-how-an-answer-is-judged-right.md](docs/adr/0010-how-an-answer-is-judged-right.md), [docs/adr/0011-how-the-table-and-the-documents-are-searched.md](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
+
+Each one a record with the status "proposed", shown to the owner one at a time: the stack, the pieces the project takes, how it is verified, and what stays out of the repository. Nothing about a product or a version is written from memory.
+
+Stages:
+- [x] Context and alternatives
+- [x] Sources checked
+- [x] Written
+- [x] Accepted
+
+List:
+- [x] The source of the demo knowledge base, and whether its terms allow that use: [record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md)
+- [x] The shared storage the documents of a client come from: [record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md)
+- [x] What is kept about a person, for how long, and how a person asks to be forgotten, under the data protection law of the European Union, which binds the project for the persons of both countries: [record 0009](docs/adr/0009-what-is-kept-about-a-person.md)
+- [x] How an answer is judged right, in the Spanish of both countries, with vos and with tú, and how a conversation on WhatsApp is simulated in a test: [record 0010](docs/adr/0010-how-an-answer-is-judged-right.md)
+- [x] How the table of the demo and the documents are each searched: [record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
+- [x] The domain name that points to the server of the demo and is the address of the webhook: `chatbot.adlanda.com`, in point 3 of record 0003
+
+Log:
+- 2026-11-28: Created with the repository.
+- 2026-11-28: Started. Size: large. Commit and push authorized for this task. The owner sets Java with Spring AI as the starting point of the stack, and leaves where it runs and the provider of the model to the evaluation. The first record is how the system talks to WhatsApp.
+- 2026-11-28: Record 0001 proposed: the system talks to WhatsApp through Cloud API. It waits for the owner, and rests on T05.
+- 2026-11-28: The proof of concept goes to `docs/proof-of-concept.md`. Record 0001 takes what it found: the demo line, the free tier of 1,000 service messages and the app that has to be published.
+- 2026-11-28: Record 0002 proposed: Java 21, Spring Boot 4 and Spring AI 2.0, built with Maven. It waits for the owner. Next: where the system runs and its database.
+- 2026-11-28: Records 0001 and 0002 accepted by the owner. Record 0001 rests on T05, still open.
+- 2026-11-28: Record 0003 proposed: AWS in Ireland, ECS Express Mode and RDS for PostgreSQL with pgvector. It waits for the owner. Next: the provider of the model.
+- 2026-12-01: Moved to Waiting while T07 is built. It goes on when the owner accepts or rejects record 0003. Next: the provider of the model.
+- 2026-12-01: Record 0003 written again, and still proposed. In the demo period the system runs on one server on AWS in Ireland, and it moves to ECS Express Mode and RDS with the first paying client. Its first proposal came to about 55 to 60 dollars a month with no client, once the charge for public addresses was added. Its file is now `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`. It waits for the owner.
+- 2026-12-01: The owner sets the plan of 4 GB for the server of the demo, at 24 dollars a month. Point 4 of record 0003 says so. The record is still proposed.
+- 2026-12-01: Record 0003 proposes `chatbot.adlanda.com` as the address of the webhook in the demo period, in its point 3: a subdomain of a domain that the owner already has. The record is still proposed.
+- 2026-12-01: Record 0003 accepted by the owner, with the plan of 4 GB and the address `chatbot.adlanda.com`. Back to In progress. Next: the provider of the model.
+- 2026-12-01: Record 0006 proposed: the models are reached through Amazon Bedrock with European routing, and the voice notes through Amazon Transcribe, in the AWS account of the project. The model that answers is a setting, and the 50 questions of the check decide it. It waits for the owner. Next: the open decisions of the list.
+- 2026-12-01: The owner leaves voice notes for a later version: `onboarding/project.md` says so. Record 0006, still proposed, no longer decides how they are transcribed, and keeps what it found for the record that does.
+- 2026-12-01: With prospects in Uruguay and in Spain, record 0006 says why one place in the European Union serves the clients of both countries. Two items of the list now name both: what is kept about a person, and how an answer is judged right.
+- 2026-12-01: The owner sets the weight of the two countries: the rule that binds is the European one, because the project is run from Ireland, and no client in Uruguay is expected to ask for more. Record 0006 says so in its context, and the item on what is kept about a person names European law.
+- 2026-12-01: Record 0006 accepted by the owner. Next: the source of the demo knowledge base.
+- 2026-12-01: Record 0007 proposed: the project writes the demo knowledge base itself, from public facts. One file of fixtures for each championship, kept by hand, and a document of its own on how the two championships are played. It waits for the owner.
+- 2026-12-01: The owner changes the subject of the demo: the procedures of the State in Uruguay and Spain, as documents, in place of football. Record 0007 is written again for it, and adds the public holidays of both countries as the data of the demo. It is still proposed, and waits for the owner.
+- 2026-12-02: Record 0007 accepted by the owner. Next: the shared storage the documents of a client come from.
+- 2026-12-02: Record 0008 proposed: the documents of a client come from a folder of Google Drive that the client shares with a service account of the project, which only reads it. It waits for the owner.
+- 2026-12-02: Record 0008 accepted by the owner. Next: what is kept about a person, and for how long.
+- 2026-12-02: Record 0009 proposed: of each person the system keeps the identifiers that Meta gives, the messages and the facts they shared, deletes them after twelve months of silence, three in the demo, and deletes them at once when the person asks with a fixed word. It waits for the owner.
+- 2026-12-02: Record 0009 accepted by the owner. Next: how an answer is judged right, and how a conversation is simulated in a test.
+- 2026-12-02: Record 0010 proposed: an answer is right by the facts, the source and the form of Spanish that its case asks for, which a program checks; a model reads for what was made up, and a person reads last. A test sends to the webhook what Meta sends, against a fake Cloud API. It waits for the owner.
+- 2026-12-02: Record 0010 accepted by the owner. Next: how the table and the documents are each searched.
+- 2026-12-02: Record 0011 proposed: the documents are searched by meaning, by the code and on every question, and a table is searched through one tool, with a query that the code builds from what the model asks. It waits for the owner.
+- 2026-12-02: Record 0011 accepted by the owner. Every decision of the list is taken and every stage is done: the card goes to Done.
 
 ### T08 · Link each card of the kanban to the documents it refers to
 - Type: Tool

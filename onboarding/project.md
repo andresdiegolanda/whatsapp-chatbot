@@ -47,7 +47,7 @@ The first version:
 - tells a new person that an automated assistant answers and what it remembers, and deletes what it keeps of a person when the person asks ([record 0009](../docs/adr/0009-what-is-kept-about-a-person.md));
 - takes the documents of a client from a shared storage, and not from a page of its own. The first storage is a folder of Google Drive that the client shares ([record 0008](../docs/adr/0008-documents-from-a-google-drive-folder.md)).
 
-T02 decides how the table and the documents are each searched.
+How the table and the documents are each searched is in [record 0011](../docs/adr/0011-how-the-table-and-the-documents-are-searched.md).
 
 ## What stays out
 

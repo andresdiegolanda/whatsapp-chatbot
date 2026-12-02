@@ -64,7 +64,7 @@
   {"id": "search", "type": "service", "state": "designed", "col": 5, "row": 1,
    "title": "Search inside the client", "sub": "a table and documents",
    "what": "The part that looks for what answers a question, only inside the knowledge base of the client. On every question it searches the passages of the current documents by meaning. For a table, such as the public holidays of the demo, the model asks for rows through a tool, and this part builds the query.",
-   "why": "The client is fixed by the code before the search, so nothing of one client reaches another, and the model never writes a query. Record 0011 proposes how each is searched, and waits for the owner.",
+   "why": "The client is fixed by the code before the search, so nothing of one client reaches another, and the model never writes a query. Record 0011 decides how each is searched.",
    "docs": ["docs/proof-of-concept.md", "docs/adr/0011-how-the-table-and-the-documents-are-searched.md"], "cards": ["T02", "T03"]},
   {"id": "model", "type": "external", "state": "designed", "col": 6, "row": 0,
    "title": "Models on AWS", "sub": "Amazon Bedrock, in Europe",
@@ -130,17 +130,17 @@
    "title": "Web server", "sub": "Caddy, for HTTPS",
    "what": "Caddy, a web server, in a container on the server of the demo. It receives the calls of Meta over HTTPS, under the name chatbot.adlanda.com, which points to the server, and passes them to the webhook. It gets the certificate of that name and renews it.",
    "why": "Meta only calls a webhook whose server has a valid certificate, and a certificate needs a domain name. The name is a subdomain of a domain that the owner already has. Record 0003 decides it.",
-   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02"]},
+   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02", "T03"]},
   {"id": "aws/postgres", "type": "infra", "state": "designed", "col": 4, "row": 8, "common": true,
    "title": "PostgreSQL", "sub": "with pgvector, on the server",
    "what": "PostgreSQL with pgvector, in a container on the server of the demo, with its data on the disk of the server. Every table of this board lives in it.",
    "why": "One database holds the conversations, the queues, the data of the demo and the documents, and the personal data stays in the European Union. In the demo period it has no backups: the data and the documents are imported again, and the memory of the persons can be lost. Record 0003 decides it.",
-   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02"]},
+   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02", "T03"]},
   {"id": "aws/secrets", "type": "infra", "state": "designed", "col": 5, "row": 8, "common": true,
    "title": "Secrets", "sub": "a file on the server",
    "what": "The token of Meta, its App Secret and the key of the model, in a file on the server of the demo that only the service reads.",
    "why": "No key is in the repository or in the container image, and no session opens one (the rule \"Nothing sensitive\").",
-   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02"]}
+   "docs": ["docs/adr/0003-aws-ireland-one-server-for-the-demo.md"], "cards": ["T02", "T03"]}
  ],
  "arrows": [
   {"id": "person>cloud-api", "from": "person", "to": "cloud-api", "type": "message", "state": "designed", "role": "path",
@@ -338,6 +338,9 @@
    "objects": ["handler", "db/conversations"]},
   {"date": "2026-12-02",
    "text": "Record 0011 proposes how the knowledge base is searched: the documents by meaning, on every question and by the code, and a table through a tool, with a query that the code builds. The search now calls the models for the embedding of the question. It waits for the owner.",
-   "objects": ["search", "db/holidays", "db/documents", "model"]}
+   "objects": ["search", "db/holidays", "db/documents", "model"]},
+  {"date": "2026-12-02",
+   "text": "Record 0011 is accepted: the documents are searched by meaning and a table through a tool, with a query that the code builds. With it the first decisions are all taken. Nothing of the service is built yet.",
+   "objects": ["search", "db/holidays", "db/documents"]}
  ]
 }

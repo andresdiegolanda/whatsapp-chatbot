@@ -1,6 +1,6 @@
 # 0011. Search the documents by meaning, and the tables by a query that the code builds
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-02
 
 ## Context
