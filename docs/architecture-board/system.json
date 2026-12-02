@@ -329,6 +329,9 @@
    "objects": ["db/persons", "db/conversations", "media"]},
   {"date": "2026-12-02",
    "text": "Record 0010 proposes how an answer is judged right and how a conversation is tested. For that, the service keeps with each answer its kind and the sources it used. It waits for the owner.",
+   "objects": ["handler", "db/conversations"]},
+  {"date": "2026-12-02",
+   "text": "Record 0010 is accepted: an answer is judged by the facts, the source and the form of Spanish of its case, and a test enters by the webhook as Meta does. Nothing of it is built yet.",
    "objects": ["handler", "db/conversations"]}
  ]
 }

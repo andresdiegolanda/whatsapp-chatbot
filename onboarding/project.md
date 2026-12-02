@@ -68,4 +68,4 @@ It works when it behaves like a person who knows the documents of the knowledge 
 | Memory | A person tells it something, and writes again in a later conversation | The assistant using what it was told | All of them |
 | Apart | A second person writes to the same instance | Nothing of the first person reaching the second | All of them |
 
-T02 decides how an answer is judged right and how a conversation on WhatsApp is simulated in a test.
+How an answer is judged right, and how a conversation on WhatsApp is simulated in a test, is in [record 0010](../docs/adr/0010-how-an-answer-is-judged-right.md).

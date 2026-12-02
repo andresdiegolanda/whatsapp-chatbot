@@ -1,6 +1,6 @@
 # 0010. Judge an answer by the facts it must hold, with a program first and a person last, and test through the door of Meta
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-02
 
 ## Context
