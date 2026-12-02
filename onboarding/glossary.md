@@ -8,6 +8,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Architecture board | The page that shows the system object by object, with what is implemented in a solid line and what is designed in dashed violet. It is generated from `docs/architecture-board/system.json` |
 | Backlog | `BACKLOG.md`: everything pending, in cards. It is what rules over what is pending |
 | Card | One pending thing in the backlog, with its type, its owner, its stages and its log |
+| Case | One entry of the check of answers: what a person writes, and what the answer must hold to be right ([record 0010](../docs/adr/0010-how-an-answer-is-judged-right.md)) |
 | Checker | `tools/check.py`: the program that checks what a program can check, and fails when something does not hold |
 | Client | A company that uses WhatsApp Chatbot to answer the messages it gets on WhatsApp. It provides the documents of its knowledge base |
 | Cloud API | The API of the WhatsApp Business Platform that Meta hosts. Through it a business gets the messages of its WhatsApp number by webhook and sends its replies |

@@ -58,9 +58,9 @@
    "docs": ["onboarding/project.md", "docs/adr/0001-whatsapp-through-cloud-api.md", "docs/adr/0002-java-spring-boot-spring-ai.md"], "cards": ["T03"]},
   {"id": "handler", "type": "service", "state": "designed", "col": 4, "row": 1,
    "title": "Conversation handler", "sub": "one conversation at a time",
-   "what": "The part that takes each message in order, finds the client by the number that received it, reads what it knows of the person, searches the knowledge base and writes the answer.",
+   "what": "The part that takes each message in order, finds the client by the number that received it, reads what it knows of the person, searches the knowledge base and writes the answer. It keeps, with each answer, its kind and the sources it used.",
    "why": "It is where an answer is made: from the documents of the client, in the Spanish of its country, saying where it comes from, and saying so when the knowledge base does not hold it. When a person asks, it gives the way to reach the client.",
-   "docs": ["docs/proof-of-concept.md", "onboarding/project.md"], "cards": ["T03"]},
+   "docs": ["docs/proof-of-concept.md", "onboarding/project.md", "docs/adr/0010-how-an-answer-is-judged-right.md"], "cards": ["T02", "T03"]},
   {"id": "search", "type": "service", "state": "designed", "col": 5, "row": 1,
    "title": "Search inside the client", "sub": "a table and documents",
    "what": "The part that looks for what answers a question, only inside the knowledge base of the client: a query on a table, such as the public holidays of the demo, or a search among the passages of its current documents.",
@@ -93,9 +93,9 @@
    "docs": ["onboarding/project.md", "docs/adr/0009-what-is-kept-about-a-person.md"], "cards": ["T02", "T03"]},
   {"id": "db/conversations", "type": "table", "state": "designed", "col": 4, "row": 4,
    "title": "Conversations", "sub": "state and history",
-   "what": "The state and the history of each conversation: a client, the number that received the message and the WhatsApp user.",
+   "what": "The state and the history of each conversation: a client, the number that received the message and the WhatsApp user. Each answer is kept with its kind and its sources.",
    "why": "A second question is read with the first one in mind, and the memory of one person stays apart from that of every other person. The history is deleted with the rest of what is kept of a person, as record 0009 decides.",
-   "docs": ["docs/proof-of-concept.md", "onboarding/project.md", "docs/adr/0009-what-is-kept-about-a-person.md"], "cards": ["T02", "T03"]},
+   "docs": ["docs/proof-of-concept.md", "onboarding/project.md", "docs/adr/0009-what-is-kept-about-a-person.md", "docs/adr/0010-how-an-answer-is-judged-right.md"], "cards": ["T02", "T03"]},
   {"id": "db/holidays", "type": "table", "state": "designed", "col": 5, "row": 4,
    "title": "Public holidays", "sub": "the data of the demo",
    "what": "The public holidays of Uruguay and Spain, one row for each holiday in each territory, with the publication where it was checked and the date of the last update. They come from one file for each country, which the project writes from official publications.",
@@ -326,6 +326,9 @@
    "objects": ["db/persons", "db/conversations", "media"]},
   {"date": "2026-12-02",
    "text": "Record 0009 is accepted: what is kept about a person, for twelve months of silence at most, and deleted at once when the person asks. Nothing of it is built yet.",
-   "objects": ["db/persons", "db/conversations", "media"]}
+   "objects": ["db/persons", "db/conversations", "media"]},
+  {"date": "2026-12-02",
+   "text": "Record 0010 proposes how an answer is judged right and how a conversation is tested. For that, the service keeps with each answer its kind and the sources it used. It waits for the owner.",
+   "objects": ["handler", "db/conversations"]}
  ]
 }
