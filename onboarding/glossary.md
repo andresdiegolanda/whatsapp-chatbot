@@ -11,6 +11,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Checker | `tools/check.py`: the program that checks what a program can check, and fails when something does not hold |
 | Client | A company that uses WhatsApp Chatbot to answer the messages it gets on WhatsApp. It provides the documents of its knowledge base |
 | Cloud API | The API of the WhatsApp Business Platform that Meta hosts. Through it a business gets the messages of its WhatsApp number by webhook and sends its replies |
+| Controller | Who decides why and how the personal data of the persons are used, and answers for them. With a client, the client. In the demo period, the project ([record 0009](../docs/adr/0009-what-is-kept-about-a-person.md)) |
 | Customer service window | The 24 hours after the last message of a person to a business. Inside it the business can answer with any message, not only a template |
 | Demo period | The time until a first client pays. In it the whole system runs on one server ([record 0003](../docs/adr/0003-aws-ireland-one-server-for-the-demo.md)) |
 | Embedded Signup | The flow of Meta through which a client connects its WhatsApp number to the app of a Tech Provider. The client keeps its WABA and its number |
@@ -30,6 +31,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Person | Someone who writes to a client on WhatsApp. Not the client, which is the company |
 | Phone Number ID | The identifier that Meta gives to each business number. The system finds the client by the one that received the message |
 | Procedure | What a person does with the State to get a document or a right, such as renewing an identity document. In Spanish, trámite. The demo knowledge base is about them ([record 0007](../docs/adr/0007-demo-knowledge-base-written-by-the-project.md)) |
+| Processor | Who handles personal data for a controller, on its instructions. The project, for each client ([record 0009](../docs/adr/0009-what-is-kept-about-a-person.md)) |
 | Scenario | A path through the system told stop by stop, in the architecture board |
 | Service account | An account of Google Cloud that stands for a program, and not for a person. A client shares the folder of its documents with one ([record 0008](../docs/adr/0008-documents-from-a-google-drive-folder.md)) |
 | Session | One stretch of work by a person or an AI assistant, with no memory of the ones before |
