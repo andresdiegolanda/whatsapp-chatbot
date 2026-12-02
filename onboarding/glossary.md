@@ -29,6 +29,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Memory | What the system keeps of each person: the history of their conversations and the facts they shared |
 | One command | The one program that proves everything a program can prove here. It is run before every push |
 | Owner | Who decides in the project, and whose the keys and the accesses are |
+| Passage | A piece of a document, small enough to be compared by meaning with a question and to be given to a model ([record 0011](../docs/adr/0011-how-the-table-and-the-documents-are-searched.md)) |
 | Person | Someone who writes to a client on WhatsApp. Not the client, which is the company |
 | Phone Number ID | The identifier that Meta gives to each business number. The system finds the client by the one that received the message |
 | Procedure | What a person does with the State to get a document or a right, such as renewing an identity document. In Spanish, trámite. The demo knowledge base is about them ([record 0007](../docs/adr/0007-demo-knowledge-base-written-by-the-project.md)) |
@@ -39,5 +40,6 @@ The technical terms of the project. One is added the first time it comes up in a
 | Slice | A part of a version that works from end to end and can be shown |
 | Tech Provider | A company registered with Meta to run the WhatsApp Business Platform for other businesses, through its own app |
 | Template message | A message that Meta approves beforehand. It is the only kind that a business can send outside the customer service window |
+| Tool | A function of the system that a model can ask to be run, with the values it gives. The system runs it, and the model never reaches what is behind it ([record 0011](../docs/adr/0011-how-the-table-and-the-documents-are-searched.md)) |
 | WABA | WhatsApp Business Account: the account of a business on the WhatsApp Business Platform, which holds its numbers |
 | Webhook | An HTTP call that a service makes to another system when something happens. Here, one for each message that arrives |
