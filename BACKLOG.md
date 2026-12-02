@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is in progress: records 0001, 0002 and 0003 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md`, `docs/adr/0002-java-spring-boot-spring-ai.md` and `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`). Record 0003 puts the demo on one server on AWS in Ireland, and the managed services of AWS come with the first paying client. Record 0006, `docs/adr/0006-models-through-amazon-bedrock.md`, is accepted too: the models are reached through Amazon Bedrock, inside the European Union. Record 0007, `docs/adr/0007-demo-knowledge-base-written-by-the-project.md`, is accepted as well: the project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain. The open decisions of the list of T02 come next. T05 asks the owner to read one clause of the WhatsApp terms. No code of the system is written before T02 and T03 are done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is in progress: records 0001, 0002 and 0003 are accepted (`docs/adr/0001-whatsapp-through-cloud-api.md`, `docs/adr/0002-java-spring-boot-spring-ai.md` and `docs/adr/0003-aws-ireland-one-server-for-the-demo.md`). Record 0003 puts the demo on one server on AWS in Ireland, and the managed services of AWS come with the first paying client. Record 0006, `docs/adr/0006-models-through-amazon-bedrock.md`, is accepted too: the models are reached through Amazon Bedrock, inside the European Union. Record 0007, `docs/adr/0007-demo-knowledge-base-written-by-the-project.md`, is accepted as well: the project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain. The open decisions of the list of T02 come next. T05 asks the owner to read one clause of the WhatsApp terms. T09 asks to make the publication on GitHub Pages hold, after it failed twice at its last step. No code of the system is written before T02 and T03 are done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -135,6 +135,26 @@ The official page of the WhatsApp Business Solution Terms does not let a program
 
 Log:
 - 2026-11-28: Created with record 0001.
+
+### T09 · Make the publication on GitHub Pages hold
+- Type: Tool
+- Owner: development
+- Detail: [.github/workflows/publish.yml](.github/workflows/publish.yml), [docs/adr/0005-architecture-board-and-kanban.md](docs/adr/0005-architecture-board-and-kanban.md)
+
+The workflow that publishes the kanban and the architecture board failed twice at its last step, "Publish on GitHub Pages", with the pages built and the artifact uploaded: on the push of `2ccc93a`, on 2026-12-01, and on the push of `1647ac5`, on 2026-12-02. The step said that no artifact named "github-pages" was found for the run, and that fetching the metadata of the artifact failed. The first time, running the job again at once failed too, and the next push published. Until a push publishes, the pages show the state before.
+
+Stages:
+- [ ] Written
+- [ ] Tried
+- [ ] Documented
+
+List:
+- [ ] Why the step does not find the artifact that the step before it uploaded, read in the documentation of `actions/deploy-pages` and of `actions/upload-pages-artifact`
+- [ ] The workflow tries the step again, or builds and publishes in two jobs, whichever that documentation supports
+- [ ] The runner warns that `actions/configure-pages@v5` and `actions/deploy-pages@v4` target Node.js 20, which is deprecated: versions that do not
+
+Log:
+- 2026-12-02: Created after the second failure.
 
 ## Waiting
 

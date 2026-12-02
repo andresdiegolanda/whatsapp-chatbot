@@ -4,6 +4,7 @@ Each entry says what changed, where, and links to the document that holds the re
 
 ## 2026-12-02
 
+- New card T09 in [`BACKLOG.md`](BACKLOG.md): make the publication on GitHub Pages hold. The workflow [`.github/workflows/publish.yml`](.github/workflows/publish.yml) failed twice at its last step, on 2026-12-01 and on 2026-12-02, with the pages built and the artifact uploaded. Until a push publishes, the pages show the state before.
 - Record 0007 accepted: the project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain ([docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), [docs/adr/README.md](docs/adr/README.md), T02). The architecture board says that the record decides ([`docs/architecture-board/system.json`](docs/architecture-board/system.json)). In [`BACKLOG.md`](BACKLOG.md), the item of T02 on the source of the demo knowledge base is done, and [`onboarding/project.md`](onboarding/project.md) no longer lists it as open. Next in T02: the shared storage the documents of a client come from.
 
 ## 2026-12-01
