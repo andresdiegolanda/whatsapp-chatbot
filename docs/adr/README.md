@@ -14,4 +14,4 @@ Every significant decision of the project is a record in this folder (the rule "
 | [0006](0006-models-through-amazon-bedrock.md) | Reach the models through Amazon Bedrock, with the data inside the European Union | Accepted | 2026-12-01 |
 | [0007](0007-demo-knowledge-base-written-by-the-project.md) | The project writes the demo knowledge base itself, from public facts | Accepted | 2026-12-02 |
 | [0008](0008-documents-from-a-google-drive-folder.md) | Take the documents of a client from a Google Drive folder that the client shares | Accepted | 2026-12-02 |
-| [0009](0009-what-is-kept-about-a-person.md) | Keep of each person only what the assistant needs, for a year of silence at most, and delete it when the person asks | Proposed | 2026-12-02 |
+| [0009](0009-what-is-kept-about-a-person.md) | Keep of each person only what the assistant needs, for a year of silence at most, and delete it when the person asks | Accepted | 2026-12-02 |

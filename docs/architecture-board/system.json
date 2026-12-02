@@ -89,12 +89,12 @@
   {"id": "db/persons", "type": "table", "state": "designed", "col": 3, "row": 4,
    "title": "Persons", "sub": "the facts each one shared",
    "what": "What the system keeps of each person who writes to a client: the identifiers that Meta gives for them, the name of their WhatsApp profile and the facts they shared, as short notes. Data of the special categories, such as health, are never written as facts.",
-   "why": "When a person writes again, the assistant knows them. Everything of a person is deleted after twelve months of silence, or at once when the person asks with a fixed word. Record 0009 proposes it, and waits for the owner.",
+   "why": "When a person writes again, the assistant knows them. Everything of a person is deleted after twelve months of silence, or at once when the person asks with a fixed word. Record 0009 decides it.",
    "docs": ["onboarding/project.md", "docs/adr/0009-what-is-kept-about-a-person.md"], "cards": ["T02", "T03"]},
   {"id": "db/conversations", "type": "table", "state": "designed", "col": 4, "row": 4,
    "title": "Conversations", "sub": "state and history",
    "what": "The state and the history of each conversation: a client, the number that received the message and the WhatsApp user.",
-   "why": "A second question is read with the first one in mind, and the memory of one person stays apart from that of every other person. The history is deleted with the rest of what is kept of a person, as record 0009 proposes.",
+   "why": "A second question is read with the first one in mind, and the memory of one person stays apart from that of every other person. The history is deleted with the rest of what is kept of a person, as record 0009 decides.",
    "docs": ["docs/proof-of-concept.md", "onboarding/project.md", "docs/adr/0009-what-is-kept-about-a-person.md"], "cards": ["T02", "T03"]},
   {"id": "db/holidays", "type": "table", "state": "designed", "col": 5, "row": 4,
    "title": "Public holidays", "sub": "the data of the demo",
@@ -323,6 +323,9 @@
    "objects": ["storage", "importer"]},
   {"date": "2026-12-02",
    "text": "Record 0009 proposes what is kept about a person: the identifiers that Meta gives, the messages and the facts they shared, deleted after twelve months of silence or at once when the person asks. An image is read and not kept. It waits for the owner.",
+   "objects": ["db/persons", "db/conversations", "media"]},
+  {"date": "2026-12-02",
+   "text": "Record 0009 is accepted: what is kept about a person, for twelve months of silence at most, and deleted at once when the person asks. Nothing of it is built yet.",
    "objects": ["db/persons", "db/conversations", "media"]}
  ]
 }

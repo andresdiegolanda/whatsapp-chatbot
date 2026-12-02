@@ -1,6 +1,6 @@
 # 0009. Keep of each person only what the assistant needs, for a year of silence at most, and delete it when the person asks
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-02
 
 ## Context
