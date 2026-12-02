@@ -107,10 +107,10 @@
    "why": "A question on a document is a search among these passages. When a file is replaced or retired, its old version leaves the answers.",
    "docs": ["docs/proof-of-concept.md", "docs/adr/0003-aws-ireland-one-server-for-the-demo.md", "docs/adr/0007-demo-knowledge-base-written-by-the-project.md"], "cards": ["T02", "T03"]},
   {"id": "storage", "type": "external", "state": "designed", "col": 4, "row": 6,
-   "title": "Storage of the client", "sub": "a shared folder, not chosen yet",
-   "what": "A shared storage, such as Google Drive, S3 or similar, where a client leaves the documents of its knowledge base.",
-   "why": "The first version has no page where a client manages its documents: they come from here. Which storage is one of the first decisions.",
-   "docs": ["onboarding/project.md"], "cards": ["T02"]},
+   "title": "Storage of the client", "sub": "a Google Drive folder",
+   "what": "A folder of Google Drive where a client leaves the documents of its knowledge base. The client shares it with a service account of the project, which only reads it.",
+   "why": "The first version has no page where a client manages its documents: they come from here. Record 0008 proposes Google Drive as the first storage, and waits for the owner.",
+   "docs": ["onboarding/project.md", "docs/adr/0008-documents-from-a-google-drive-folder.md"], "cards": ["T02", "T03"]},
   {"id": "importer", "type": "service", "state": "designed", "col": 5, "row": 6,
    "title": "Importer", "sub": "new, changed and removed files",
    "what": "The part that follows the storage of a client and brings each new, changed or removed file into its knowledge base.",
@@ -213,8 +213,8 @@
    "label": "passages of current documents", "detail": "A question on a document is a search among the passages of the current documents of the client.",
    "source": "docs/proof-of-concept.md"},
   {"id": "importer>storage", "from": "importer", "to": "storage", "type": "calls", "state": "designed", "role": "aux",
-   "label": "list and fetch the files", "detail": "The importer asks the storage of the client which files are new, changed or removed, and fetches them.",
-   "source": "onboarding/project.md", "cards": ["T02"]},
+   "label": "list and fetch the files", "detail": "About every minute, the importer asks the storage of the client which files are new, changed or removed, and fetches them. It only reads.",
+   "source": "docs/adr/0008-documents-from-a-google-drive-folder.md", "cards": ["T02"]},
   {"id": "importer>parser", "from": "importer", "to": "parser", "type": "calls", "state": "designed", "role": "aux",
    "label": "a document that is hard to read", "detail": "Only if the readers of Spring AI are not enough: the importer sends the file to the parser and gets clean text back.",
    "source": "docs/adr/0002-java-spring-boot-spring-ai.md"},
@@ -314,6 +314,9 @@
    "objects": ["db/holidays", "db/documents", "search", "aws/postgres"]},
   {"date": "2026-12-02",
    "text": "Record 0007 is accepted: the project writes the demo knowledge base itself, with texts on the procedures of the State and a table of the public holidays of Uruguay and Spain. Nothing of it is built yet.",
-   "objects": ["db/holidays", "db/documents"]}
+   "objects": ["db/holidays", "db/documents"]},
+  {"date": "2026-12-02",
+   "text": "Record 0008 proposes the first storage of a client: a folder of Google Drive that the client shares with a service account of the project, which only reads it and asks about every minute what changed. It waits for the owner.",
+   "objects": ["storage", "importer"]}
  ]
 }

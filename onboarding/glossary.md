@@ -31,6 +31,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Phone Number ID | The identifier that Meta gives to each business number. The system finds the client by the one that received the message |
 | Procedure | What a person does with the State to get a document or a right, such as renewing an identity document. In Spanish, trámite. The demo knowledge base is about them ([record 0007](../docs/adr/0007-demo-knowledge-base-written-by-the-project.md)) |
 | Scenario | A path through the system told stop by stop, in the architecture board |
+| Service account | An account of Google Cloud that stands for a program, and not for a person. A client shares the folder of its documents with one ([record 0008](../docs/adr/0008-documents-from-a-google-drive-folder.md)) |
 | Session | One stretch of work by a person or an AI assistant, with no memory of the ones before |
 | Slice | A part of a version that works from end to end and can be shown |
 | Tech Provider | A company registered with Meta to run the WhatsApp Business Platform for other businesses, through its own app |
