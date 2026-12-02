@@ -1,21 +1,19 @@
 # The plan of the first version
 
-What the first version is, and how it is known to work, is in [`onboarding/project.md`](../onboarding/project.md). How it is built is decided in the records of [`docs/adr/README.md`](adr/README.md). This page cuts it into slices. A slice is a part that works from end to end and can be shown. Each slice becomes a card of [`BACKLOG.md`](../BACKLOG.md), of the type Component, when the slice before it is done.
-
-This page is a draft: the cut into slices and their order wait for the owner.
+What the first version is, and how it is known to work, is in [`onboarding/project.md`](../onboarding/project.md). How it is built is decided in the records of [`docs/adr/README.md`](adr/README.md). This page cuts it into slices. A slice is a part that works from end to end and can be shown. Each slice is a card of [`BACKLOG.md`](../BACKLOG.md), of the type Component: T10 to T17, in the order of the slices. The first is ready, and each of the others waits for the one before it.
 
 ## The slices
 
 | Slice | What it adds | What is shown at the end |
 |---|---|---|
-| 1. A message gets an answer | The webhook, the two queues, the sender and the server of the demo | A message from a phone gets a fixed answer, which says that an automated assistant wrote it. The same notification sent twice is answered once |
-| 2. Answers from the documents | The importer, the passages, the search by meaning and the model | Questions on the procedures of each country are answered with their source. A question that the documents do not answer gets "I do not know" |
-| 3. Answers from the table | The spreadsheets as tables, and the tool that asks them | "The next holiday in Galicia" is answered. A date is changed in the file, and the answer changes |
-| 4. It remembers, and it forgets | The persons, their facts, the first answer to a new person and the word that deletes | A person is known again in a later conversation. A second phone gets nothing of the first. The word BORRAR leaves nothing behind |
-| 5. The folder of Google Drive | The first real storage, read every minute | A cost is changed in a Google document, and about a minute later the answer changes. A file is retired, and its answers leave |
-| 6. Images | The media reader | A question sent as a photo is answered |
-| 7. The check, and the model that stays | Every case, the judge, the report and the three candidate models | The report of the check, with the model that stays and its mark |
-| 8. The demo opens | The line of the demo and what a prospect sees | A prospect writes to the number of the demo |
+| 1. A message gets an answer (T10) | The webhook, the two queues, the sender and the server of the demo | A message from a phone gets a fixed answer, which says that an automated assistant wrote it. The same notification sent twice is answered once |
+| 2. Answers from the documents (T11) | The importer, the passages, the search by meaning and the model | Questions on the procedures of each country are answered with their source. A question that the documents do not answer gets "I do not know" |
+| 3. Answers from the table (T12) | The spreadsheets as tables, and the tool that asks them | "The next holiday in Galicia" is answered. A date is changed in the file, and the answer changes |
+| 4. It remembers, and it forgets (T13) | The persons, their facts, the first answer to a new person and the word that deletes | A person is known again in a later conversation. A second phone gets nothing of the first. The word BORRAR leaves nothing behind |
+| 5. The folder of Google Drive (T14) | The first real storage, read every minute | A cost is changed in a Google document, and about a minute later the answer changes. A file is retired, and its answers leave |
+| 6. Images (T15) | The media reader | A question sent as a photo is answered |
+| 7. The check, and the model that stays (T16) | Every case, the judge, the report and the three candidate models | The report of the check, with the model that stays and its mark |
+| 8. The demo opens (T17) | The line of the demo and what a prospect sees | A prospect writes to the number of the demo |
 
 ```mermaid
 flowchart TD
@@ -43,7 +41,7 @@ The boxes on the sides are what a slice needs before it starts: the first is wri
 ### 1. A message gets an answer
 
 - **Builds:** the Maven project on Java 21 and Spring Boot 4 ([record 0002](adr/0002-java-spring-boot-spring-ai.md)). The webhook, with the check of Meta and the signature of each notification. The incoming queue, which knows a notification that arrives twice. The handler in its simplest form, with one fixed answer. The outgoing queue, the sender and the statuses. The kind of each answer, and the one clock ([record 0010](adr/0010-how-an-answer-is-judged-right.md)). The container image, and the three containers on the server ([record 0003](adr/0003-aws-ireland-one-server-for-the-demo.md)).
-- **Checked by:** the tests of the path, with the fake Cloud API and PostgreSQL in a container, inside the one command. The script by hand on a phone. The check that compares the architecture board with the code starts here ([record 0005](adr/0005-architecture-board-and-kanban.md)).
+- **Checked by:** the tests of the path, with the fake Cloud API, PostgreSQL in a container and notifications with made-up identifiers, inside the one command. The script by hand on a phone. The check that compares the architecture board with the code starts here ([record 0005](adr/0005-architecture-board-and-kanban.md)).
 - **Measured:** the memory that the service and PostgreSQL take on the server, and the kind of its processor.
 - **Needs first:** the server and its fixed address, the address record of `chatbot.adlanda.com`, the token and the App Secret of Meta in the file of secrets, and Docker on the machine that runs the tests.
 - **One thing to settle before it is shown on a phone:** the proof of concept found that an app that is not published only gets the test events of the dashboard ([`docs/proof-of-concept.md`](proof-of-concept.md)). So the app of Meta is published before this slice is shown, and what Meta asks for that is read then. If it asks for the address of a privacy notice, the notice of slice 4 is written here.
@@ -90,8 +88,8 @@ The boxes on the sides are what a slice needs before it starts: the first is wri
 
 ## Work that is not a slice
 
-- **The demo knowledge base.** Ten texts of procedures and two files of public holidays, written under `demo/` from official publications, with the legal notice of each site read first (record 0007). It is a card of its own, of the type Document. It runs beside slices 1 to 3.
-- **The cases.** About seventy, written from `demo/` (record 0010). They grow with the slices: those of the documents for slice 2, those of the table for slice 3, those of memory for slice 4, and all of them for slice 7.
+- **The demo knowledge base.** Ten texts of procedures and two files of public holidays, written under `demo/` from official publications, with the legal notice of each site read first (record 0007). It is the card T19, of the type Document, and it runs beside slices 1 to 3. The card also settles who checks the texts and the files again, and how often.
+- **The cases.** About seventy, written from `demo/` (record 0010). They grow with the slices: those of the documents for slice 2, those of the table for slice 3, those of memory for slice 4, and all of them for slice 7. Among them are a date and an amount written the Spanish way, a question that only makes sense with the one before it, and an exact name or code ([record 0011](adr/0011-how-the-table-and-the-documents-are-searched.md)).
 - **A "how it was made" page** for each slice, as its card asks.
 
 ## The version of Spring AI
@@ -99,6 +97,8 @@ The boxes on the sides are what a slice needs before it starts: the first is wri
 Record 0002 names Spring AI 2.0. Its line is still kept: version 2.0.3 came out on 20 November 2026, the same day as version 2.1.0, and Spring Boot 4.2.0 came out the day before [PROVEN: the releases of https://github.com/spring-projects/spring-ai and of https://github.com/spring-projects/spring-boot, read through the API of GitHub on 2026-12-02]. Slice 1 starts on the latest 2.0. Moving to 2.1 is weighed when slice 2 works, with its release notes read. It would be a correction of record 0002, and not a new decision.
 
 ## What the owner opens, and when
+
+These are the items of the card T18.
 
 | Before slice | What |
 |---|---|
@@ -108,7 +108,7 @@ Record 0002 names Spring AI 2.0. Its line is still kept: version 2.0.3 came out 
 | 5 | The project of Google Cloud, the service account of the demo with its key, and the folder of the demo |
 | 8 | The line of the demo. The clause of the terms of WhatsApp read (T05) |
 
-Before a first client, and not before any slice: whether Google asks for the verification of an app when a service account reads the folder of a client, how often the keys are rotated (record 0008), and the agreement on the data (record 0009).
+Before a first client, and not before any slice: whether Google asks for the verification of an app when a service account reads the folder of a client, how often the keys are rotated (record 0008), and the agreement on the data (record 0009). They are the card T20.
 
 ## What is not known yet
 

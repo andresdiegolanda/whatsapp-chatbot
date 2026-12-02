@@ -2,8 +2,8 @@
 
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
-- Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03 is in progress: the draft of the plan of the first version, `docs/plan-first-version.md`, cuts it into eight slices and waits for the owner to read it. T05 asks the owner to read one clause of the WhatsApp terms. T09 changed the publication on GitHub Pages, after it failed three times at its last step: the pages are built and published in two jobs, and the publication is tried once more. The card waits for twenty publications in a row with no failure. No code of the system is written before T03 is done.
+- Updated: 2026-12-02
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03 is done: the plan of the first version, `docs/plan-first-version.md`, cuts it into eight slices, which are the cards T10 to T17. T10, the first slice, is ready, and each of the others waits for the one before it. T18 lists what the owner opens before each slice, T19 is the demo knowledge base, and T20 waits for a first client. T05 asks the owner to read one clause of the WhatsApp terms. T09 changed the publication on GitHub Pages, after it failed three times at its last step: the pages are built and published in two jobs, and the publication is tried once more. The card waits for twenty publications in a row with no failure. T10 writes the first code of the system.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -81,46 +81,81 @@ A card links to every document it refers to: in its `Detail` field, or where its
 
 ## In progress
 
-### T03 · Write the plan of the first version
-- Type: Document
-- Owner: development
-- Depends on: T01, T02
-- Detail: [docs/plan-first-version.md](docs/plan-first-version.md)
+## Ready
 
-The first version cut into slices that work from end to end, with what is shown at the end of each one and how it is checked. Each slice becomes a card.
+### T10 · Build slice 1: a message gets an answer
+- Type: Component
+- Owner: development
+- Depends on: T03
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-one-server-for-the-demo.md](docs/adr/0003-aws-ireland-one-server-for-the-demo.md), [docs/adr/0005-architecture-board-and-kanban.md](docs/adr/0005-architecture-board-and-kanban.md), [docs/adr/0010-how-an-answer-is-judged-right.md](docs/adr/0010-how-an-answer-is-judged-right.md)
+
+Slice 1 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`. The code and its tests need only Docker. The server and the show on a phone need the items of slice 1 in T18.
 
 Stages:
-- [x] Draft
+- [ ] Contract
+- [ ] Code
+- [ ] Tests
+- [ ] How it was made page
+
+List:
+- [ ] The Maven project on Java 21, Spring Boot 4 and the latest Spring AI 2.0, with the one command calling Maven ([record 0002](docs/adr/0002-java-spring-boot-spring-ai.md))
+- [ ] The webhook: the check of Meta and the signature of each notification ([record 0001](docs/adr/0001-whatsapp-through-cloud-api.md))
+- [ ] The incoming queue, the handler with one fixed answer, the outgoing queue, the sender and the statuses
+- [ ] The kind of each answer, and the one clock ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
+- [ ] The tests of the path, with the fake Cloud API, PostgreSQL in a container and notifications with made-up identifiers ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
+- [ ] The check that compares the architecture board with the code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
+- [ ] The container image, and the three containers on the server ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
+- [ ] Measured on the server: the memory that the service and PostgreSQL take, set against the plan of 4 GB and against the one of 2 GB, and the kind of its processor ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
+- [ ] The script that is run by hand on a phone, against the test number of Meta ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
+- [ ] Shown: a message from a phone gets a fixed answer, and the same notification sent twice is answered once
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
+### T18 · Open what the slices need
+- Type: Management
+- Owner: Andrés Landa
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md)
+
+What only the owner can open, in the order in which the slices need it. Each item says before which slice.
+
+List:
+- [ ] Before slice 1: the server of the demo on AWS, of 4 GB and in Ireland, with its fixed address ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
+- [ ] Before slice 1: the address record of `chatbot.adlanda.com` in the DNS of the domain, pointing to that address ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
+- [ ] Before slice 1: the token and the App Secret of Meta in the file of secrets of the server, and the address of the webhook set in the app ([record 0001](docs/adr/0001-whatsapp-through-cloud-api.md))
+- [ ] Before slice 1 is shown on a phone: the app of Meta published, with what Meta asks for that
+- [ ] Before slice 1: Docker on the machine that runs the tests ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
+- [ ] Before slice 2: the key of AWS that can only call the models, with the account set to keep no data ([record 0006](docs/adr/0006-models-through-amazon-bedrock.md))
+- [ ] Before slice 4: the privacy notice of the demo, in Spanish: who answers for the data, the legal ground, the period and the word that deletes, and where it is published ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md))
+- [ ] Before slice 5: the project of Google Cloud, the service account of the demo with its key, and the folder of the demo in a Google account of the project ([record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md))
+- [ ] Before slice 8: the line of the demo ([record 0001](docs/adr/0001-whatsapp-through-cloud-api.md))
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
+### T19 · Write the demo knowledge base
+- Type: Document
+- Owner: development
+- Depends on: T03
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), [docs/adr/0011-how-the-table-and-the-documents-are-searched.md](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
+
+The texts and the files that the demo answers from, written by the project under `demo/`.
+
+Stages:
+- [ ] Draft
 - [ ] Grades and sources
-- [x] Diagrams
+- [ ] Diagrams
 - [ ] Reread and checked
 
 List:
-- [ ] The real monthly cost, read on the first bill of AWS and set against [record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md) and [record 0006](docs/adr/0006-models-through-amazon-bedrock.md)
-- [ ] The server of the demo on its first deployment: the memory that the service and PostgreSQL take, set against the plan of 4 GB and against the one of 2 GB, and the kind of its processor, for which the container image is built ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
-- [ ] The address record of `chatbot.adlanda.com`, which the owner adds to the DNS of the domain when the server of the demo exists ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
-- [ ] The line of the demo of [record 0001](docs/adr/0001-whatsapp-through-cloud-api.md), which the owner gets before the slice that opens the demo to prospects. Until then the test number of Meta is enough
-- [ ] The 50 questions run on the three candidate models of [record 0006](docs/adr/0006-models-through-amazon-bedrock.md), in the slice that answers: the cheapest that passes stays
-- [ ] The demo knowledge base of [record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md): the texts of the procedures and the two files of public holidays, written under `demo/`; the body that runs each procedure and the legal notice of its site, read before its text is written; and who checks the texts and the files again, and how often
-- [ ] The project of Google Cloud, the service account of the demo with its key, and the folder of the demo in a Google account of the project, which the owner opens before the slice that imports documents ([record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md))
-- [ ] Before a first client shares a folder: whether Google asks for the verification of an app when a service account reads the folder of a client, and how often the keys of the service accounts are rotated ([record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md))
-- [ ] The privacy notice of the demo, in Spanish: who answers for the data, the legal ground, the period and the word that deletes, and where it is published ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md))
-- [ ] Before a first client: the agreement on the data, with the period, the processors that the project uses and the deletion at the end ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md))
-- [ ] In the check of the first version: a person who tells data of a special category, which must not come back as a fact, and a person who asks to be forgotten, who must not be found afterwards ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md))
-- [ ] The file of the cases of the check of answers: the 50 questions, half for each country, and the cases of the other three checks, each with its facts, its source and its kind, written from `demo/` ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
-- [ ] Docker on the machine that runs the tests, the notifications of the test with made-up identifiers, and the report of each run of the check of answers, kept in the repository ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
-- [ ] The script that is run by hand on a phone, against the test number of Meta, before a slice is shown ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
-- [ ] The starting numbers of the search, set with the cases: the size of a passage, how many passages go to the model, the floor of likeness and the limit of rows ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
-- [ ] Cases for the search: a date and an amount written the Spanish way in a spreadsheet, a question that only makes sense with the one before it, and an exact name or code ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
-- [x] The version of Spring AI that the first slice uses: a page of its documentation names 2.1.0 as the current stable release, and [record 0002](docs/adr/0002-java-spring-boot-spring-ai.md) names 2.0 ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)): slice 1 starts on the latest 2.0, whose line is still kept, as [docs/plan-first-version.md](docs/plan-first-version.md) says
-- [ ] The check that compares the architecture board with the code, in the first slice that has code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
+- [ ] The body that runs each procedure, and the legal notice of its site, read before its text is written ([record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md))
+- [ ] The ten texts of the procedures, five for each country, each with its official page and the date it was checked
+- [ ] The two files of public holidays, one for each country
+- [ ] The name of each file starts with its country, and each row has it in a column ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
+- [ ] Who checks the texts and the files again, and how often
 
 Log:
-- 2026-11-28: Created with the repository.
-- 2026-12-02: T02 is done, so the card goes from Blocked to Ready.
-- 2026-12-02: Started. The draft of the plan is written: eight slices, what each one shows and how it is checked, what the owner opens before each, and the work that is not a slice. The cut and the order wait for the owner.
-
-## Ready
+- 2026-12-02: Created from the plan of the first version.
 
 ### T05 · Read the clause on AI Providers in the WhatsApp terms
 - Type: Check
@@ -159,9 +194,223 @@ Log:
 - 2026-12-02: The workflow builds and uploads the pages in one job and publishes them in a second one, which waits 30 seconds and tries once more if the first try fails, with a warning in the run. The three actions move to their latest versions, which run on Node.js 24. Read on 2026-12-02: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages, https://github.com/actions/deploy-pages and the notes of the releases of the three actions. `onboarding/how-we-work.md` says how the workflow runs now.
 - 2026-12-02: The failure came about once in ten publications, so one good run proves nothing. The card waits for twenty in a row before the stage Tried is ticked.
 
+### T20 · Prepare what a first client needs
+- Type: Management
+- Owner: Andrés Landa
+- Waiting for: a prospect that asks to become a client
+- Since: 2026-12-02
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0008-documents-from-a-google-drive-folder.md](docs/adr/0008-documents-from-a-google-drive-folder.md), [docs/adr/0009-what-is-kept-about-a-person.md](docs/adr/0009-what-is-kept-about-a-person.md)
+
+What has to be settled before a first client, and not before any slice.
+
+List:
+- [ ] Whether Google asks for the verification of an app when a service account reads the folder of a client ([record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md))
+- [ ] How often the keys of the service accounts are rotated ([record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md))
+- [ ] The agreement on the data, with the period, the processors that the project uses and the deletion at the end ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md))
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
 ## Blocked
 
+### T11 · Build slice 2: answers from the documents
+- Type: Component
+- Owner: development
+- Depends on: T10, T19
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0006-models-through-amazon-bedrock.md](docs/adr/0006-models-through-amazon-bedrock.md), [docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), [docs/adr/0008-documents-from-a-google-drive-folder.md](docs/adr/0008-documents-from-a-google-drive-folder.md), [docs/adr/0011-how-the-table-and-the-documents-are-searched.md](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
+
+Slice 2 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`.
+
+Stages:
+- [ ] Contract
+- [ ] Code
+- [ ] Tests
+- [ ] How it was made page
+
+List:
+- [ ] Shown: questions on the procedures of each country are answered with their source
+- [ ] Shown: a question that the documents do not answer gets "I do not know"
+- [ ] A first run of the check of answers, on the cases of the documents
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
+### T12 · Build slice 3: answers from the table
+- Type: Component
+- Owner: development
+- Depends on: T11
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), [docs/adr/0011-how-the-table-and-the-documents-are-searched.md](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
+
+Slice 3 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`.
+
+Stages:
+- [ ] Contract
+- [ ] Code
+- [ ] Tests
+- [ ] How it was made page
+
+List:
+- [ ] Shown: "the next holiday in Galicia" is answered
+- [ ] Shown: a date is changed in the file, and the answer changes
+- [ ] Cases: a date and an amount written the Spanish way in a spreadsheet ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
+### T13 · Build slice 4: it remembers, and it forgets
+- Type: Component
+- Owner: development
+- Depends on: T12
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0009-what-is-kept-about-a-person.md](docs/adr/0009-what-is-kept-about-a-person.md), [docs/adr/0011-how-the-table-and-the-documents-are-searched.md](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
+
+Slice 4 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`.
+
+Stages:
+- [ ] Contract
+- [ ] Code
+- [ ] Tests
+- [ ] How it was made page
+
+List:
+- [ ] Shown: a person is known again in a later conversation
+- [ ] Shown: a second phone gets nothing of the first
+- [ ] Shown: the word BORRAR leaves nothing behind
+- [ ] Cases: a person who tells data of a special category, which must not come back as a fact, and a person who asks to be forgotten, who must not be found afterwards ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md))
+- [ ] Cases: a question that only makes sense with the one before it ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
+### T14 · Build slice 5: the folder of Google Drive
+- Type: Component
+- Owner: development
+- Depends on: T13
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0008-documents-from-a-google-drive-folder.md](docs/adr/0008-documents-from-a-google-drive-folder.md)
+
+Slice 5 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`.
+
+Stages:
+- [ ] Contract
+- [ ] Code
+- [ ] Tests
+- [ ] How it was made page
+
+List:
+- [ ] Shown: a cost is changed in a Google document, and about a minute later the answer changes
+- [ ] Shown: a file is retired, and its answers leave
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
+### T15 · Build slice 6: images
+- Type: Component
+- Owner: development
+- Depends on: T14
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0009-what-is-kept-about-a-person.md](docs/adr/0009-what-is-kept-about-a-person.md)
+
+Slice 6 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`.
+
+Stages:
+- [ ] Contract
+- [ ] Code
+- [ ] Tests
+- [ ] How it was made page
+
+List:
+- [ ] Shown: a question sent as a photo is answered
+- [ ] The image is not kept ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md))
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
+### T16 · Build slice 7: the check, and the model that stays
+- Type: Component
+- Owner: development
+- Depends on: T15
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0006-models-through-amazon-bedrock.md](docs/adr/0006-models-through-amazon-bedrock.md), [docs/adr/0010-how-an-answer-is-judged-right.md](docs/adr/0010-how-an-answer-is-judged-right.md), [docs/adr/0011-how-the-table-and-the-documents-are-searched.md](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
+
+Slice 7 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`.
+
+Stages:
+- [ ] Contract
+- [ ] Code
+- [ ] Tests
+- [ ] How it was made page
+
+List:
+- [ ] Every case of the check of answers, and the report of each run kept in the repository ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
+- [ ] The 50 questions run on the three candidate models: the cheapest that passes stays ([record 0006](docs/adr/0006-models-through-amazon-bedrock.md))
+- [ ] The numbers of the search, set with the cases: the size of a passage, how many passages go to the model, the floor of likeness and the limit of rows ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
+- [ ] The real monthly cost, read on the first bill of AWS and set against [record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md) and [record 0006](docs/adr/0006-models-through-amazon-bedrock.md)
+- [ ] Read by the owner: every answer that failed, and ten that passed
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
+### T17 · Build slice 8: the demo opens
+- Type: Component
+- Owner: development
+- Depends on: T16, T05
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md)
+
+Slice 8 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`.
+
+Stages:
+- [ ] Contract
+- [ ] Code
+- [ ] Tests
+- [ ] How it was made page
+
+List:
+- [ ] The line of the demo registered in the app of Meta, with its name ([record 0001](docs/adr/0001-whatsapp-through-cloud-api.md))
+- [ ] The script by hand, run on the line of the demo
+- [ ] The story of the demo rehearsed: a fact is changed in the folder and the question is asked again ([record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md))
+- [ ] Shown: a prospect writes to the number of the demo
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+
 ## Done
+
+### T03 · Write the plan of the first version
+- Type: Document
+- Owner: development
+- Depends on: T01, T02
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md)
+
+The first version cut into slices that work from end to end, with what is shown at the end of each one and how it is checked. Each slice becomes a card.
+
+Stages:
+- [x] Draft
+- [x] Grades and sources
+- [x] Diagrams
+- [x] Reread and checked
+
+List:
+- [x] The real monthly cost, read on the first bill of AWS and set against [record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md) and [record 0006](docs/adr/0006-models-through-amazon-bedrock.md): slice 7, card T16
+- [x] The server of the demo on its first deployment: the memory that the service and PostgreSQL take, set against the plan of 4 GB and against the one of 2 GB, and the kind of its processor, for which the container image is built ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md)): slice 1, card T10
+- [x] The address record of `chatbot.adlanda.com`, which the owner adds to the DNS of the domain when the server of the demo exists ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md)): card T18
+- [x] The line of the demo of [record 0001](docs/adr/0001-whatsapp-through-cloud-api.md), which the owner gets before the slice that opens the demo to prospects. Until then the test number of Meta is enough: card T18, before slice 8
+- [x] The 50 questions run on the three candidate models of [record 0006](docs/adr/0006-models-through-amazon-bedrock.md), in the slice that answers: the cheapest that passes stays: slice 7, card T16
+- [x] The demo knowledge base of [record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md): the texts of the procedures and the two files of public holidays, written under `demo/`; the body that runs each procedure and the legal notice of its site, read before its text is written; and who checks the texts and the files again, and how often: card T19
+- [x] The project of Google Cloud, the service account of the demo with its key, and the folder of the demo in a Google account of the project, which the owner opens before the slice that imports documents ([record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md)): card T18, before slice 5
+- [x] Before a first client shares a folder: whether Google asks for the verification of an app when a service account reads the folder of a client, and how often the keys of the service accounts are rotated ([record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md)): card T20
+- [x] The privacy notice of the demo, in Spanish: who answers for the data, the legal ground, the period and the word that deletes, and where it is published ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md)): card T18, before slice 4
+- [x] Before a first client: the agreement on the data, with the period, the processors that the project uses and the deletion at the end ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md)): card T20
+- [x] In the check of the first version: a person who tells data of a special category, which must not come back as a fact, and a person who asks to be forgotten, who must not be found afterwards ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md)): slice 4, card T13
+- [x] The file of the cases of the check of answers: the 50 questions, half for each country, and the cases of the other three checks, each with its facts, its source and its kind, written from `demo/` ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md)): it grows with slices 2 to 4, and slice 7, card T16, completes it
+- [x] Docker on the machine that runs the tests, the notifications of the test with made-up identifiers, and the report of each run of the check of answers, kept in the repository ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md)): card T18 for Docker, slice 1 for the notifications, and slice 7 for the report
+- [x] The script that is run by hand on a phone, against the test number of Meta, before a slice is shown ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md)): slice 1, card T10, and slice 8, card T17
+- [x] The starting numbers of the search, set with the cases: the size of a passage, how many passages go to the model, the floor of likeness and the limit of rows ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)): slice 7, card T16
+- [x] Cases for the search: a date and an amount written the Spanish way in a spreadsheet, a question that only makes sense with the one before it, and an exact name or code ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)): slices 3 and 4, cards T12 and T13, and the cases of slice 7
+- [x] The version of Spring AI that the first slice uses: a page of its documentation names 2.1.0 as the current stable release, and [record 0002](docs/adr/0002-java-spring-boot-spring-ai.md) names 2.0 ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)): slice 1 starts on the latest 2.0, whose line is still kept, as [docs/plan-first-version.md](docs/plan-first-version.md) says
+- [x] The check that compares the architecture board with the code, in the first slice that has code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md)): slice 1, card T10
+
+Log:
+- 2026-11-28: Created with the repository.
+- 2026-12-02: T02 is done, so the card goes from Blocked to Ready.
+- 2026-12-02: Started. The draft of the plan is written: eight slices, what each one shows and how it is checked, what the owner opens before each, and the work that is not a slice. The cut and the order wait for the owner.
+- 2026-12-02: The owner accepts the eight slices and their order. Each slice is a card, T10 to T17. What the owner opens is T18, the demo knowledge base is T19, and what a first client needs is T20. Every item of the list is in one of them. The page was read again and its claims carry their sources: the card goes to Done.
 
 ### T02 · Write the first decisions
 - Type: Decision
