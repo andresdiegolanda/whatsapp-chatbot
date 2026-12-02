@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-01
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03, the plan of the first version, is ready to start. T05 asks the owner to read one clause of the WhatsApp terms. T09 asks to make the publication on GitHub Pages hold, after it failed three times at its last step. No code of the system is written before T03 is done.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03, the plan of the first version, is ready to start. T05 asks the owner to read one clause of the WhatsApp terms. T09 changed the publication on GitHub Pages, after it failed three times at its last step: the pages are built and published in two jobs, and the publication is tried once more. The card waits for twenty publications in a row with no failure. No code of the system is written before T03 is done.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -93,27 +93,6 @@ The official page of the WhatsApp Business Solution Terms does not let a program
 Log:
 - 2026-11-28: Created with record 0001.
 
-### T09 · Make the publication on GitHub Pages hold
-- Type: Tool
-- Owner: development
-- Detail: [.github/workflows/publish.yml](.github/workflows/publish.yml), [docs/adr/0005-architecture-board-and-kanban.md](docs/adr/0005-architecture-board-and-kanban.md)
-
-The workflow that publishes the kanban and the architecture board failed twice at its last step, "Publish on GitHub Pages", with the pages built and the artifact uploaded: on the push of `2ccc93a`, on 2026-12-01, and on the push of `1647ac5`, on 2026-12-02. The step said that no artifact named "github-pages" was found for the run, and that fetching the metadata of the artifact failed. The first time, running the job again at once failed too, and the next push published. Until a push publishes, the pages show the state before.
-
-Stages:
-- [ ] Written
-- [ ] Tried
-- [ ] Documented
-
-List:
-- [ ] Why the step does not find the artifact that the step before it uploaded, read in the documentation of `actions/deploy-pages` and of `actions/upload-pages-artifact`
-- [ ] The workflow tries the step again, or builds and publishes in two jobs, whichever that documentation supports
-- [ ] The runner warns that `actions/configure-pages@v5` and `actions/deploy-pages@v4` target Node.js 20, which is deprecated: versions that do not
-
-Log:
-- 2026-12-02: Created after the second failure.
-- 2026-12-02: A third failure, on the push of `9c438fa`, at the same step and with the same message. The pages stayed one push behind until the next push.
-
 ### T03 · Write the plan of the first version
 - Type: Document
 - Owner: development
@@ -152,6 +131,31 @@ Log:
 - 2026-12-02: T02 is done, so the card goes from Blocked to Ready.
 
 ## Waiting
+
+### T09 · Make the publication on GitHub Pages hold
+- Type: Tool
+- Owner: development
+- Waiting for: twenty publications in a row with no failed run, which is what tells that the change holds
+- Since: 2026-12-02
+- Detail: [.github/workflows/publish.yml](.github/workflows/publish.yml), [docs/adr/0005-architecture-board-and-kanban.md](docs/adr/0005-architecture-board-and-kanban.md)
+
+The workflow that publishes the kanban and the architecture board failed twice at its last step, "Publish on GitHub Pages", with the pages built and the artifact uploaded: on the push of `2ccc93a`, on 2026-12-01, and on the push of `1647ac5`, on 2026-12-02. The step said that no artifact named "github-pages" was found for the run, and that fetching the metadata of the artifact failed. The first time, running the job again at once failed too, and the next push published. Until a push publishes, the pages show the state before.
+
+Stages:
+- [x] Written
+- [ ] Tried
+- [x] Documented
+
+List:
+- [x] Why the step does not find the artifact that the step before it uploaded, read in the documentation of `actions/deploy-pages` and of `actions/upload-pages-artifact`: it does not say. It lets the pages be uploaded in the same job, and the error itself asks to run the deployment again later
+- [x] The workflow tries the step again, or builds and publishes in two jobs, whichever that documentation supports: both. The documentation of GitHub and of the action publish in a job of its own, after the one that builds
+- [x] The runner warns that `actions/configure-pages@v5` and `actions/deploy-pages@v4` target Node.js 20, which is deprecated: versions that do not. They are `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5` and `actions/deploy-pages@v5`
+
+Log:
+- 2026-12-02: Created after the second failure.
+- 2026-12-02: A third failure, on the push of `9c438fa`, at the same step and with the same message. The pages stayed one push behind until the next push.
+- 2026-12-02: The workflow builds and uploads the pages in one job and publishes them in a second one, which waits 30 seconds and tries once more if the first try fails, with a warning in the run. The three actions move to their latest versions, which run on Node.js 24. Read on 2026-12-02: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages, https://github.com/actions/deploy-pages and the notes of the releases of the three actions. `onboarding/how-we-work.md` says how the workflow runs now.
+- 2026-12-02: The failure came about once in ten publications, so one good run proves nothing. The card waits for twenty in a row before the stage Tried is ticked.
 
 ## Blocked
 

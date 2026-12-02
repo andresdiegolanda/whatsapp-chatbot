@@ -1,5 +1,7 @@
 # Publishes the kanban and the architecture board on GitHub Pages, after every push to main (record 0005).
-# It tries the tools and builds the pages from BACKLOG.md and docs/architecture-board/system.json.
+# The first job tries the tools, builds the pages from BACKLOG.md and docs/architecture-board/system.json,
+# and uploads them. The second job publishes what the first one uploaded. If the publication fails,
+# it waits and tries once more: the step failed now and then with the pages already uploaded (card T09).
 # It writes nothing to the repository: the pages are not versioned. When it fails, GitHub tells the owner.
 name: publish
 
@@ -18,22 +20,38 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Try the tools
         run: python3 tools/tests/test_boards.py
       - name: Build the site
         run: python3 tools/build_site.py "$RUNNER_TEMP/site"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/site
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}
+    steps:
       - name: Publish on GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait before the second try
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          echo "::warning::The first try to publish failed. Waiting 30 seconds and trying once more."
+          sleep 30
+      - name: Publish on GitHub Pages, second try
+        id: again
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5

@@ -135,7 +135,7 @@ It has to end with "All good". It is the checker: if something fails, it says wh
 
 When the project has a system, one Python program runs the checker, the tests and a start from nothing, and that program becomes the one command. It is never a shell script: with Windows line endings a shell script can end well without having checked anything. For the same reason every text file has LF on every machine, which `.gitattributes` sets.
 
-GitHub runs the same command again after every push to `main`, with the workflow in `.github/workflows/check.yml`. A second workflow, `.github/workflows/publish.yml`, tries the tools of the pages, builds the site and publishes it. It is the same control on a clean machine, and not another one. It writes nothing to the repository: the result is the mark beside the commit, and when it fails GitHub tells the owner.
+GitHub runs the same command again after every push to `main`, with the workflow in `.github/workflows/check.yml`. A second workflow, `.github/workflows/publish.yml`, tries the tools of the pages and builds the site in one job, and publishes it in a second job, which tries once more if the publication fails. It is the same control on a clean machine, and not another one. It writes nothing to the repository: the result is the mark beside the commit, and when it fails GitHub tells the owner.
 
 ## When a session ends
 
