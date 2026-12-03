@@ -188,4 +188,16 @@ flowchart TD
 
 When it fails, what each line names is fixed and it is run again. A push does not go out with it failing.
 
-When the project has a system, one Python program runs the checker, the tests and a start from nothing, and it takes the place of the checker in this list.
+The project has a system since slice 1. So what is run at each of these moments is the one command, `python tools/one.py`, which runs the checker first.
+
+## `one.py`, the one command
+
+```sh
+python tools/one.py
+```
+
+It runs the checker, then `board_code.py`, then the tests of the system with Maven, and it ends with `All good` or with code 1. The tests start the whole service from nothing on an empty database, so they need Java 21, Maven and Docker running. Without one of them it says which, and fails. On Windows it makes Maven trust the certificates that Windows trusts: a machine whose antivirus reads the HTTPS traffic cannot download a library otherwise.
+
+## `board_code.py`, the board against the code
+
+It fails when the architecture board and the code disagree. A part of the service is the package of the same name under `src/main/java/com/adlanda/chatbot/`, and a table whose object is `db/NAME` is the table `NAME` that a migration creates. Each one is implemented on the board when, and only when, the code has it. A package or a table that the board does not know is a problem too. It does not check whether the code does what an arrow says: that is still read by hand. Its tests are in `tools/tests/test_board_code.py`.

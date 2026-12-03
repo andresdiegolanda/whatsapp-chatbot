@@ -27,7 +27,7 @@ The technical terms of the project. One is added the first time it comes up in a
 | Knowledge base | The documents that a client provides. The assistant answers from what is in them |
 | Managed setup | The system on services that AWS looks after: the service on ECS Express Mode and the database on RDS. It starts with the first paying client ([record 0003](../docs/adr/0003-aws-ireland-one-server-for-the-demo.md)) |
 | Memory | What the system keeps of each person: the history of their conversations and the facts they shared |
-| One command | The one program that proves everything a program can prove here. It is run before every push |
+| One command | `tools/one.py`: the one program that proves everything a program can prove here, which is the documents, the board against the code and the tests of the system. It is run before every push |
 | Owner | Who decides in the project, and whose the keys and the accesses are |
 | Passage | A piece of a document, small enough to be compared by meaning with a question and to be given to a model ([record 0011](../docs/adr/0011-how-the-table-and-the-documents-are-searched.md)) |
 | Person | Someone who writes to a client on WhatsApp. Not the client, which is the company |

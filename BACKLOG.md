@@ -2,8 +2,8 @@
 
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
-- Updated: 2026-12-02
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03 is done: the plan of the first version, `docs/plan-first-version.md`, cuts it into eight slices, which are the cards T10 to T17. T10, the first slice, is ready, and each of the others waits for the one before it. T18 lists what the owner opens before each slice, T19 is the demo knowledge base, and T20 waits for a first client. T05 asks the owner to read one clause of the WhatsApp terms. T09 changed the publication on GitHub Pages, after it failed three times at its last step: the pages are built and published in two jobs, and the publication is tried once more. The card waits for twenty publications in a row with no failure. T10 writes the first code of the system.
+- Updated: 2026-12-03
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03 is done: the plan of the first version, `docs/plan-first-version.md`, cuts it into eight slices, which are the cards T10 to T17. T10, the first slice, is ready, and each of the others waits for the one before it. T18 lists what the owner opens before each slice, T19 is the demo knowledge base, and T20 waits for a first client. T05 asks the owner to read one clause of the WhatsApp terms. T09 changed the publication on GitHub Pages, after it failed three times at its last step: the pages are built and published in two jobs, and the publication is tried once more. The card waits for twenty publications in a row with no failure. The code of slice 1 is written and tested (T10): the webhook, the two queues, the handler with one fixed answer and the sender, with `docs/slice-1-contract.md` as its contract. The one command is now `python tools/one.py`. T10 waits for the server of the demo and the keys of Meta, which are in T18.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -83,35 +83,6 @@ A card links to every document it refers to: in its `Detail` field, or where its
 
 ## Ready
 
-### T10 · Build slice 1: a message gets an answer
-- Type: Component
-- Owner: development
-- Depends on: T03
-- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-one-server-for-the-demo.md](docs/adr/0003-aws-ireland-one-server-for-the-demo.md), [docs/adr/0005-architecture-board-and-kanban.md](docs/adr/0005-architecture-board-and-kanban.md), [docs/adr/0010-how-an-answer-is-judged-right.md](docs/adr/0010-how-an-answer-is-judged-right.md)
-
-Slice 1 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`. The code and its tests need only Docker. The server and the show on a phone need the items of slice 1 in T18.
-
-Stages:
-- [ ] Contract
-- [ ] Code
-- [ ] Tests
-- [ ] How it was made page
-
-List:
-- [ ] The Maven project on Java 21, Spring Boot 4 and the latest Spring AI 2.0, with the one command calling Maven ([record 0002](docs/adr/0002-java-spring-boot-spring-ai.md))
-- [ ] The webhook: the check of Meta and the signature of each notification ([record 0001](docs/adr/0001-whatsapp-through-cloud-api.md))
-- [ ] The incoming queue, the handler with one fixed answer, the outgoing queue, the sender and the statuses
-- [ ] The kind of each answer, and the one clock ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
-- [ ] The tests of the path, with the fake Cloud API, PostgreSQL in a container and notifications with made-up identifiers ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
-- [ ] The check that compares the architecture board with the code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
-- [ ] The container image, and the three containers on the server ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
-- [ ] Measured on the server: the memory that the service and PostgreSQL take, set against the plan of 4 GB and against the one of 2 GB, and the kind of its processor ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
-- [ ] The script that is run by hand on a phone, against the test number of Meta ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
-- [ ] Shown: a message from a phone gets a fixed answer, and the same notification sent twice is answered once
-
-Log:
-- 2026-12-02: Created from the plan of the first version.
-
 ### T18 · Open what the slices need
 - Type: Management
 - Owner: Andrés Landa
@@ -124,7 +95,7 @@ List:
 - [ ] Before slice 1: the address record of `chatbot.adlanda.com` in the DNS of the domain, pointing to that address ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
 - [ ] Before slice 1: the token and the App Secret of Meta in the file of secrets of the server, and the address of the webhook set in the app ([record 0001](docs/adr/0001-whatsapp-through-cloud-api.md))
 - [ ] Before slice 1 is shown on a phone: the app of Meta published, with what Meta asks for that
-- [ ] Before slice 1: Docker on the machine that runs the tests ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
+- [x] Before slice 1: Docker on the machine that runs the tests ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md)): Docker 29.1.3 ran the tests on that machine on 2026-12-03
 - [ ] Before slice 2: the key of AWS that can only call the models, with the account set to keep no data ([record 0006](docs/adr/0006-models-through-amazon-bedrock.md))
 - [ ] Before slice 4: the privacy notice of the demo, in Spanish: who answers for the data, the legal ground, the period and the word that deletes, and where it is published ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md))
 - [ ] Before slice 5: the project of Google Cloud, the service account of the demo with its key, and the folder of the demo in a Google account of the project ([record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md))
@@ -168,6 +139,40 @@ Log:
 - 2026-11-28: Created with record 0001.
 
 ## Waiting
+
+### T10 · Build slice 1: a message gets an answer
+- Type: Component
+- Owner: development
+- Depends on: T03
+- Waiting for: the server of the demo and the keys of Meta, which are the items of slice 1 in T18
+- Since: 2026-12-03
+- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/slice-1-contract.md](docs/slice-1-contract.md), [docs/adr/0001-whatsapp-through-cloud-api.md](docs/adr/0001-whatsapp-through-cloud-api.md), [docs/adr/0002-java-spring-boot-spring-ai.md](docs/adr/0002-java-spring-boot-spring-ai.md), [docs/adr/0003-aws-ireland-one-server-for-the-demo.md](docs/adr/0003-aws-ireland-one-server-for-the-demo.md), [docs/adr/0005-architecture-board-and-kanban.md](docs/adr/0005-architecture-board-and-kanban.md), [docs/adr/0010-how-an-answer-is-judged-right.md](docs/adr/0010-how-an-answer-is-judged-right.md)
+
+Slice 1 of the plan of the first version. What it builds, how it is checked and what it needs first are in `docs/plan-first-version.md`. The code and its tests need only Docker. The server and the show on a phone need the items of slice 1 in T18.
+
+Stages:
+- [x] Contract
+- [ ] Code
+- [x] Tests
+- [ ] How it was made page
+
+List:
+- [x] The Maven project on Java 21, Spring Boot 4 and the latest Spring AI 2.0, with the one command calling Maven ([record 0002](docs/adr/0002-java-spring-boot-spring-ai.md))
+- [x] The webhook: the check of Meta and the signature of each notification ([record 0001](docs/adr/0001-whatsapp-through-cloud-api.md))
+- [x] The incoming queue, the handler with one fixed answer, the outgoing queue, the sender and the statuses
+- [x] The kind of each answer, and the one clock ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
+- [x] The tests of the path, with the fake Cloud API, PostgreSQL in a container and notifications with made-up identifiers ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
+- [x] The check that compares the architecture board with the code ([record 0005](docs/adr/0005-architecture-board-and-kanban.md))
+- [ ] The container image, and the three containers on the server ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
+- [ ] Measured on the server: the memory that the service and PostgreSQL take, set against the plan of 4 GB and against the one of 2 GB, and the kind of its processor ([record 0003](docs/adr/0003-aws-ireland-one-server-for-the-demo.md))
+- [ ] The script that is run by hand on a phone, against the test number of Meta ([record 0010](docs/adr/0010-how-an-answer-is-judged-right.md))
+- [ ] Shown: a message from a phone gets a fixed answer, and the same notification sent twice is answered once
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+- 2026-12-03: Started. The contract is `docs/slice-1-contract.md`. The service is written on Spring Boot 4.1.3: the webhook, the incoming queue, the handler with one fixed answer, the outgoing queue, the sender and the statuses. Nine tests of the path pass, with a fake Cloud API and PostgreSQL in a container.
+- 2026-12-03: The one command is now `python tools/one.py`: the checker, `tools/board_code.py`, which compares the board with the code, and the tests. The workflow of GitHub runs it with Java 21.
+- 2026-12-03: The stage Code stays open: the container image and the file of the three containers are not written yet. They, the measurement and the script by hand need the server. The card waits for it.
 
 ### T09 · Make the publication on GitHub Pages hold
 - Type: Tool

@@ -12,3 +12,6 @@ __pycache__/
 kanban/index.html
 docs/architecture-board/*.html
 !docs/architecture-board/template.html
+
+# What Maven builds
+target/

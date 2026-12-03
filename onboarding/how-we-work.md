@@ -128,12 +128,12 @@ The same ritual for everything makes small things expensive: that is why the siz
 After every write the file is read again and the change is checked. Before anything is handed over, the one command is run:
 
 ```sh
-python tools/check.py
+python tools/one.py
 ```
 
-It has to end with "All good". It is the checker: if something fails, it says where and ends with code 1. What it checks, what it leaves alone and what it does not check are in [tools/README.md](../tools/README.md).
+It has to end with "All good". It runs three things in order: the checker of the documents, `tools/check.py`; the check of the architecture board against the code, `tools/board_code.py`; and the tests of the system, with Maven, which start the whole service from nothing on an empty database. If something fails, it says where and ends with code 1. The tests need Java 21, Maven and Docker running. On a machine without them the one command says so and fails: then the checker alone is run, `python tools/check.py`, and what is handed over says that the tests were not run. What each program checks, what it leaves alone and what it does not check are in [tools/README.md](../tools/README.md).
 
-When the project has a system, one Python program runs the checker, the tests and a start from nothing, and that program becomes the one command. It is never a shell script: with Windows line endings a shell script can end well without having checked anything. For the same reason every text file has LF on every machine, which `.gitattributes` sets.
+The one command is a Python program, and never a shell script: with Windows line endings a shell script can end well without having checked anything. For the same reason every text file has LF on every machine, which `.gitattributes` sets.
 
 GitHub runs the same command again after every push to `main`, with the workflow in `.github/workflows/check.yml`. A second workflow, `.github/workflows/publish.yml`, tries the tools of the pages and builds the site in one job, and publishes it in a second job, which tries once more if the publication fails. It is the same control on a clean machine, and not another one. It writes nothing to the repository: the result is the mark beside the commit, and when it fails GitHub tells the owner.
 

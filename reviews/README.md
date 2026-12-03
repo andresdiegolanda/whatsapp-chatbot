@@ -14,7 +14,7 @@ You are an AI assistant that did not build what is here, on another model than t
    - a state that is out of date, in the note of the backlog or in a card;
    - a rule of the [README](../README.md) that is not being kept;
    - a risk that nobody wrote down.
-4. Run what you can run, starting with the one command (`python tools/check.py`). What you only read, you say.
+4. Run what you can run, starting with the one command (`python tools/one.py`, or the checker alone, `python tools/check.py`, on a machine without Docker). What you only read, you say.
 5. Write one report, `reviews/YYYY-MM-DD.md`, with the date of the run, as the next section says. Change no other file and fix nothing: a finding is a proposal, and the owner decides it.
 6. The report is the one thing a reviewer may commit and push without asking, alone in its commit. If you cannot write to the repository, give the report whole in your answer.
 

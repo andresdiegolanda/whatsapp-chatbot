@@ -1,0 +1,28 @@
+# The settings of the service. What is secret comes from the environment, which on the server is a file
+# that only the service reads (docs/adr/0003-aws-ireland-one-server-for-the-demo.md). No secret has a value here.
+spring:
+  application:
+    name: whatsapp-chatbot
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/chatbot}
+    username: ${DATABASE_USER:chatbot}
+    password: ${DATABASE_PASSWORD:}
+
+chatbot:
+  meta:
+    # The string that Meta sends back when it checks the webhook. The project chooses it.
+    verify-token: ${META_VERIFY_TOKEN}
+    # The key of the signature of each notification.
+    app-secret: ${META_APP_SECRET}
+    # The token that sends messages through the Cloud API.
+    token: ${META_TOKEN}
+    api-base: ${META_API_BASE:https://graph.facebook.com}
+    # The version of the Graph API, such as v26.0. It has no value by default: it is read in the app of Meta.
+    api-version: ${META_API_VERSION}
+  # What slice 1 answers to a text, and to anything that is not a text.
+  fixed-answer: "Hola. Soy un asistente automático y todavía estoy en construcción: por ahora no respondo preguntas."
+  not-text-answer: "Hola. Soy un asistente automático. Por ahora solo leo mensajes de texto."
+  # How often the handler and the sender look at their queues, in milliseconds.
+  poll-ms: 500
+  # How long the sender waits before it tries again a send that Meta did not take, times the number of tries.
+  retry-ms: 30000

@@ -2,6 +2,11 @@
 
 Each entry says what changed, where, and links to the document that holds the reason. The newest go first.
 
+## 2026-12-03
+
+- The first code of the system: slice 1, a message gets an answer (T10). The service is a Maven project on Java 21 and Spring Boot 4.1.3 (`pom.xml`, `src/`): the webhook checks the signature of each notification of Meta and keeps each message once, the handler writes one fixed answer, and the sender sends it through the Cloud API once. Its contract is [docs/slice-1-contract.md](docs/slice-1-contract.md), and nine tests of the path pass against a fake Cloud API and PostgreSQL in a container.
+- The one command is now `python tools/one.py`: it runs the checker, [`tools/board_code.py`](tools/board_code.py), which compares the architecture board with the code, and the tests of the system ([`onboarding/how-we-work.md`](onboarding/how-we-work.md), [`tools/README.md`](tools/README.md)). The workflow [`.github/workflows/check.yml`](.github/workflows/check.yml) runs it with Java 21. On the architecture board, the six objects of slice 1 and the arrows among them pass from designed to implemented ([`docs/architecture-board/system.json`](docs/architecture-board/system.json)). In [`BACKLOG.md`](BACKLOG.md), T10 waits for the server of the demo.
+
 ## 2026-12-02
 
 - The plan of the first version is accepted and T03 is done ([docs/plan-first-version.md](docs/plan-first-version.md)). In [`BACKLOG.md`](BACKLOG.md), each of its eight slices is a card, T10 to T17: the first is ready, and each of the others is blocked by the one before it. T18 lists what the owner opens before each slice, T19 is the demo knowledge base, and T20 waits for a first client. Every item of the list of T03 went to one of them. On the architecture board, each object that is not built yet cites the card of the slice that builds it ([`docs/architecture-board/system.json`](docs/architecture-board/system.json)). The date of [`BACKLOG.md`](BACKLOG.md), which the kanban shows, had stayed at 2026-12-01 through the changes of today, and is set right.
