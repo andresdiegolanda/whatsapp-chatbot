@@ -3,7 +3,7 @@
 Everything pending in WhatsApp Chatbot lives here, with its owner (the rule "Everything pending has an owner"). This file is what rules.
 
 - Updated: 2026-12-03
-- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03 is done: the plan of the first version, `docs/plan-first-version.md`, cuts it into eight slices, which are the cards T10 to T17. T10, the first slice, is ready, and each of the others waits for the one before it. T18 lists what the owner opens before each slice, T19 is the demo knowledge base, and T20 waits for a first client. T05 asks the owner to read one clause of the WhatsApp terms. T09 changed the publication on GitHub Pages, after it failed three times at its last step: the pages are built and published in two jobs, and the publication is tried once more. The card waits for twenty publications in a row with no failure. The code of slice 1 is written and tested (T10): the webhook, the two queues, the handler with one fixed answer and the sender, with `docs/slice-1-contract.md` as its contract. The one command is now `python tools/one.py`. T10 waits for the server of the demo and the keys of Meta, which are in T18.
+- Note: The repository was started on 2026-11-28. T01 is done: `onboarding/project.md` says what the project is. T07 is done: the architecture board, which shows what is designed and what is implemented, and the kanban are published at https://andresdiegolanda.github.io/whatsapp-chatbot/ (record 0005, `docs/adr/0005-architecture-board-and-kanban.md`). T02 is done: the first decisions are records 0001 to 0003 and 0006 to 0011, all accepted, with their index in `docs/adr/README.md`. The demo runs on one server on AWS in Ireland (record 0003), with the models of Amazon Bedrock inside the European Union (record 0006). The project writes the demo knowledge base itself, on the procedures of the State and the public holidays of Uruguay and Spain (record 0007). The documents of a client come from a folder of Google Drive that the client shares (record 0008). Record 0009 says what is kept about a person, record 0010 how an answer is judged right, and record 0011 how the knowledge base is searched. T03 is done: the plan of the first version, `docs/plan-first-version.md`, cuts it into eight slices, which are the cards T10 to T17. T10, the first slice, is ready, and each of the others waits for the one before it. T18 lists what the owner opens before each slice, T19 is the demo knowledge base, and T20 waits for a first client. T05 asks the owner to read one clause of the WhatsApp terms. T09 changed the publication on GitHub Pages, after it failed three times at its last step: the pages are built and published in two jobs, and the publication is tried once more. The card waits for twenty publications in a row with no failure. The code of slice 1 is written and tested (T10): the webhook, the two queues, the handler with one fixed answer and the sender, with `docs/slice-1-contract.md` as its contract. The one command is now `python tools/one.py`. T10 waits for the server of the demo and the keys of Meta, which are in T18. T19 is in progress: the five texts of Uruguay of the demo knowledge base are written under `demo/`, and those of Spain and the two files of public holidays are next.
 - Repository: https://github.com/andresdiegolanda/whatsapp-chatbot
 
 ## How it works
@@ -81,6 +81,33 @@ A card links to every document it refers to: in its `Detail` field, or where its
 
 ## In progress
 
+### T19 · Write the demo knowledge base
+- Type: Document
+- Owner: development
+- Depends on: T03
+- Detail: [demo/README.md](demo/README.md), [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), [docs/adr/0011-how-the-table-and-the-documents-are-searched.md](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
+
+The texts and the files that the demo answers from, written by the project under `demo/`.
+
+Stages:
+- [ ] Draft
+- [ ] Grades and sources
+- [ ] Diagrams
+- [ ] Reread and checked
+
+List:
+- [ ] The body that runs each procedure, and the legal notice of its site, read before its text is written ([record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md))
+- [ ] The ten texts of the procedures, five for each country, each with its official page and the date it was checked
+- [ ] The two files of public holidays, one for each country
+- [ ] The name of each file starts with its country, and each row has it in a column ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
+- [ ] Who checks the texts and the files again, and how often
+
+Log:
+- 2026-12-02: Created from the plan of the first version.
+- 2026-12-03: Started. The five texts of Uruguay are written under `demo/`, from the file `tramites.csv` of the open dataset of AGESIC, read on 2026-12-03. The `robots.txt` of the catalogue lets a program download the files of a dataset, and not use its API, so the file was downloaded once, into `tmp/`. Each text names its entry of the dataset, the licence and the official page.
+- 2026-12-03: The driving licence of Uruguay is the one of Canelones: each department issues its own, and the dataset has no entry of Montevideo. The entry on birth certificates gives no cost and no list of what to bring, and the text says so.
+- 2026-12-03: Next: the body and the legal notice of each procedure of Spain, its five texts, and the two files of public holidays.
+
 ## Ready
 
 ### T18 · Open what the slices need
@@ -100,30 +127,6 @@ List:
 - [ ] Before slice 4: the privacy notice of the demo, in Spanish: who answers for the data, the legal ground, the period and the word that deletes, and where it is published ([record 0009](docs/adr/0009-what-is-kept-about-a-person.md))
 - [ ] Before slice 5: the project of Google Cloud, the service account of the demo with its key, and the folder of the demo in a Google account of the project ([record 0008](docs/adr/0008-documents-from-a-google-drive-folder.md))
 - [ ] Before slice 8: the line of the demo ([record 0001](docs/adr/0001-whatsapp-through-cloud-api.md))
-
-Log:
-- 2026-12-02: Created from the plan of the first version.
-
-### T19 · Write the demo knowledge base
-- Type: Document
-- Owner: development
-- Depends on: T03
-- Detail: [docs/plan-first-version.md](docs/plan-first-version.md), [docs/adr/0007-demo-knowledge-base-written-by-the-project.md](docs/adr/0007-demo-knowledge-base-written-by-the-project.md), [docs/adr/0011-how-the-table-and-the-documents-are-searched.md](docs/adr/0011-how-the-table-and-the-documents-are-searched.md)
-
-The texts and the files that the demo answers from, written by the project under `demo/`.
-
-Stages:
-- [ ] Draft
-- [ ] Grades and sources
-- [ ] Diagrams
-- [ ] Reread and checked
-
-List:
-- [ ] The body that runs each procedure, and the legal notice of its site, read before its text is written ([record 0007](docs/adr/0007-demo-knowledge-base-written-by-the-project.md))
-- [ ] The ten texts of the procedures, five for each country, each with its official page and the date it was checked
-- [ ] The two files of public holidays, one for each country
-- [ ] The name of each file starts with its country, and each row has it in a column ([record 0011](docs/adr/0011-how-the-table-and-the-documents-are-searched.md))
-- [ ] Who checks the texts and the files again, and how often
 
 Log:
 - 2026-12-02: Created from the plan of the first version.

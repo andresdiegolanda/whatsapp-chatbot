@@ -15,6 +15,7 @@ What is in each folder of the repository.
 | `kanban/` | The kanban: its template, and how it is read. Its page is generated from `BACKLOG.md` and not versioned |
 | `docs/adr/` | The decision records and their index |
 | `docs/` | Design, contracts, measurements and "how it was made" pages, as they are written |
+| `demo/` | The demo knowledge base: the texts and the files that the demo answers from, written by the project in Spanish |
 | `pom.xml`, `src/` | The service: its code under `src/main/`, its tests under `src/test/`, and what Maven builds it with |
 | `tools/` | `one.py`, the one command that is run before every push; `check.py`, the checker of the documents; `board_code.py`, which compares the architecture board with the code; the tools that generate the kanban, the architecture board and the site, with their tests; and `README.md`, which says what each one does |
 | `reviews/` | The reports of the review of every week, and their index, with what the owner decided on each finding |
